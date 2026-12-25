@@ -59,7 +59,7 @@ foreach ($stats as $type => $arr) {
     }
 }
 // if there is no file in working check the parent folder chmod
-if ((isset($stats['fileall'][0]) && 0 == $stats['fileall'][0]['value']) || (0 == $stats['file' . $helper->getWorkingFile()][0]['value'])) {
+if ((isset($stats['fileall'][0]) && 0 == $stats['fileall'][0]['value']) || (0 == ($stats['file' . $helper->getWorkingFile()][0]['value'] ?? 0))) {
     $adminObject->addConfigBoxLine([$helper->getConfig('logfilepath'), 755], 'chmod');
     // core feature: if(!$adminObject->addConfigBoxLine())
     if (mb_substr(decoct(fileperms($helper->getConfig('logfilepath'))), 2) < 755) {

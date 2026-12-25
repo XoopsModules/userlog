@@ -85,7 +85,7 @@ define('_AM_USERLOG_SET_GID', 'Group ID');
 define('_AM_USERLOG_SET_IP', 'Visitor IP');
 define('_AM_USERLOG_SET_OPTIONS', 'Options');
 define('_AM_USERLOG_SET_OPTIONS_DSC',
-       'Log which user/page data? Notice: selecting no option means all options. Selecting no store option (File and/or Database) means Database. Selecting views means store uid, groups, script name, pagetitle, pageadmin, module dirname, module name, item name, item id in Database');
+       'Log which user/page data? Notice: selecting no option means all options. Selecting no store option (File and/or Database) means File. Selecting views means store uid, groups, script name, pagetitle, pageadmin, module dirname, module name, item name, item id in Database');
 define('_AM_USERLOG_SET_SCOPE', 'Log scope');
 define('_AM_USERLOG_SET_SCOPE_DSC', 'Log users activities in which modules? Selecting nothing means whole website');
 // setting.php add/edit

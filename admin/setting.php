@@ -66,7 +66,7 @@ switch ($op) {
                 redirect_header('setting.php', 1, sprintf(_AM_USERLOG_SET_DELETE_ERROR, $logsetObj->name()));
             }
             // after the database delete, so no request can cache the removed setting again
-            $numFiles = $logsetObj->cleanCache();
+            $numFiles = $logsetObj->rebuildCache();
             $msgDel   = sprintf(_AM_USERLOG_SET_CLEANCACHE_SUCCESS, $numFiles) . '<br>' . sprintf(_AM_USERLOG_SET_DELETE_SUCCESS, $logsetObj->name());
             redirect_header('setting.php', 1, $msgDel);
         } else {
@@ -95,6 +95,7 @@ switch ($op) {
         $logsetObj->setVar('name', $name);
         $logsetObj->setVar('logby', $logby);
         $logsetObj->setVar('unique_id', $unique_id);
+        $ticked = $option ?: [];
         // select views means store uid, groups, script name, pagetitle, pageadmin, module, module_name, item name, item id in Database
         if (in_array('views', $option)) {
             $option = array_merge([
@@ -114,7 +115,8 @@ switch ($op) {
             $option = array_merge(['log_id', 'log_time'], $option);
         }
         $options_arr = $logsetObj->getOptions($option, 'key'); // empty means all. sanitize options
-        $logsetObj->setVar('options', Userlog\Json::encode(array_values(array_unique($options_arr))));
+        $options_arr = Userlog\StorageDefaults::apply($ticked, array_values(array_unique($options_arr)));
+        $logsetObj->setVar('options', Userlog\Json::encode($options_arr));
         $logsetObj->setVar('scope', $scope ? Userlog\Json::encode(array_values($scope)) : '');
         if ($logsetObj->storeSet(true)) {
             $message .= '<br>' . _AM_USERLOG_SET_CACHE;
@@ -199,7 +201,9 @@ switch ($op) {
         $unique_idEle = new \XoopsFormText(_AM_USERLOG_SET_UNIQUE_ID, 'unique_id', 10, 20, $logsetObj->unique_id());
         $unique_idEle->setDescription(_AM_USERLOG_SET_UNIQUE_ID_DSC);
 
-        $options_arr        = Userlog\Json::decodeList($logsetObj->getVar('options', 'n'));
+        $options_arr        = !$logsetObj->getVar('set_id')
+            ? Userlog\StorageDefaults::NEW_SETTING
+            : Userlog\Json::decodeList($logsetObj->getVar('options', 'n'));
         $optionEle          = new \XoopsFormCheckBox(_AM_USERLOG_SET_OPTIONS, 'option[]', $options_arr);
         $optionEle->columns = 4;
         $headers            = $logsetObj->getOptions('', 'title');

@@ -107,7 +107,7 @@ class Stats extends \XoopsObject
      * @param string $order
      * @param null   $otherCriteria
      *
-     * @return mixed
+     * @return array empty when nothing is stored
      */
     public function getAll(
         $type = [],
@@ -132,9 +132,7 @@ class Stats extends \XoopsObject
         $criteria->setSort($sort);
         $criteria->setOrder($order);
         $statsObj = $this->helper->getHandler('Stats')->getAll($criteria);
-        if (empty($statsObj)) {
-            return false;
-        } // if no result nothing in database
+        $ret = [];
         foreach ($statsObj as $sObj) {
             $link = $sObj->stats_link();
             // if there is a link and only one type just index link
@@ -306,8 +304,8 @@ class Stats extends \XoopsObject
      */
     public function update($type = 'log', $period = 0, $value = null, $increment = false, $link = '')
     {
-        // check if version is 115 => unique index is added
-        if ($this->helper->getModule()->getVar('version') < 115) {
+        // the unique index insertUpdate() needs arrived in 1.15; XOOPS stores the version as "1.21"
+        if (version_compare((string)$this->helper->getModule()->getVar('version'), '1.15', '<')) {
             return false;
         }
         // if there is nothing to add to db

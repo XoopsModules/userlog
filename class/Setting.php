@@ -105,21 +105,31 @@ class Setting extends \XoopsObject
      */
     public function storeSet($force = true)
     {
-        if ($this->setDb(true)) {
-            // getSet() may have cached the old setting under another key, so drop them all
-            $this->cleanCache();
-            // use $this->getVar('unique_id') (int ip) instead of $this->unique_id() (string ip)
-            if ($this->setFile($this->logby(), $this->getVar('unique_id'), [$this->getVar('options', 'n'), $this->getVar('scope', 'n')])) {
-                return true;
-            }
+        if (!$this->setDb(true)) {
+            return false;
         }
+        $this->rebuildCache();
 
-        return false;
+        return true;
     }
 
     /**
-     * @return array|bool
+     * Write one cache file per saved setting, so a change applies on the next request.
+     *
+     * @return int number of old cache files removed
      */
+    public function rebuildCache()
+    {
+        $removed = $this->cleanCache();
+        foreach ($this->helper->getHandler('Setting')->getAll() as $setObj) {
+            $uniqueId = $setObj->getVar('unique_id');
+            // getSet() looks up "for everybody" under its own key
+            $this->setFile($uniqueId ? $setObj->logby() : 'all', $uniqueId, [$setObj->getVar('options', 'n'), $setObj->getVar('scope', 'n')]);
+        }
+
+        return $removed;
+    }
+
     public function getSet()
     {
         xoops_load('xoopsuserutility');

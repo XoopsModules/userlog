@@ -62,7 +62,7 @@ foreach ($stats as $type => $arr) {
     }
     foreach ($arr as $period => $arr2) {
         // use sprintf in moduleadmin: sprintf($text, "<span style='color : " . $color . "; font-weight : bold;'>" . $value . "</span>")
-        $adminObject->addInfoBoxLine(sprintf(_AM_USERLOG_STATS_TYPE_PERIOD, '%1$s', $types[$type], constant('_AM_USERLOG_' . mb_strtoupper($periods[$period])) . ' ' . _AM_USERLOG_STATS_TIME_UPDATE . ' ' . $arr2['time_update'], $arr2['value']), '', $arr2['value'] ? 'GREEN' : 'RED');
+        $adminObject->addInfoBoxLine(sprintf(sprintf(_AM_USERLOG_STATS_TYPE_PERIOD, '%1$s', $types[$type], constant('_AM_USERLOG_' . mb_strtoupper($periods[$period]))) . ' ' . _AM_USERLOG_STATS_TIME_UPDATE . ' ' . $arr2['time_update'], $arr2['value']), '', $arr2['value'] ? 'GREEN' : 'RED');
     }
 }
 $criteria = new \CriteriaCompo();
@@ -88,26 +88,21 @@ if (!empty($userViews)) {
     }
 }
 $criteria = new \CriteriaCompo();
-$criteria->add(new \Criteria('groups', '%g%', 'LIKE')); // Why cannot use this?: $criteria->add(new \Criteria("groups", "", "!="))
+$criteria->add(new \Criteria('`groups`', '[%', 'LIKE')); // groups are stored as a JSON list
 $criteria->setGroupBy('`groups`');
 $criteria->setLimit(10);
 $groupViews = $helper->getHandler('Log')->getCounts($criteria);
 if (!empty($groupViews)) {
     $adminObject->addInfoBox(_AM_USERLOG_VIEW_GROUP);
+    $gidViews = [];
     foreach ($groupViews as $gids => $views) {
-        $groupArr = explode('g', mb_substr($gids, 1)); // remove the first "g" from string
-        $groupArr = array_unique($groupArr);
-        foreach ($groupArr as $group) {
-            if (isset($gidViews[$group])) {
-                $gidViews[$group] += $views;
-            } else {
-                $gidViews[$group] = $views;
-            }
+        foreach (array_unique(Userlog\Json::decodeGroups((string)$gids)) as $gid) {
+            $gidViews[$gid] = ($gidViews[$gid] ?? 0) + $views;
         }
     }
     $groupNames = $helper->getGroupList();
     foreach ($gidViews as $gid => $views) {
-        $adminObject->addInfoBoxLine(sprintf($groupNames[$gid] . ': %s', $views), '', $views ? 'GREEN' : 'RED');
+        $adminObject->addInfoBoxLine(sprintf(($groupNames[$gid] ?? $gid) . ': %s', $views), '', $views ? 'GREEN' : 'RED');
     }
 }
 // START add stats_type

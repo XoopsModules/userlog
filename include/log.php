@@ -92,11 +92,12 @@ if (in_array('active', $setting, true)) {
     // create log
     $logObj = $helper->getHandler('Log')->create();
 
-    // store: 0,1->db 2->file 3->both
+    // store: 1->db 2->file 3->both; a setting that names neither goes to file
     $logObj->store = !empty($tolog['store_db']) ? $tolog['store_db'] : 0;
     if (!empty($tolog['store_file'])) {
         $logObj->store += $tolog['store_file'] * 2;
     }
+    $logObj->store = $logObj->store ?: 2;
 
     // logger
     if (!empty($tolog['logger'])) {

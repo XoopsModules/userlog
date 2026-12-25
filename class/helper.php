@@ -160,6 +160,11 @@ class Helper extends \Xmf\Module\Helper
         $allFiles    = [];
         $totalFiles  = 0;
         foreach ($logPaths as $path) {
+            // XoopsFolder::find() raises a deprecation for a folder that is not there
+            if (!is_dir($path . '/' . USERLOG_DIRNAME)) {
+                $allFiles[$path . '/' . USERLOG_DIRNAME] = [];
+                continue;
+            }
             $folderHandler                           = \XoopsFile::getHandler('folder', $path . '/' . USERLOG_DIRNAME);
             $allFiles[$path . '/' . USERLOG_DIRNAME] = $folderHandler->find('.*' . $this->logext);
             $totalFiles                              += count($allFiles[$path . '/' . USERLOG_DIRNAME]);
@@ -258,10 +263,8 @@ class Helper extends \Xmf\Module\Helper
      */
     public function probCheck($prob = 11)
     {
-        // check probabillity 11 means 10%, 100 means 100%
-        $ret = mt_rand(1, 100) > $prob;
-
-        return $ret;
+        // $prob is a percentage: 0 never, 100 always
+        return mt_rand(1, 100) <= (int)$prob;
     }
 
     /**

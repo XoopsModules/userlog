@@ -42,12 +42,6 @@ function xoops_module_pre_update_userlog(\XoopsModule $module): bool
  */
 function xoops_module_update_userlog(\XoopsModule $module, $prev_version = null)
 {
-    if ($prev_version == round($module->getInfo('version') * 100, 2)) {
-        $module->setErrors('You have the latest ' . $module->getInfo('name') . ' module (' . $module->getInfo('dirname') . ' version ' . $module->getInfo('version') . ') and update is not necessary');
-        print_r($module->getErrors());
-
-        return true;
-    }
     $ret = true;
     // drop the module list that earlier versions reordered; XOOPS rebuilds it
     \XoopsCache::delete('system_modules_active');
@@ -66,10 +60,6 @@ function xoops_module_update_userlog(\XoopsModule $module, $prev_version = null)
     }
     if ($prev_version < 121) {
         $ret = update_userlog_v121($module) && $ret;
-    }
-    $errors = $module->getErrors();
-    if (!empty($errors)) {
-        print_r($errors);
     }
 
     return $ret;

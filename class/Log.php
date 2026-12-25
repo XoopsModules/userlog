@@ -344,8 +344,10 @@ class Log extends \XoopsObject
     public function arrayToDisplay($logs, $skips = [])
     {
         foreach ($logs as $log_id => $log) {
-            $logs[$log_id]['log_time']   = $this->helper->formatTime($logs[$log_id]['log_time']);
-            $logs[$log_id]['last_login'] = $this->helper->formatTime($logs[$log_id]['last_login']);
+            // a setting records only the fields ticked in it
+            foreach (['log_time', 'last_login'] as $key) {
+                $logs[$log_id][$key] = empty($log[$key]) ? '' : $this->helper->formatTime($log[$key]);
+            }
             if (!empty($logs[$log_id]['groups'])) {
                 $ids                     = Json::decodeGroups(is_array($logs[$log_id]['groups']) ? Json::encode($logs[$log_id]['groups']) : $logs[$log_id]['groups']);
                 $logs[$log_id]['groups'] = implode(', ', $this->helper->getFromKeys($this->helper->getGroupList(), $ids));

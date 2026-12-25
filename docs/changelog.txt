@@ -4,6 +4,9 @@
 - Deleting or saving a setting clears the cached settings, so it takes effect at once
 - Fixed the Help pages with Smarty 5
 - Removed the bundled Browscap library and php_browscap.ini
+- Statistics are saved again, and the update probabilities are real percentages
+- Logs are browsed from files by default; a new setting stores to file, not database
+- Fixed warnings on empty statistics and missing log folders, and the group statistics
 
 <h5>1.20 Beta 1   [NOT RELEASED]</h5>  Dev: Xoops 2.5.9, PHP 7.2.3
 <hr>
