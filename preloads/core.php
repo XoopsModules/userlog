@@ -54,6 +54,21 @@ class UserlogCorePreload extends \XoopsPreloadItem
         require_once __DIR__ . '/autoloader.php';
 
         require_once dirname(__DIR__) . '/include/postlog.php';
+
+        // With ajax redirect messages the System module sends the Location header and exits
+        // before later listeners run. Log those at shutdown instead of reordering the modules.
+        register_shutdown_function(static function (): void {
+            if (defined('USERLOG_LOG_DEFINED')) {
+                return;
+            }
+            foreach (headers_list() as $header) {
+                if (0 === stripos($header, 'Location:')) {
+                    require __DIR__ . '/../include/log.php';
+
+                    return;
+                }
+            }
+        });
     }
 
     // in XOOPS255/index.php (homepage) when no module is set for start page there is a bug in XOOPS255/header.php exit() should be commented

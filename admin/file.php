@@ -39,6 +39,9 @@ $filename   = Request::getString('filename', '');
 $confirm    = Request::getString('confirm', 0, 'post');
 $file       = $loglogObj->parseFiles($file);
 $totalFiles = count($file);
+if (!empty($opentry) && !$GLOBALS['xoopsSecurity']->check()) {
+    redirect_header('file.php', 3, implode('<br>', $GLOBALS['xoopsSecurity']->getErrors()));
+}
 if (!empty($opentry) && (0 == $confirm || 0 == $totalFiles)) {
     redirect_header('file.php', 5, sprintf(_AM_USERLOG_ERROR, ''));
 }

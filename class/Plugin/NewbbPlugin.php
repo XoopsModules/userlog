@@ -24,15 +24,14 @@ namespace XoopsModules\Userlog\Plugin;
  */
 
 use Xmf\Request;
-use XoopsModules\Newbb;
-use XoopsModules\Userlog\Plugin;
+use XoopsModules\Newbb\Helper as NewbbHelper;
 
 defined('XOOPS_ROOT_PATH') || die('Restricted access');
 
 /**
  * Class NewbbUserlogPlugin
  */
-class newbb extends Plugin\PluginAbstract implements Plugin\PluginInterface
+class NewbbPlugin extends PluginAbstract implements PluginInterface
 {
     /**
      * @param string $subscribe_from Name of the script
@@ -71,8 +70,8 @@ class newbb extends Plugin\PluginAbstract implements Plugin\PluginInterface
         switch ($subscribe_from) {
             case 'viewtopic.php':
 
-                /** @var Newbb\TopicHandler $topicHandler */
-                $topicHandler = Newbb\Helper::getInstanc()->getHandlre('Topic');
+                /** @var \XoopsModules\Newbb\TopicHandler $topicHandler */
+                $topicHandler = NewbbHelper::getInstance()->getHandler('Topic');
                 $post_id      = Request::getInt('post_id', 0);
                 $move         = Request::getString('move', '', 'GET');
                 $topic_id     = Request::getInt('topic_id', 0);

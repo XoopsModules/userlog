@@ -38,11 +38,17 @@ $options   = Request::getArray('options');
 $engine    = Request::getString('engine', $helper->getConfig('engine'));
 $file      = Request::getArray('file', $helper->getConfig('file'));
 $opentry   = Request::getString('op', '', 'post');
-$log_id    = Request::getArray('log_id', 0, 'post');
+$log_id    = Request::getArray('log_id', [], 'post');
 $logsetObj = Userlog\Setting::getInstance();
 // START build Criteria for database
 // get var types int, text, bool , ...
 $type_vars = $logsetObj->getOptions('', 'type');
+// only real columns may reach a query
+$columns    = array_diff(array_keys($type_vars), ['active', 'inside', 'outside', 'unset_pass', 'store_file', 'store_db', 'views']);
+$options    = array_filter($options, static fn ($val, $key): bool => is_string($val) && '' !== trim($val) && in_array(preg_replace('/(GT|LT)$/', '', (string)$key), $columns, true), ARRAY_FILTER_USE_BOTH);
+$sortentry  = in_array($sortentry, $columns, true) ? $sortentry : 'log_id';
+$orderentry = 'ASC' === strtoupper($orderentry) ? 'ASC' : 'DESC';
+$engine     = 'file' === $engine ? 'file' : 'db';
 //$query_types = array("="=>"",">"=>"GT", "<"=>"LT");
 $criteria = new \CriteriaCompo();
 foreach ($options as $key => $val) {
@@ -64,9 +70,15 @@ foreach ($options as $key => $val) {
     }
     $criteria_q[$key]  = new \CriteriaCompo();
     $val_arr           = explode(',', $val);
-    $query_array[$key] = "options[{$key}]={$val}"; // to keep options in url. very important
-    // if type is text
-    if ('text' === $type_vars[$op]) {
+    $query_array[$key] = "options[{$key}]=" . rawurlencode($val); // to keep options in url. very important
+    if ('groups' === $op) {
+        foreach ($val_arr as $qry) {
+            $not = str_starts_with($qry, '!');
+            foreach (Userlog\Json::groupPatterns((int)ltrim($qry, '!g ')) as $pattern) {
+                $criteria_q[$key]->add(new \Criteria($op, $pattern, $not ? 'NOT LIKE' : 'LIKE'), $not ? 'AND' : 'OR');
+            }
+        }
+    } elseif ('text' === $type_vars[$op]) {
         foreach ($val_arr as $qry) {
             // if !QUERY eg: !logs.php,views.php
             if (0 === mb_strpos($qry, '!')) {
@@ -86,7 +98,7 @@ foreach ($options as $key => $val) {
             $criteria_q[$key]->add(new \Criteria($op, $val_int, $t));
         } else {
             // query is an array of int separate with comma. use OR ???
-            $criteria_q[$key]->add(new \Criteria($op, '(' . $val . ')', 'IN'));
+            $criteria_q[$key]->add(new \Criteria($op, array_map('trim', $val_arr), 'IN'));
         }
     }
     // add criteria
@@ -102,22 +114,26 @@ if (!empty($query_array)) {
 $query_entry = '&amp;engine=' . $engine . '&amp;limitentry=' . $limitentry . '&amp;sortentry=' . $sortentry . '&amp;orderentry=' . $orderentry;
 if ('file' === $engine) {
     foreach ($file as $oneFile) {
-        $query_entry .= '&amp;file[]=' . $oneFile;
+        $query_entry .= '&amp;file[]=' . rawurlencode((string)$oneFile);
     }
 }
 
 // START delete/purge
 $confirm = Request::getString('confirm', 0, 'post');
+if ('' !== $opentry && !$GLOBALS['xoopsSecurity']->check()) {
+    redirect_header('logs.php', 3, implode('<br>', $GLOBALS['xoopsSecurity']->getErrors()));
+}
 if ('del' === $opentry && !empty($confirm)) {
     if ('db' === $engine) {
         // delete logs in database
         $statsObj = Userlog\Stats::getInstance();
-        if (is_numeric($log_id[0])) {
+        if (is_numeric($log_id[0] ?? null)) {
+            $log_id        = array_map('intval', $log_id);
             $criteriaLogId = new \CriteriaCompo();
             $criteriaLogId->add(new \Criteria('log_id', '(' . implode(',', $log_id) . ')', 'IN'));
             $numDel = $statsObj->delete('log', 0, 0, $criteriaLogId);
             redirect_header('logs.php?op=' . $query_entry . (!empty($query_page) ? '&amp;' . $query_page : ''), 1, sprintf(_AM_USERLOG_LOG_DELETE_SUCCESS, $numDel));
-        } elseif ('bulk' === $log_id[0]) {
+        } elseif ('bulk' === ($log_id[0] ?? null)) {
             $numDel = $statsObj->delete('log', 0, 0, $criteria);
             redirect_header('logs.php?op=' . $query_entry, 10, sprintf(_AM_USERLOG_LOG_DELETE_SUCCESS_QUERY, $numDel, $query_page));
         }
@@ -132,7 +148,7 @@ if ('del' === $opentry && !empty($confirm)) {
 // get logs from engine: 1- db 2- file
 $loglogObj = Userlog\Log::getInstance();
 if ('db' === $engine) {
-    $logs      = $helper->getHandler('Log')->getLogs($limitentry, $startentry, $criteria, $sortentry, $orderentry, null, false);
+    $logs      = $helper->getHandler('Log')->getLogs($limitentry, $startentry, $criteria, '`' . $sortentry . '`', $orderentry, null, false);
     $totalLogs = $helper->getHandler('Log')->getLogsCount($criteria);
 } else {
     list($logs, $totalLogs) = $loglogObj->getLogsFromFiles($file, $limitentry, $startentry, $options, $sortentry, $orderentry);
@@ -145,7 +161,7 @@ $GLOBALS['xoopsTpl']->assign('pagenav', !empty($pagenav) ? $pagenav->renderNav()
 // options/entries to template
 $GLOBALS['xoopsTpl']->assign('options', $options);
 $GLOBALS['xoopsTpl']->assign('totalLogs', $totalLogs);
-$GLOBALS['xoopsTpl']->assign('pages', ceil($totalLogs / $limitentry));
+$GLOBALS['xoopsTpl']->assign('pages', $limitentry > 0 ? ceil($totalLogs / $limitentry) : 1);
 $GLOBALS['xoopsTpl']->assign('status', sprintf(_AM_USERLOG_LOG_STATUS, $totalLogs));
 
 $GLOBALS['xoopsTpl']->assign('startentry', $startentry);
@@ -153,31 +169,18 @@ $GLOBALS['xoopsTpl']->assign('limitentry', $limitentry);
 $GLOBALS['xoopsTpl']->assign('sortentry', $sortentry);
 $GLOBALS['xoopsTpl']->assign('orderentry', $orderentry);
 
-// skip these headers because we can merge it to request method column
-$skips = ['zget', 'post', 'request', 'files', 'env'];
 // prepared for display. timestamps and var_export
 $logs = $loglogObj->arrayToDisplay($logs);
 
-// logs to template
-$GLOBALS['xoopsTpl']->assign('logs', $logs);
+// column titles, also used as CSV header
+$headers = $logsetObj->getOptions('', 'title');
+unset($headers['active'], $headers['inside'], $headers['outside'], $headers['unset_pass'], $headers['store_db'], $headers['store_file'], $headers['views']);
 
-// query page
-$GLOBALS['xoopsTpl']->assign('query_page', !empty($query_page) ? $query_page : '');
-
-// query entry
-$GLOBALS['xoopsTpl']->assign('query_entry', !empty($query_entry) ? $query_entry : '');
-
-// var types to template
-$GLOBALS['xoopsTpl']->assign('types', $type_vars);
-
-// START main form
-// form, elements, headers
-list($form, $elements, $headers) = $logsetObj->logForm($options);
 // START export
 if (0 === mb_strpos($opentry, 'export')) {
     list($opentry, $export) = explode('-', $opentry);
     // if it is not bulk export get the actual logs in the page
-    if (is_numeric($log_id[0])) {
+    if (is_numeric($log_id[0] ?? null)) {
         $logs = $helper->getFromKeys($logs, $log_id);
     }
     $totalLogsExport = count($logs);
@@ -194,121 +197,65 @@ if (0 === mb_strpos($opentry, 'export')) {
 }
 // END export
 
-// engine element
-$engineEl = new \XoopsFormSelect(_AM_USERLOG_ENGINE, 'engine', $engine);
-$engineEl->addOption('db', _AM_USERLOG_ENGINE_DB);
-$engineEl->addOption('file', _AM_USERLOG_ENGINE_FILE);
-$engineEl->setDescription(_AM_USERLOG_ENGINE_DSC);
-// file element
+$baseUrl = 'logs.php?engine=' . $engine . '&amp;limitentry=' . $limitentry . (!empty($query_page) ? '&amp;' . $query_page : '');
 if ('file' === $engine) {
-    $fileEl = $loglogObj->buildFileSelectEle($file, true); // multiselect = true
-    $fileEl->setDescription(_AM_USERLOG_FILE_DSC);
+    foreach ($file as $oneFile) {
+        $baseUrl .= '&amp;file[]=' . rawurlencode((string)$oneFile);
+    }
 }
-// limit, sort, order
-$limitEl = new \XoopsFormText(_AM_USERLOG_LOGS_PERPAGE, 'limitentry', 10, 255, $limitentry);
-$limitEl->setDescription(sprintf(_AM_USERLOG_LOGS_PERPAGE_DSC, $helper->getConfig('logs_perpage')));
-$sortEl = new \XoopsFormSelect(_AM_USERLOG_SORT, 'sortentry', $sortentry);
-$sortEl->addOptionArray($headers);
-$sortEl->setDescription(_AM_USERLOG_SORT_DSC);
-$orderEl = new \XoopsFormSelect(_AM_USERLOG_ORDER, 'orderentry', $orderentry);
-$orderEl->addOption('DESC', _DESCENDING);
-$orderEl->addOption('ASC', _ASCENDING);
-$orderEl->setDescription(_AM_USERLOG_ORDER_DSC);
-// submit logs
-$submitEl = new \XoopsFormButton(_SUBMIT, 'submitlogs', _SUBMIT, 'submit');
-// add elements
-$form->addElement($engineEl);
+$columns = [];
+foreach (['log_time', 'uname', 'user_ip', 'module', 'url'] as $key) {
+    $next          = ($sortentry === $key && 'DESC' === $orderentry) ? 'ASC' : 'DESC';
+    $columns[$key] = ['title' => $headers[$key], 'url' => $baseUrl . '&amp;sortentry=' . $key . '&amp;orderentry=' . $next];
+}
+
+$shown = ['log_time', 'uid', 'uname', 'user_ip', 'module', 'url', 'request_method'];
+$rows  = [];
+foreach ($logs as $id => $log) {
+    [$method, $data] = array_pad(explode("\n", (string)($log['request_method'] ?? ''), 2), 2, '');
+    $details         = [];
+    foreach ($headers as $key => $title) {
+        if (!in_array($key, $shown, true) && !in_array($key, ['zget', 'post', 'request', 'files', 'env'], true) && !empty($log[$key])) {
+            $details[$title] = is_array($log[$key]) ? var_export($log[$key], true) : (string)$log[$key];
+        }
+    }
+    if ('' !== trim($data)) {
+        $details[$headers['request_method']] = trim($data);
+    }
+    $rows[$log['log_id'] ?? $id] = [
+        'time'    => (string)($log['log_time'] ?? ''),
+        'uid'     => (int)($log['uid'] ?? 0),
+        'uname'   => (string)($log['uname'] ?? ''),
+        'user_ip' => (string)($log['user_ip'] ?? ''),
+        'module'  => (string)($log['module'] ?? ''),
+        'url'     => (string)($log['url'] ?? ''),
+        'method'  => trim($method),
+        'details' => $details,
+    ];
+}
+
+$quick    = ['uname', 'user_ip', 'module', 'url', 'request_method', 'log_timeGT'];
+$logFiles = [];
 if ('file' === $engine) {
-    $form->addElement($fileEl);
+    [$allFiles] = $helper->getAllLogFiles();
+    foreach ((array)$allFiles as $path => $names) {
+        foreach ($names as $name) {
+            $logFiles[$path . '/' . $name] = $name;
+        }
+    }
 }
-$form->addElement($limitEl);
-$form->addElement($sortEl);
-$form->addElement($orderEl);
-$form->addElement($submitEl);
-$GLOBALS['xoopsTpl']->assign('form', $form->render());
-// END main form
-// START form navigation
-// formNav in the upper section
-require_once USERLOG_ROOT_PATH . '/class/Form/simpleform.php';
-$formNav = new UserlogSimpleForm('', 'logsnav', 'logs.php', 'get');
-foreach ($elements as $key => $ele) {
-    $ele->setClass('hidden');
-    $formNav->addElement($elements[$key]);
-}
-if ('file' === $engine) {
-    $fileEl->setClass('floatleft left');
-    $fileEl->setExtra('onchange="document.forms.logsnav.submitlogsnav.click()"');
-    $formNav->addElement($fileEl);
-}
-$engineEl->setClass('floatleft left');
-$engineEl->setExtra('onchange="document.forms.logsnav.submitlogsnav.click()"');
-$formNav->addElement($engineEl);
-$limitEl->setClass('floatleft left');
-$formNav->addElement($limitEl);
-$sortEl->setExtra('onchange="document.forms.logsnav.submitlogsnav.click()"');
-$sortEl->setClass('floatleft left');
-$formNav->addElement($sortEl);
-$orderEl->setExtra('onchange="document.forms.logsnav.submitlogsnav.click()"');
-$orderEl->setClass('floatleft left');
-$formNav->addElement($orderEl);
-$submitEl = new \XoopsFormButton('', 'submitlogsnav', _GO, 'submit');
-$submitEl->setClass('floatleft left');
-$formNav->addElement($submitEl);
-$formNav->setExtra("onsubmit=\"preventSubmitEmptyInput('options[');\"");
-$GLOBALS['xoopsTpl']->assign('formNav', $formNav->render());
-// END form navigation
-// START form head
-// use _class = array("hidden") to reset element class
-$formHead = new UserlogSimpleForm(_AM_USERLOG_LOGFORM, 'logshead', 'logs.php', 'get');
-foreach ($elements as $key => $ele) {
-    $ele->_class = ['floatleft', 'left'];
-    $formHead->addElement($elements[$key]);
-}
-// add class hidden to formHead
-if ('file' === $engine) {
-    $fileEl->_class = ['hidden'];
-    $formHead->addElement($fileEl);
-}
-$engineEl->_class = ['hidden'];
-$formHead->addElement($engineEl);
-$limitEl->_class = ['hidden'];
-$formHead->addElement($limitEl);
-$sortEl->_class = ['hidden'];
-$formHead->addElement($sortEl);
-$orderEl->_class = ['hidden'];
-$formHead->addElement($orderEl);
-// add submit to formHead
-$submitEl = new \XoopsFormButton('', 'submitlogshead', _SUBMIT, 'submit');
-$submitEl->setClass('floatleft left');
-$formHead->addElement($submitEl);
-$formHead->setExtra("onsubmit=\"preventSubmitEmptyInput('options[');\"");
-$GLOBALS['xoopsTpl']->assign('formHead', $formHead->render());
-// END form head
+
+$GLOBALS['xoopsTpl']->assign([
+    'rows'          => $rows,
+    'columns'       => $columns,
+    'filters'       => array_merge(array_fill_keys($quick, ''), array_intersect_key($options, array_flip($quick))),
+    'extraFilters'  => array_diff_key($options, array_flip($quick)),
+    'engine'        => $engine,
+    'logFiles'      => $logFiles,
+    'selectedFiles' => array_values(array_map('strval', (array)$file)),
+]);
 
 $adminObject = \Xmf\Module\Admin::getInstance(); // add this just to include the css file to template
 $GLOBALS['xoopsTpl']->assign('logo', $adminObject->displayNavigation(basename(__FILE__)));
-
-//headers skip then to template
-foreach ($skips as $option) {
-    unset($headers[$option]);
-}
-$GLOBALS['xoopsTpl']->assign('headers', $headers);
-// get TOGGLE cookie
-$toggles = $helper->getCookie('TOGGLE');
-$expand  = (count($toggles) > 0) ? (in_array('formhead', $toggles) ? false : true) : true;
-if ($expand) {
-    $formHeadToggle['toggle'] = 'toggle_block';
-    $formHeadToggle['icon']   = 'green';
-    $formHeadToggle['alt']    = _AM_USERLOG_HIDE_FORM;
-} else {
-    $formHeadToggle['toggle'] = 'toggle_none';
-    $formHeadToggle['icon']   = 'green_off';
-    $formHeadToggle['alt']    = _AM_USERLOG_SHOW_FORM;
-}
-$xoopsTpl->assign('formHeadToggle', $formHeadToggle);
-// template
-$template_main = USERLOG_DIRNAME . '_admin_logs.tpl';
-if (!empty($template_main)) {
-    $GLOBALS['xoopsTpl']->display("db:{$template_main}");
-}
+$GLOBALS['xoopsTpl']->display('db:' . USERLOG_DIRNAME . '_admin_logs.tpl');
 xoops_cp_footer();

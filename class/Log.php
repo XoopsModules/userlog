@@ -65,9 +65,9 @@ class Log extends \XoopsObject
         $this->initVar('uid', XOBJ_DTYPE_INT, null, false);
         $this->initVar('uname', XOBJ_DTYPE_TXTBOX, null, false, 50);
         $this->initVar('admin', XOBJ_DTYPE_INT, null, false);
-        $this->initVar('groups', XOBJ_DTYPE_TXTBOX, null, false, 100);
+        $this->initVar('groups', XOBJ_DTYPE_TXTBOX, null, false, 255);
         $this->initVar('last_login', XOBJ_DTYPE_INT, null, true);
-        $this->initVar('user_ip', XOBJ_DTYPE_TXTBOX, null, true, 15);
+        $this->initVar('user_ip', XOBJ_DTYPE_TXTBOX, null, true, 45);
         $this->initVar('user_agent', XOBJ_DTYPE_TXTBOX, null, true, 255);
         $this->initVar('url', XOBJ_DTYPE_TXTBOX, null, true, 255);
         $this->initVar('script', XOBJ_DTYPE_TXTBOX, null, true, 50);
@@ -202,7 +202,9 @@ class Log extends \XoopsObject
         if (!empty($groups)) {
             $criteriaGroup = new \CriteriaCompo();
             foreach ($groups as $group) {
-                $criteriaGroup->add(new \Criteria('groups', '%g' . $group . '%', 'LIKE'), 'OR');
+                foreach (Json::groupPatterns((int)$group) as $pattern) {
+                    $criteriaGroup->add(new \Criteria('groups', $pattern, 'LIKE'), 'OR');
+                }
             }
         }
 
@@ -282,6 +284,7 @@ class Log extends \XoopsObject
      */
     public function store($tolog, $force = true)
     {
+        $tolog = (new Redactor())->redact($tolog);
         if ($this->store > 1) {
             $this->storeFile($tolog);
         } // store file
@@ -306,7 +309,7 @@ class Log extends \XoopsObject
             if (!empty($logvalue)) {
                 // value array to string. use json_encode
                 if ($logvalue && is_array($logvalue)) {
-                    $logvalue = json_encode($logvalue, (PHP_VERSION > '5.4.0') ? JSON_UNESCAPED_UNICODE : 0);
+                    $logvalue = Json::encode($logvalue);
                 }
                 switch ($option) {
                     // update referral in stats table
@@ -318,10 +321,9 @@ class Log extends \XoopsObject
                         break;
                     // update browser and OS in stats table
                     case 'user_agent':
-                        $statsObj   = Userlog\Stats::getInstance();
-                        $browserArr = $this->helper->getBrowsCap()->getBrowser($logvalue, true);
-                        $statsObj->update('browser', 0, 1, true, !empty($browserArr['Parent']) ? (!empty($browserArr['Crawler']) ? 'crawler: ' : '') . $browserArr['Parent'] : 'unknown'); // auto increment 1
-                        $statsObj->update('OS', 0, 1, true, $browserArr['Platform']); // auto increment 1
+                        $statsObj = Userlog\Stats::getInstance();
+                        $statsObj->update('browser', 0, 1, true, UserAgent::browser($logvalue)); // auto increment 1
+                        $statsObj->update('OS', 0, 1, true, UserAgent::platform($logvalue)); // auto increment 1
                         break;
                 }
                 $this->setVar($option, $logvalue);
@@ -345,20 +347,15 @@ class Log extends \XoopsObject
             $logs[$log_id]['log_time']   = $this->helper->formatTime($logs[$log_id]['log_time']);
             $logs[$log_id]['last_login'] = $this->helper->formatTime($logs[$log_id]['last_login']);
             if (!empty($logs[$log_id]['groups'])) {
-                // change g1g2 to Webmasters, Registered Users
-                $groups                  = explode('g', mb_substr($logs[$log_id]['groups'], 1)); // remove the first "g" from string
-                $userGroupNames          = $this->helper->getFromKeys($this->helper->getGroupList(), $groups);
-                $logs[$log_id]['groups'] = implode(',', $userGroupNames);
+                $ids                     = Json::decodeGroups(is_array($logs[$log_id]['groups']) ? Json::encode($logs[$log_id]['groups']) : $logs[$log_id]['groups']);
+                $logs[$log_id]['groups'] = implode(', ', $this->helper->getFromKeys($this->helper->getGroupList(), $ids));
             }
             foreach ($this->sourceJSON as $option) {
-                // if value is not string it was decoded in file
-                if (!is_string($logs[$log_id][$option])) {
-                    continue;
+                $value = $logs[$log_id][$option] ?? '';
+                if (is_string($value)) {
+                    $value = json_decode($value, true) ?? $value;
                 }
-                $logArr = json_decode($logs[$log_id][$option], true);
-                if ($logArr) {
-                    $logs[$log_id][$option] = var_export($logArr, true);
-                }
+                $logs[$log_id][$option] = is_array($value) ? ($value ? Json::pretty($value) : '') : $value;
             }
             // merge all request_method to one column - possibility to log methods when user dont set to log request_method itself
             $logs[$log_id]['request_method'] = empty($logs[$log_id]['request_method']) ? '' : $logs[$log_id]['request_method'] . "\n";
@@ -387,9 +384,8 @@ class Log extends \XoopsObject
     {
         $log_file = $this->helper->getWorkingFile();
         // file create/open/write
-        $fileHandler = \XoopsFile::getHandler();
-        $fileHandler->__construct($log_file, false);
-        if ($fileHandler->size() > $this->helper->getConfig('maxlogfilesize')) {
+        clearstatcache(true, $log_file);
+        if (is_file($log_file) && filesize($log_file) > $this->helper->getConfig('maxlogfilesize')) {
             $log_file_name = $this->helper->getConfig('logfilepath') . '/' . USERLOG_DIRNAME . '/' . $this->helper->getConfig('logfilename');
             $old_file      = $log_file_name . '_' . date('Y-m-d_H-i-s') . '.' . $this->helper->logext;
             if (!$result = rename($log_file, $old_file)) {
@@ -398,39 +394,26 @@ class Log extends \XoopsObject
                 return false;
             }
         }
-        // force to create file if not exist
-        if (!$fileHandler->exists()) {
-            if (!$fileHandler->__construct($log_file, true)) { // create file and folder
-                // Errors Warning: mkdir() [function.mkdir]: Permission denied in file /class/file/folder.php line 529
-                $this->setErrors("Cannot create folder/file ({$log_file})");
-
-                return false;
-            }
-            $this->setErrors("File was not exist create file ({$log_file})");
-            // update the new file in database
-            $statsObj = Userlog\Stats::getInstance();
-            $statsObj->update('file', 0, 0, false, $log_file); // value = 0 to not auto increment
-            // update old file if exist
-            if (!empty($old_file)) {
-                $statsObj->update('file', 0, 0, false, $old_file); // value = 0 to not auto increment
-            }
-            $statsObj->updateAll('file', 100); // prob = 100
-            $data = '';
-        } else {
-            $data = "\n";
-        }
-        $data .= json_encode($tolog, (PHP_VERSION > '5.4.0') ? JSON_UNESCAPED_UNICODE : 0);
-        if (false === $fileHandler->open('a')) {
-            $this->setErrors("Cannot open file ({$log_file})");
+        $folder = dirname($log_file);
+        if (!is_dir($folder) && !mkdir($folder, 0755, true) && !is_dir($folder)) {
+            $this->setErrors("Cannot create folder ({$folder})");
 
             return false;
         }
-        if (false === $fileHandler->write($data)) {
+        $isNew = !is_file($log_file);
+        if (false === file_put_contents($log_file, Json::encode($tolog) . "\n", FILE_APPEND | LOCK_EX)) {
             $this->setErrors("Cannot write to file ({$log_file})");
 
             return false;
         }
-        $fileHandler->close();
+        if ($isNew) {
+            $statsObj = Userlog\Stats::getInstance();
+            $statsObj->update('file', 0, 0, false, $log_file); // value = 0 to not auto increment
+            if (!empty($old_file)) {
+                $statsObj->update('file', 0, 0, false, $old_file);
+            }
+            $statsObj->updateAll('file', 100); // prob = 100
+        }
 
         return true;
     }
@@ -454,7 +437,7 @@ class Log extends \XoopsObject
         list($logs, $totalLogs) = $this->getLogsFromFiles($log_files);
         $logs          = $this->arrayToDisplay($logs);
         $csvNamePrefix = basename($csvNamePrefix);
-        if ($csvFile == $this->exportLogsToCsv($logs, $headers, $csvNamePrefix . 'from_file_total_' . $totalLogs, $delimiter)) {
+        if ($csvFile = $this->exportLogsToCsv($logs, $headers, $csvNamePrefix . 'from_file_total_' . $totalLogs, $delimiter)) {
             return $csvFile;
         }
 
@@ -486,17 +469,29 @@ class Log extends \XoopsObject
 
             return false;
         }
-        if (!fputcsv($fileHandler->handler, $headers, $delimiter)) {
+        if (!fputcsv($fileHandler->handle, $headers, $delimiter, '"', '')) {
             return false;
         }
         foreach ($logs as $thisRow) {
-            if (!fputcsv($fileHandler->handler, $thisRow, $delimiter)) {
+            if (!fputcsv($fileHandler->handle, array_map([$this, 'csvCell'], $thisRow), $delimiter, '"', '')) {
                 return false;
             }
         }
         $fileHandler->close();
 
         return $csvFile;
+    }
+
+    /**
+     * Stop spreadsheet programs from running a logged value as a formula.
+     *
+     * @param mixed $value
+     *
+     * @return mixed
+     */
+    private function csvCell($value)
+    {
+        return is_string($value) && preg_match('/^[=+\-@\t\r]/', $value) ? "'" . $value : $value;
     }
 
     /**
@@ -531,11 +526,11 @@ class Log extends \XoopsObject
             }
             foreach ($logArr as $option => $logvalue) {
                 // value array to string
-                $logs[$id][$option] = is_array($logvalue) ? ((count($logvalue) > 0) ? var_export($logvalue, true) : '') : $logvalue;
+                $logs[$id][$option] = is_array($logvalue) ? ($logvalue ? Json::encode($logvalue) : '') : $logvalue;
             }
         }
         // START Criteria in array
-        foreach ($options as $key => $val) {
+        foreach ((array)$options as $key => $val) {
             // if user input an empty variable unset it
             if (empty($val)) {
                 continue;
@@ -554,6 +549,11 @@ class Log extends \XoopsObject
                     break;
             }
             $val_arr = explode(',', $val);
+            if ('groups' === $op) {
+                $wanted = Json::decodeGroups($val);
+                $logs   = array_filter($logs, static fn (array $log): bool => (bool)array_intersect($wanted, Json::decodeGroups((string)($log['groups'] ?? ''))));
+                continue;
+            }
             // if type is text
             if (!empty($val_arr[0]) && 0 == (int)$val_arr[0]) {
                 foreach ($logs as $id => $log) {
@@ -685,7 +685,7 @@ class Log extends \XoopsObject
         $logsStr       = $this->readFiles($log_files);
         $data          = implode("\n", $logsStr);
         $mergeFile     = $this->helper->getConfig('logfilepath') . '/' . USERLOG_DIRNAME . '/';
-        $mergeFileName = basename($mergeFileName, '.' . $this->helper->logext);
+        $mergeFileName = basename((string)$mergeFileName, '.' . $this->helper->logext);
         if (empty($mergeFileName)) {
             $mergeFile .= $this->helper->getConfig('logfilename') . '_merge_' . count($log_files) . '_files_' . date('Y-m-d_H-i-s');
         } else {
@@ -803,7 +803,7 @@ class Log extends \XoopsObject
             return false;
         }
 
-        $newFileName = basename($newFileName, '.' . $this->helper->logext);
+        $newFileName = basename((string)$newFileName, '.' . $this->helper->logext);
         if (empty($newFileName)) {
             $newFileName = $fileHandler->name() . '_rename_' . date('Y-m-d_H-i-s');
         }
@@ -847,7 +847,7 @@ class Log extends \XoopsObject
             return false;
         }
 
-        $newFileName = basename($newFileName, '.' . $this->helper->logext);
+        $newFileName = basename((string)$newFileName, '.' . $this->helper->logext);
         if (empty($newFileName)) {
             $newFileName = $fileHandler->name() . '_copy_' . date('Y-m-d_H-i-s');
         }
@@ -908,6 +908,10 @@ class Log extends \XoopsObject
         // file open/read
         $fileHandler = \XoopsFile::getHandler();
         foreach ($log_files as $key => $file) {
+            if (!$this->isLogFile((string)$file)) {
+                unset($log_files[$key]);
+                continue;
+            }
             $fileHandler->__construct($file, false);
             if (!$fileHandler->exists()) {
                 $this->setErrors("({$file}) is a folder or is not exist");
@@ -918,6 +922,17 @@ class Log extends \XoopsObject
         $fileHandler->close();
 
         return $log_files;
+    }
+
+    /**
+     * True when the path is a file below this module's log folder.
+     */
+    private function isLogFile(string $path): bool
+    {
+        $root = realpath($this->helper->getConfig('logfilepath') . '/' . USERLOG_DIRNAME);
+        $real = realpath($path);
+
+        return false !== $root && false !== $real && is_file($real) && str_starts_with($real, $root . DIRECTORY_SEPARATOR);
     }
 
     /**
@@ -937,7 +952,7 @@ class Log extends \XoopsObject
         //this folder must be writeable by the server
         $zipFolder     = $this->helper->getConfig('logfilepath') . '/' . USERLOG_DIRNAME . '/zip';
         $folderHandler = \XoopsFile::getHandler('folder', $zipFolder, true); // create if not exist
-        $zipFileName   = basename($zipFileName, '.zip');
+        $zipFileName   = basename((string)$zipFileName, '.zip');
         if (empty($zipFileName)) {
             $zipFileName = $this->helper->getConfig('logfilename') . '_zip_' . $totalFiles . '_files_' . date('Y-m-d_H-i-s') . '.zip';
         } else {
@@ -1006,7 +1021,7 @@ class Log extends \XoopsObject
         // In very rare occasions like newbb the item_id is not in the URL $_REQUEST
         //        require_once __DIR__ . '/plugin/plugin.php';
         //        require_once __DIR__ . '/plugin/Abstract.php';
-        if ($plugin = Userlog\Plugin\Plugin::getPlugin($this->helper->getLogModule()->getVar('dirname'), USERLOG_DIRNAME, true)) {
+        if ($plugin = Plugin\Plugin::getPlugin((string)$this->helper->getLogModule()->getVar('dirname', 'n'))) {
             /*
             // get all module scripts can accept an item_name to check if this script is exist
             $scripts = $plugin->item();

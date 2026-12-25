@@ -1,69 +1,49 @@
-.toggle_block, .toggle_none {
-    -webkit-transition-property: all;
-    transition-property: all;
-    -webkit-transition-duration: 1s;
-            transition-duration: 1s;
-    -webkit-transition-timing-function: ease-in-out;
-            transition-timing-function: ease-in-out;
-    -webkit-transition-delay: 0s;
-            transition-delay: 0s;
-    -webkit-transition: all 1s ease-in-out 0s;
-    transition: all 1s ease-in-out 0s;
+/* UserLog admin and blocks. Everything is scoped to .ul so the theme keeps its own look. */
+.ul {
+    --ul-accent: #24637f;
+    --ul-line: #d8dee6;
+    --ul-soft: #f4f6f8;
+    --ul-muted: #5d6978;
+    --ul-danger: #a5281f;
+    --ul-ok: #246b45;
+    text-align: left;
+    line-height: 1.45;
+    margin: 12px 0;
 }
-
-.toggle_block {
-    visibility: visible;
-    opacity: 1;
-    top: auto;
-}
-
-.toggle_none, .toggle_none div, .toggle_none div div {
-    opacity: 0;
-    top: 0;
-    height: 0;
-    visibility: hidden;
-}
-
-/* .hidden is defined in xoops.css but I add it in rare cases that user don't have that in his/her xoops.css */
-.hidden {
-    visibility: hidden;
-    position: absolute;
-    top: 0;
-    left: 0;
-}
-
-.truncate {
-    white-space: nowrap;
-    overflow: hidden;
-}
-
-.ellipsis {
-    text-overflow: ellipsis;
-}
-
-.string {
-    text-overflow: "...PPK";
-}
-
-.deactive {
-    border: 2px outset ButtonFace;
-    color: GrayText;
-    font-weight: normal;
-    font-style: normal;
-}
-
-.ASC img:hover {
-    -webkit-transform: scaleY(1);
-            transform: scaleY(1);
-    -ms-filter: "FlipV";
-}
-
-.DESC img:hover, .ASC img {
-    -webkit-transform: scaleY(-1);
-            transform: scaleY(-1);
-    -ms-filter: "FlipV";
-}
-
-.outer div.odd:hover, .outer div.even:hover {
-    background-color: #b6c6d7;
-}
+.ul *, .ul *::before, .ul *::after { box-sizing: border-box; }
+.ul h2 { font-size: 1.15em; margin: 0 0 10px; }
+.ul-panel { background: #fff; color: #1c232b; border: 1px solid var(--ul-line); border-radius: 6px; padding: 14px; margin-bottom: 14px; }
+.ul-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
+.ul-grid > .ul-panel { margin: 0; }
+.ul-wide { grid-column: 1 / -1; }
+.ul-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.ul-bar label { display: flex; flex-direction: column; gap: 3px; color: var(--ul-muted); }
+.ul input[type=text], .ul input[type=number], .ul input[type=search], .ul select { padding: 6px 8px; border: 1px solid #b9c2cd; border-radius: 4px; background: #fff; color: #1c232b; min-height: 32px; }
+.ul-btn, .ul input.formButton { display: inline-block; padding: 6px 14px; min-height: 32px; border: 1px solid var(--ul-accent); border-radius: 4px; background: var(--ul-accent); color: #fff; cursor: pointer; text-decoration: none; }
+.ul-btn-quiet { background: #fff; color: var(--ul-accent); }
+.ul-btn-danger { border-color: var(--ul-danger); background: #fff; color: var(--ul-danger); }
+.ul :focus-visible { outline: 3px solid #e0a100; outline-offset: 1px; }
+.ul-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.ul-chip { padding: 2px 10px; border: 1px solid var(--ul-line); border-radius: 12px; background: var(--ul-soft); }
+.ul-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center; margin-bottom: 10px; }
+.ul-scroll { overflow-x: auto; }
+.ul table { width: 100%; border-collapse: collapse; margin: 0; }
+.ul table th, .ul table td { padding: 8px 10px; border-bottom: 1px solid var(--ul-line); text-align: left; vertical-align: top; }
+.ul table th { color: var(--ul-muted); font-weight: 600; background: var(--ul-soft); white-space: nowrap; }
+.ul table tbody tr:hover { background: #eef4f7; }
+.ul-nowrap { white-space: nowrap; }
+.ul-break { overflow-wrap: anywhere; }
+.ul-muted { color: var(--ul-muted); }
+.ul-method { display: inline-block; min-width: 46px; margin-right: 8px; padding: 0 6px; border-radius: 3px; background: var(--ul-soft); border: 1px solid var(--ul-line); font-weight: 600; text-align: center; }
+.ul-method-POST { background: #fdf0d5; border-color: #e5c275; }
+.ul-method-DELETE, .ul-method-PUT { background: #fbe3e1; border-color: #e2a39e; }
+.ul details summary { cursor: pointer; color: var(--ul-accent); }
+.ul dl { display: grid; grid-template-columns: minmax(90px, max-content) 1fr; gap: 4px 12px; margin: 8px 0 0; }
+.ul dt { color: var(--ul-muted); }
+.ul dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 14em; overflow: auto; }
+.ul-state { display: inline-block; padding: 0 9px; border-radius: 10px; border: 1px solid currentColor; color: var(--ul-muted); white-space: nowrap; }
+.ul-state-on { color: var(--ul-ok); }
+.ul-list { list-style: none; margin: 0; padding: 0; }
+.ul-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 6px 0; border-bottom: 1px solid var(--ul-line); }
+.ul-empty { padding: 24px; text-align: center; color: var(--ul-muted); }
+@media (max-width: 700px) { .ul-optional { display: none; } }

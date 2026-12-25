@@ -24,6 +24,10 @@ require_once dirname(dirname(dirname(__DIR__))) . '/include/cp_header.php';
 // require_once  dirname(__DIR__) . '/class/Utility.php';
 require_once dirname(__DIR__) . '/include/common.php';
 
+if (!\XoopsModules\Userlog\Access::isAllowed($GLOBALS['xoopsUser'] ?? null)) {
+    redirect_header(XOOPS_URL . '/modules/system/admin.php', 3, _NOPERM);
+}
+
 $moduleDirName = basename(dirname(__DIR__));
 xoops_load('XoopsFormLoader');
 

@@ -26,6 +26,15 @@ defined('XOOPS_ROOT_PATH') || die('Restricted access');
 require_once __DIR__ . '/common.php';
 
 /**
+ * Honours the extra restriction in admin/addon/perm.php.
+ */
+function xoops_module_pre_update_userlog(\XoopsModule $module): bool
+{
+    return \XoopsModules\Userlog\Access::isAllowed($GLOBALS['xoopsUser'] ?? null);
+}
+
+
+/**
  * @param \XoopsModule $module
  * @param null        $prev_version
  *
@@ -40,6 +49,8 @@ function xoops_module_update_userlog(\XoopsModule $module, $prev_version = null)
         return true;
     }
     $ret = true;
+    // drop the module list that earlier versions reordered; XOOPS rebuilds it
+    \XoopsCache::delete('system_modules_active');
     // first db update
     if (100 == $prev_version) {
         $ret = update_userlog_v100($module);
@@ -52,6 +63,9 @@ function xoops_module_update_userlog(\XoopsModule $module, $prev_version = null)
     }
     if ($prev_version < 116) {
         $ret = update_userlog_v116($module);
+    }
+    if ($prev_version < 121) {
+        $ret = update_userlog_v121($module) && $ret;
     }
     $errors = $module->getErrors();
     if (!empty($errors)) {
@@ -99,10 +113,11 @@ function update_userlog_v114(\XoopsModule $module)
     $logsetsObj = $helper->getHandler('Setting')->getAll();
     $ret        = true;
     foreach ($logsetsObj as $setObj) {
-        if (mb_strpos($setObj->getVar('options'), 'active')) {
+        $options = Userlog\Json::decodeList($setObj->getVar('options', 'n'));
+        if (in_array('active', $options, true)) {
             continue;
         }
-        $setObj->setVar('options', $setObj->getVar('options') . ',active,inside,outside,unset_pass');
+        $setObj->setVar('options', Userlog\Json::encode(array_merge($options, ['active', 'inside', 'outside', 'unset_pass'])));
         if (!$setObj->storeSet(true)) {
             $ret = false;
             $module->setErrors(_AM_USERLOG_SET_ERROR . ' id=' . $setObj->set_id() . ' options=' . $setObj->options());
@@ -157,4 +172,65 @@ function update_userlog_v116(\XoopsModule $module)
     }
 
     return true;
+}
+
+/**
+ * Widen user_ip so that IPv6 addresses fit.
+ *
+ * @param \XoopsModule $module
+ *
+ * @return bool
+ */
+function update_userlog_v121(\XoopsModule $module)
+{
+    $db  = \XoopsDatabaseFactory::getDatabaseConnection();
+    $log = $db->prefix('userlog_log');
+    $ret = true;
+    foreach (userlog_v121_statements($log) as $sql) {
+        if (!$db->exec($sql)) {
+            $module->setErrors('Database update failed: ' . $db->error());
+
+            return false;
+        }
+    }
+
+    // settings: comma separated strings to JSON lists
+    $set    = $db->prefix('userlog_set');
+    $result = $db->query("SELECT set_id, options, scope FROM {$set}");
+    while (false !== ($row = $db->fetchArray($result))) {
+        $options = Userlog\Json::encode(Userlog\Json::decodeList($row['options']));
+        $scope   = Userlog\Json::decodeList($row['scope']);
+        $scope   = $scope ? Userlog\Json::encode($scope) : '';
+        $sql     = "UPDATE {$set} SET options = " . $db->quote($options) . ', scope = ' . $db->quote($scope) . ' WHERE set_id = ' . (int)$row['set_id'];
+        $ret     = $db->exec($sql) && $ret;
+    }
+    // cached copies of the settings are rebuilt from the database
+    Userlog\Setting::getInstance()->cleanCache();
+
+    return $ret;
+}
+
+/**
+ * Changes of the log table for 1.21. Every statement can safely run again.
+ *
+ * @return list<string>
+ */
+function userlog_v121_statements(string $log): array
+{
+    return [
+        "ALTER TABLE {$log}
+            MODIFY log_id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+            MODIFY user_ip VARCHAR(45) NOT NULL DEFAULT '',
+            MODIFY `groups` VARCHAR(255) NOT NULL DEFAULT '',
+            MODIFY zget MEDIUMTEXT NOT NULL,
+            MODIFY request MEDIUMTEXT NOT NULL,
+            MODIFY files MEDIUMTEXT NOT NULL,
+            MODIFY env MEDIUMTEXT NOT NULL,
+            MODIFY session MEDIUMTEXT NOT NULL,
+            MODIFY cookie MEDIUMTEXT NOT NULL,
+            MODIFY header MEDIUMTEXT NOT NULL,
+            MODIFY logger MEDIUMTEXT NOT NULL",
+        // "g1g2" becomes "[1,2]"
+        "UPDATE {$log} SET `groups` = CONCAT('[', REPLACE(SUBSTRING(`groups`, 2), 'g', ','), ']') WHERE `groups` LIKE 'g%'",
+    ];
 }

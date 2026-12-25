@@ -3,14 +3,14 @@
 # irmtfan irmtfan@yahoo.com
 # --------------------------------------------------------
 CREATE TABLE userlog_log (
-  log_id         MEDIUMINT(8) UNSIGNED NOT NULL AUTO_INCREMENT,
+  log_id         INT UNSIGNED         NOT NULL AUTO_INCREMENT,
   log_time       INT(11) UNSIGNED      NOT NULL DEFAULT 0,
   uid            MEDIUMINT(8) UNSIGNED NOT NULL DEFAULT 0,
   uname          VARCHAR(50)           NOT NULL DEFAULT '',
   admin          SMALLINT(1) UNSIGNED  NOT NULL DEFAULT 0,
-  groups         VARCHAR(100)          NOT NULL DEFAULT '',
+  `groups`       VARCHAR(255)          NOT NULL DEFAULT '',
   last_login     INT(11) UNSIGNED      NOT NULL DEFAULT 0,
-  user_ip        VARCHAR(15)           NOT NULL DEFAULT '',
+  user_ip        VARCHAR(45)           NOT NULL DEFAULT '',
   user_agent     VARCHAR(255)          NOT NULL DEFAULT '',
   url            VARCHAR(255)          NOT NULL DEFAULT '',
   script         VARCHAR(20)           NOT NULL DEFAULT '',
@@ -22,21 +22,22 @@ CREATE TABLE userlog_log (
   item_name      VARCHAR(10)           NOT NULL DEFAULT '',
   item_id        INT(11) UNSIGNED      NOT NULL DEFAULT 0,
   request_method VARCHAR(20)           NOT NULL DEFAULT '',
-  zget           TEXT                  NOT NULL,
+  zget           MEDIUMTEXT            NOT NULL,
   post           LONGTEXT              NOT NULL,
-  request        TEXT                  NOT NULL,
-  files          TEXT                  NOT NULL,
-  env            TEXT                  NOT NULL,
-  session        TEXT                  NOT NULL,
-  cookie         TEXT                  NOT NULL,
-  header         TEXT                  NOT NULL,
-  logger         TEXT                  NOT NULL,
+  request        MEDIUMTEXT            NOT NULL,
+  files          MEDIUMTEXT            NOT NULL,
+  env            MEDIUMTEXT            NOT NULL,
+  session        MEDIUMTEXT            NOT NULL,
+  cookie         MEDIUMTEXT            NOT NULL,
+  header         MEDIUMTEXT            NOT NULL,
+  logger         MEDIUMTEXT            NOT NULL,
   PRIMARY KEY (log_id),
   KEY log_time (log_time),
   KEY uid (uid, uname, user_ip),
-  KEY views (uid, groups, script, pagetitle(20), pageadmin, module, item_name, item_id)
+  KEY module (module, log_time),
+  KEY views (uid, `groups`(100), script, pagetitle(20), pageadmin, module, item_name, item_id)
 )
-  ENGINE = MyISAM;
+  ENGINE = InnoDB;
 # --------------------------------------------------------
 
 CREATE TABLE userlog_set (
@@ -49,7 +50,7 @@ CREATE TABLE userlog_set (
   PRIMARY KEY (set_id),
   UNIQUE logby_id (logby, unique_id)
 )
-  ENGINE = MyISAM;
+  ENGINE = InnoDB;
 
 CREATE TABLE userlog_stats (
   stats_id     MEDIUMINT(8) UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -61,4 +62,4 @@ CREATE TABLE userlog_stats (
   PRIMARY KEY (stats_id),
   UNIQUE stats_type_link_period (stats_type, stats_link, stats_period)
 )
-  ENGINE = MyISAM;
+  ENGINE = InnoDB;

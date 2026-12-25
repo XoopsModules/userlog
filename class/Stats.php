@@ -238,16 +238,13 @@ class Stats extends \XoopsObject
                     if (empty($agent)) {
                         continue;
                     }
-                    $browserArr    = $this->helper->getBrowsCap()->getBrowser($agent, true);
-                    $browserParent = !empty($browserArr['Parent']) ? (!empty($browserArr['Crawler']) ? 'crawler: ' : '') . $browserArr['Parent'] : 'unknown';
+                    $browserParent = UserAgent::browser((string)$agent);
+                    $platform      = UserAgent::platform((string)$agent);
                     if (!isset($browsers[$browserParent])) {
                         $browsers[$browserParent] = 0;
                     }
                     $browsers[$browserParent] += $views;
-                    if (!isset($OSes[$browserArr['Platform']])) {
-                        $OSes[$browserArr['Platform']] = 0;
-                    }
-                    $OSes[$browserArr['Platform']] += $views;
+                    $OSes[$platform] = ($OSes[$platform] ?? 0) + $views;
                 }
                 foreach ($browsers as $browser => $views) {
                     $this->update('browser', 0, $views, false, $browser);

@@ -20,8 +20,6 @@
  * @author          XOOPS Project <www.xoops.org> <www.xoops.ir>
  */
 
-use Xmf\Request;
-
 defined('XOOPS_ROOT_PATH') || die('Restricted access');
 
 require_once __DIR__ . '/preloads/autoloader.php';
@@ -30,7 +28,7 @@ $moduleDirName = basename(__DIR__);
 
 // ------------------- Informations ------------------- //
 $modversion = [
-    'version'             => 1.20,
+    'version'             => 1.21,
     'module_status'       => 'Beta 1',
     'release_date'        => '2018/01/12', //yyyy/mm/dd
     'name'                => _MI_USERLOG_NAME,
@@ -68,17 +66,17 @@ $modversion = [
     'module_website_url'  => 'www.xoops.org',
     'module_website_name' => 'XOOPS Project',
     // ------------------- Min Requirements -------------------
-    'min_php'             => '5.5',
-    'min_xoops'           => '2.5.10',
+    'min_php'             => '8.2.0',
+    'min_xoops'           => '2.8.0-Alpha1',
     'min_admin'           => '1.2',
-    'min_db'              => ['mysql' => '5.5'],
+    'min_db'              => ['mysql' => '5.7'],
     // ------------------- Admin Menu -------------------
     'system_menu'         => 1,
     'hasAdmin'            => 1,
     'adminindex'          => 'admin/index.php',
     'adminmenu'           => 'admin/menu.php',
     // ------------------- Main Menu -------------------
-    'hasMain'             => 1,
+    'hasMain'             => 0, // no user-side pages
     // ------------------- Search ---------------------------
     'hasSearch'           => 0,
     //    'search'              => [
@@ -439,53 +437,3 @@ $modversion['config'][] = [
     'options'     => range(0, 100),
     'category'    => 'prob',
 ];
-
-// START add webmaster permission from file to add additional permission check for all webmasters
-global $xoopsOption, $xoopsModule;
-// effective only in admin side
-if (isset($xoopsOption['pagetype']) && 'admin' === $xoopsOption['pagetype'] && is_object($xoopsModule)) {
-    // get dirname
-    $dirname = $xoopsModule->getVar('dirname');
-    // START if dirname is system
-    if ('system' === $dirname && Request::hasVar('fct')) {
-        $moduleHandler = xoops_getHandler('module');
-        // if we are in preferences of modules
-        if ('preferences' === Request::getString('fct') && Request::hasVar('mod')) {
-            $mod     = Request::getInt('mod');
-            $module  = $moduleHandler->get($mod);
-            $dirname = $module->getVar('dirname');
-        }
-        // if we are in modules admin - can be done with onuninstall and onupdate???
-        if ('modulesadmin' === Request::getString('fct') && Request::hasVar('module')) {
-            $dirname = Request::getString('module');
-        }
-
-        // if we are in maintenance - now all modules - how to do it for only one module?
-        if ('maintenance' === Request::getString('fct')) {
-            $dump_modules = Request::getBool('dump_modules', false);
-            $dump_tables  = Request::getBool('dump_tables', false);
-            if (true === $dump_tables || true === $dump_modules) {
-                $dirname = $modversion['dirname'];
-            }
-        }
-    }
-    // END if dirname is system
-
-    // now check permission from file
-    if ($dirname == $modversion['dirname']) {
-        if (file_exists($permFile = XOOPS_ROOT_PATH . '/modules/' . $modversion['dirname'] . '/admin/addon/perm.php')) {
-            $perm = require_once $permFile;
-            if (count($perm['super']['uid']) > 0 || count($perm['super']['group']) > 0) {
-                global $xoopsUser;
-                if (is_object($xoopsUser) && !in_array($xoopsUser->getVar('uid'), $perm['super']['uid'])
-                    && 0 == count(array_intersect($xoopsUser->getGroups(), $perm['super']['group']))) {
-                    $modversion['hasAdmin']    = 0;
-                    $modversion['system_menu'] = 0;
-                    $modversion['tables']      = null;
-                    redirect_header(XOOPS_URL . '/modules/system/help.php?mid=' . (!empty($mod) ? $mod : $xoopsModule->getVar('mid', 's')) . '&amp;page=help', 1, sprintf(_MI_USERLOG_WEBMASTER_NOPERM, implode(',', $perm['super']['uid']), implode(',', $perm['super']['group'])));
-                }
-            }
-        }
-    }
-}
-// END add webmaster permission from file to add additional permission check for all webmasters

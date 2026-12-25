@@ -280,3 +280,12 @@ define('_AM_USERLOG_ERROR_COLUMN', 'Could not create column in database : %s');
 define('_AM_USERLOG_ERROR_BAD_XOOPS', 'This module requires XOOPS %s+ (%s installed)');
 define('_AM_USERLOG_ERROR_BAD_PHP', 'This module requires PHP version %s+ (%s installed)');
 define('_AM_USERLOG_ERROR_TAG_REMOVAL', 'Could not remove tags from Tag Module');
+
+// admin screens
+define('_AM_USERLOG_APPLY', 'Apply');
+define('_AM_USERLOG_CLEAR', 'Clear filters');
+define('_AM_USERLOG_DETAILS', 'Details');
+define('_AM_USERLOG_GUEST', 'Guest');
+define('_AM_USERLOG_EMPTY', 'No entries match. Change or clear the filters, or check that a logging setting is active.');
+define('_AM_USERLOG_LASTDAYS', 'Last days');
+define('_AM_USERLOG_FILTER', 'Filter the views');

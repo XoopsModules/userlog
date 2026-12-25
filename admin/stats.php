@@ -38,8 +38,10 @@ $orderentry       = Request::getString('orderentry', 'DESC');
 $modules          = Request::getArray('modules');
 $moduleScriptItem = Request::getArray('moduleScriptItem');
 $log_timeGT       = Request::getInt('log_timeGT', 1);
-$users            = Request::getArray('users', -1);
-$groups           = Request::getArray('groups', 0);
+$users            = array_map('intval', Request::getArray('users', [-1])) ?: [-1];
+$groups           = array_map('intval', Request::getArray('groups', [0])) ?: [0];
+$sortentry        = in_array($sortentry, ['count', 'module', 'module_name', 'module_count'], true) ? $sortentry : 'count';
+$orderentry       = 'ASC' === strtoupper($orderentry) ? 'ASC' : 'DESC';
 
 // update all time stats
 $statsObj = Userlog\Stats::getInstance();
@@ -87,7 +89,7 @@ if (!empty($userViews)) {
 }
 $criteria = new \CriteriaCompo();
 $criteria->add(new \Criteria('groups', '%g%', 'LIKE')); // Why cannot use this?: $criteria->add(new \Criteria("groups", "", "!="))
-$criteria->setGroupBy('groups');
+$criteria->setGroupBy('`groups`');
 $criteria->setLimit(10);
 $groupViews = $helper->getHandler('Log')->getCounts($criteria);
 if (!empty($groupViews)) {

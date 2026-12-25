@@ -50,6 +50,11 @@ $scope = Request::getArray('scope', '', 'post');
 
 $startentry = Request::getInt('startentry', 0);
 
+// every change needs a valid token; delete and cache cleaning ask first
+if (('addsetting' === $op || ('del' === $op && Request::getBool('confirm', false, 'post')) || ('cleanCash' === $op && 'POST' === Request::getMethod()))
+    && !$GLOBALS['xoopsSecurity']->check()) {
+    redirect_header('setting.php', 3, implode('<br>', $GLOBALS['xoopsSecurity']->getErrors()));
+}
 switch ($op) {
     case 'del':
         if (empty($set_id)) {
@@ -57,6 +62,7 @@ switch ($op) {
         }
         $confirm = Request::getString('confirm', 0, 'post');
         if ($confirm) {
+            $msgDel = '';
             if ($logsetObj->deleteFile($logsetObj->logby(), $logsetObj->getVar('unique_id'))) { //use getVar to get IP long
                 $msgDel = _AM_USERLOG_SET_CLEANCACHE_SUCCESS;
             }
@@ -110,8 +116,8 @@ switch ($op) {
             $option = array_merge(['log_id', 'log_time'], $option);
         }
         $options_arr = $logsetObj->getOptions($option, 'key'); // empty means all. sanitize options
-        $logsetObj->setVar('options', implode(',', $options_arr));
-        $logsetObj->setVar('scope', implode(',', $scope));
+        $logsetObj->setVar('options', Userlog\Json::encode(array_values(array_unique($options_arr))));
+        $logsetObj->setVar('scope', $scope ? Userlog\Json::encode(array_values($scope)) : '');
         if ($logsetObj->storeSet(true)) {
             $message .= '<br>' . _AM_USERLOG_SET_CACHE;
         } else {
@@ -123,6 +129,11 @@ switch ($op) {
         redirect_header('setting.php', 1, _AM_USERLOG_SET_CANCEL);
     // no break
     case 'cleanCash':
+        if ('POST' !== Request::getMethod()) {
+            xoops_confirm(['op' => 'cleanCash'], 'setting.php', _AM_USERLOG_SET_CLEANCACHE_ALL);
+            xoops_cp_footer();
+            break;
+        }
         // delete all settings caches
         if ($numfiles = $logsetObj->cleanCache()) {
             redirect_header('setting.php', 1, sprintf(_AM_USERLOG_SET_CLEANCACHE_SUCCESS, $numfiles));
@@ -150,7 +161,7 @@ switch ($op) {
             $sets[$id]['logby'] = $logsetObj->all_logby[$set['logby']];
 
             // options to title
-            $options              = $logsetObj->getOptions($set['options'], 'title');
+            $options              = $logsetObj->getOptions(Userlog\Json::decodeList($set['options']), 'title');
             $sets[$id]['active']  = !empty($options['active']); // add active option to smarty var
             $sets[$id]['options'] = implode(',', $options);
 
@@ -159,7 +170,7 @@ switch ($op) {
                 $sets[$id]['scope'] = _ALL; // no scope means all
                 continue;
             }
-            $scope   = explode(',', $set['scope']);
+            $scope   = Userlog\Json::decodeList($set['scope']);
             $dir_str = '';
             foreach ($scope as $sc) {
                 if (isset($dirNames[$sc])) {
@@ -190,7 +201,7 @@ switch ($op) {
         $unique_idEle = new \XoopsFormText(_AM_USERLOG_SET_UNIQUE_ID, 'unique_id', 10, 20, $logsetObj->unique_id());
         $unique_idEle->setDescription(_AM_USERLOG_SET_UNIQUE_ID_DSC);
 
-        $options_arr        = explode(',', $logsetObj->options());
+        $options_arr        = Userlog\Json::decodeList($logsetObj->getVar('options', 'n'));
         $optionEle          = new \XoopsFormCheckBox(_AM_USERLOG_SET_OPTIONS, 'option[]', $options_arr);
         $optionEle->columns = 4;
         $headers            = $logsetObj->getOptions('', 'title');
@@ -204,7 +215,7 @@ switch ($op) {
         $optionEle = new \XoopsFormLabel(_AM_USERLOG_SET_OPTIONS, $check_all . "<br\>" . $optionEle->render());
         $optionEle->setDescription(_AM_USERLOG_SET_OPTIONS_DSC);
 
-        $scope_arr         = explode(',', $logsetObj->scope());
+        $scope_arr         = Userlog\Json::decodeList($logsetObj->getVar('scope', 'n'));
         $scopeEle          = new \XoopsFormCheckBox(_AM_USERLOG_SET_SCOPE, 'scope[]', $scope_arr);
         $scopeEle->columns = 4;
         $scopeEle->addOptionArray($dirNames);

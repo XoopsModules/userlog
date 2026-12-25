@@ -41,7 +41,7 @@ class SettingHandler extends \XoopsPersistableObjectHandler
     /**
      * @param null|\XoopsDatabase $db
      */
-    public function __construct(\XoopsDatabase $db = null)
+    public function __construct(?\XoopsDatabase $db = null)
     {
         /** @var Userlog\Helper $this ->helper */
         $this->helper = Userlog\Helper::getInstance();

@@ -23,14 +23,9 @@ namespace XoopsModules\Userlog;
  * @author          XOOPS Project <www.xoops.org> <www.xoops.ir>
  */
 
-use phpbrowscap;
-use phpbrowscap\Browscap;
 use Xmf\Request;
 
 defined('XOOPS_ROOT_PATH') || die('Restricted access');
-require_once __DIR__ . '/phpbrowscap/Browscap.php';
-
-// The Browscap class is in the phpbrowscap namespace, so import it
 use XoopsModules\Userlog;
 
 /**
@@ -44,7 +39,6 @@ class Helper extends \Xmf\Module\Helper
     public $logext       = 'log';
     public $cookiePrefix = '';
     public $groupList;
-    public $browscap;
 
     /**
      * @param $debug
@@ -139,15 +133,6 @@ class Helper extends \Xmf\Module\Helper
         return $this->groupList;
     }
 
-    public function getBrowsCap()
-    {
-        if (null === $this->browscap) {
-            $this->initBrowsCap();
-        }
-
-        return $this->browscap;
-    }
-
     /**
      * @param null $name
      * @param null $value
@@ -207,7 +192,7 @@ class Helper extends \Xmf\Module\Helper
         if (empty($keys)) {
             return $array;
         } // all keys
-        $keyarr = is_string($keys) ? explode(',', $keys) : $keys;
+        $keyarr = is_string($keys) ? Json::decodeList($keys) : $keys;
         if (empty($keyarr[0])) {
             return $array;
         } // all keys
@@ -344,32 +329,6 @@ class Helper extends \Xmf\Module\Helper
         $groupHandler    = xoops_getHandler('member');
         $this->groupList = $groupHandler->getGroupList();
         $this->addLog('INIT GROUP LIST');
-    }
-
-    /**
-     * @return bool
-     */
-    private function initBrowsCap()
-    {
-        $browscapCache = XOOPS_CACHE_PATH . '/browscap';
-        // force to create file if not exist
-        $folderHandler = \XoopsFile::getHandler('folder', $browscapCache, true);
-        if (!$folderHandler->pwd()) {
-            // Errors Warning: mkdir() [function.mkdir]: Permission denied in file /class/file/folder.php line 529
-            $this->addLog("Cannot create folder ({$browscapCache})");
-
-            return false;
-        }
-        // Creates a new Browscap object (loads or creates the cache)
-        // $bc = new Browscap('path/to/the/cache/dir');
-        try {
-            $this->browscap = new phpbrowscap\Browscap($browscapCache);
-        }
-        catch (phpbrowscap\Exception $e) {
-        }
-        $this->addLog('INIT BrowsCap');
-
-        return true;
     }
 
     /**

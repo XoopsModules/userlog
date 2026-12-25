@@ -1,159 +1,139 @@
 <{$logo}>
-<div class="odd border x-small">
-    <div class="floatleft left">
-        <{if $logs}>
-            <{$status}> <{$pages}> <{$smarty.const._AM_USERLOG_LOG_PAGE}>
-        <{else}>
-            <{$smarty.const._AM_USERLOG_LOG_ERROR}>
+<div class="ul">
+    <div class="ul-panel">
+        <form class="ul-bar" action="logs.php" method="get">
+            <label><{$smarty.const._AM_USERLOG_UNAME}>
+                <input type="search" name="options[uname]" value="<{$filters.uname|escape}>" size="14"></label>
+            <label><{$smarty.const._AM_USERLOG_USER_IP}>
+                <input type="search" name="options[user_ip]" value="<{$filters.user_ip|escape}>" size="16"></label>
+            <label><{$smarty.const._AM_USERLOG_MODULE}>
+                <input type="search" name="options[module]" value="<{$filters.module|escape}>" size="12"></label>
+            <label><{$smarty.const._AM_USERLOG_URL}>
+                <input type="search" name="options[url]" value="<{$filters.url|escape}>" size="24"></label>
+            <label><{$smarty.const._AM_USERLOG_REQUEST_METHOD}>
+                <select name="options[request_method]">
+                    <option value=""><{$smarty.const._ALL}></option>
+                    <{foreach from=['GET', 'POST', 'PUT', 'DELETE'] item=m}>
+                        <option value="<{$m}>"<{if $filters.request_method == $m}> selected<{/if}>><{$m}></option>
+                    <{/foreach}>
+                </select></label>
+            <label><{$smarty.const._AM_USERLOG_LASTDAYS}>
+                <input type="number" name="options[log_timeGT]" value="<{$filters.log_timeGT|escape}>" min="1" style="width:7em"></label>
+            <label><{$smarty.const._AM_USERLOG_ENGINE}>
+                <select name="engine" onchange="this.form.submit()">
+                    <option value="db"<{if $engine == 'db'}> selected<{/if}>><{$smarty.const._AM_USERLOG_ENGINE_DB}></option>
+                    <option value="file"<{if $engine == 'file'}> selected<{/if}>><{$smarty.const._AM_USERLOG_ENGINE_FILE}></option>
+                </select></label>
+            <{if $engine == 'file'}>
+                <label><{$smarty.const._AM_USERLOG_FILE}>
+                    <select name="file[]" multiple size="4">
+                        <{foreach from=$logFiles key=path item=label}>
+                            <option value="<{$path|escape}>"<{if in_array($path, $selectedFiles)}> selected<{/if}>><{$label|escape}></option>
+                        <{/foreach}>
+                    </select></label>
+            <{/if}>
+            <label><{$smarty.const._AM_USERLOG_LOGS_PERPAGE}>
+                <input type="number" name="limitentry" value="<{$limitentry}>" min="1" max="500" style="width:6em"></label>
+            <input type="hidden" name="sortentry" value="<{$sortentry}>">
+            <input type="hidden" name="orderentry" value="<{$orderentry}>">
+            <{foreach from=$extraFilters key=key item=val}>
+                <input type="hidden" name="options[<{$key|escape}>]" value="<{$val|escape}>">
+            <{/foreach}>
+            <button class="ul-btn" type="submit"><{$smarty.const._AM_USERLOG_APPLY}></button>
+            <a class="ul-btn ul-btn-quiet" href="logs.php?engine=<{$engine}>"><{$smarty.const._AM_USERLOG_CLEAR}></a>
+        </form>
+        <{if $extraFilters}>
+            <div class="ul-chips">
+                <{foreach from=$extraFilters key=key item=val}>
+                    <span class="ul-chip"><{$key|escape}>: <{$val|escape}></span>
+                <{/foreach}>
+            </div>
         <{/if}>
-        <{if $options}>
-            <span class="xo-buttons">
-            <a class="ui-corner-all tooltip" title="<{$smarty.const._RESET}>"
-               href="logs.php?op=<{if $query_entry}><{$query_entry}><{/if}>">
-                <img src="<{xoModuleIcons16 on.png}>" alt="<{$smarty.const._RESET}>"
-                     title="<{$smarty.const._RESET}>"><{$smarty.const._RESET}>
-            </a>
-        </span>
-        <{/if}>
-        <div class="cursorpointer bold"
-             onclick="ToggleBlock('formhead',(this.firstElementChild || this.children[0]) , '<{xoModuleIcons16 green.gif}>', '<{xoModuleIcons16 green_off.gif}>','<{$smarty.const._AM_USERLOG_HIDE_FORM}>','<{$smarty.const._AM_USERLOG_SHOW_FORM}>','toggle_block','toggle_none')">
-            <img id="<{$formHeadToggle.icon}>"
-                 src="<{if $formHeadToggle.icon == 'green'}><{xoModuleIcons16 green.gif}><{else}><{xoModuleIcons16 green_off.gif}><{/if}>"
-                 alt="<{$formHeadToggle.alt}>"
-                 title="<{$formHeadToggle.alt}>"><span id="formheadtext"><{$formHeadToggle.alt}></span>
-        </div>
     </div>
-    <div class="floatright left"><{$formNav}></div>
-    <div class="clear"></div>
-</div>
-<div class="even border x-small">
-    <div id="formhead" class="<{$formHeadToggle.toggle}>">
-        <{$formHead}>
-        <div class="clear"></div>
-    </div>
-    <div class="clear"></div>
-</div>
-<{if $options}>
-    <div class="even border x-small">
-        <{foreach item=val key=op from=$options}>
-            <{assign var=header value=$op|replace:'GT':''|replace:'LT':''}>
-            <{assign var=tt value=$op|replace:$header:''|replace:'GT':'>'|replace:'LT':'<'}>
-            <{if $headers.$header}><{$headers.$header}><{$tt}><{else}><{$headers.request_method}>[<{$op}>]<{/if}>=
-            <b><{$val}></b>
-            <br>
-        <{/foreach}>
-    </div>
-<{/if}>
-<{if $logs}>
-    <{assign var=widthC value=5}>
-    <div class="outer">
-        <{if $pages gt 1}>
-            <form name="bulk" action="logs.php?op=<{if $query_page}>&amp;<{$query_page}><{/if}>
-                <{if $query_entry}><{$query_entry}><{/if}>" method="POST" onsubmit="if(window.document.bulk.op.value =='') {return false;}
-                  else if (window.document.bulk.op.value =='del') {return deleteSubmitValid();}
-                  else {window.document.bulk.limitentry.value = 0};">
-                <{securityToken}><{*//mb*}>
-                <input type="hidden" name="confirm" value="1">
-                <input type="hidden" name="log_id" value="bulk">
-                <input type="hidden" name="limitentry" value="<{$limitentry}>">
-                <div class="floatright xo-buttons">
-                    <select name="op">
+
+    <div class="ul-panel">
+        <div class="ul-toolbar">
+            <span><{$status}></span>
+            <{if $rows}>
+                <form class="ul-bar" action="logs.php?op=<{$query_entry}><{if $query_page}>&amp;<{$query_page}><{/if}>" method="post"
+                      onsubmit="return this.op.value !== 'del' || confirm('<{$smarty.const._AM_USERLOG_LOG_DELETE_CONFIRM|escape:'javascript'}>');">
+                    <{securityToken}>
+                    <input type="hidden" name="confirm" value="1">
+                    <input type="hidden" name="log_id" value="bulk">
+                    <select name="op" required aria-label="<{$smarty.const._AM_USERLOG_LOG_SELECT_BULK}>">
                         <option value=""><{$smarty.const._AM_USERLOG_LOG_SELECT_BULK}></option>
-                        <option value="del"><{$smarty.const._AM_USERLOG_LOG_PURGE_ALL}></option>
                         <option value="export-csv"><{$smarty.const._AM_USERLOG_LOG_EXPORT_CSV_ALL}></option>
+                        <{if $engine == 'db'}><option value="del"><{$smarty.const._AM_USERLOG_LOG_PURGE_ALL}></option><{/if}>
                     </select>
-                    <input class="formButton" type="submit" name="submitbulk" value="<{$smarty.const._SUBMIT}>"
-                           title="<{$smarty.const._SUBMIT}>">
+                    <button class="ul-btn ul-btn-quiet" type="submit"><{$smarty.const._AM_USERLOG_APPLY}></button>
+                </form>
+            <{/if}>
+        </div>
+        <{if $rows}>
+            <form name="select" action="logs.php?op=<{$query_entry}><{if $query_page}>&amp;<{$query_page}><{/if}>" method="post"
+                  onsubmit="if (!this.querySelector('[name=\'log_id[]\']:checked')) { alert('<{$smarty.const._AM_USERLOG_LOG_ERRORSELECT|escape:'javascript'}>'); return false; } return this.op.value !== 'del' || confirm('<{$smarty.const._AM_USERLOG_LOG_DELETE_CONFIRM|escape:'javascript'}>');">
+                <{securityToken}>
+                <input type="hidden" name="confirm" value="1">
+                <div class="ul-scroll">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th><input type="checkbox" aria-label="<{$smarty.const._ALL}>"
+                                       onclick="this.form.querySelectorAll('[name=\'log_id[]\']').forEach(c => c.checked = this.checked)"></th>
+                            <{foreach from=$columns key=key item=column}>
+                                <th<{if $key == 'user_ip' || $key == 'module'}> class="ul-optional"<{/if}>>
+                                    <a href="<{$column.url}>"><{$column.title}></a><{if $sortentry == $key}> <{if $orderentry == 'ASC'}>&#9650;<{else}>&#9660;<{/if}><{/if}>
+                                </th>
+                            <{/foreach}>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <{foreach from=$rows key=id item=row}>
+                            <tr>
+                                <td><input type="checkbox" name="log_id[]" value="<{$id|escape}>" aria-label="<{$id|escape}>"></td>
+                                <td class="ul-nowrap"><{$row.time|escape}></td>
+                                <td>
+                                    <{if $row.uid > 0}>
+                                        <a href="<{$xoops_url}>/userinfo.php?uid=<{$row.uid}>"><{$row.uname|escape:'html':'UTF-8':false}></a>
+                                    <{else}>
+                                        <span class="ul-muted"><{$smarty.const._AM_USERLOG_GUEST}></span>
+                                    <{/if}>
+                                </td>
+                                <td class="ul-optional ul-break"><a href="logs.php?engine=<{$engine}>&amp;options[user_ip]=<{$row.user_ip|escape:'url'}>"><{$row.user_ip|escape}></a></td>
+                                <td class="ul-optional"><{if $row.module == 'system-root'}><{$smarty.const._YOURHOME}><{else}><{$row.module|escape}><{/if}></td>
+                                <td class="ul-break">
+                                    <span class="ul-method ul-method-<{$row.method|escape}>"><{$row.method|escape}></span><{$row.url|escape}>
+                                    <{if $row.details}>
+                                        <details>
+                                            <summary><{$smarty.const._AM_USERLOG_DETAILS}></summary>
+                                            <dl>
+                                                <{foreach from=$row.details key=title item=value}>
+                                                    <dt><{$title}></dt>
+                                                    <dd><{$value|escape}></dd>
+                                                <{/foreach}>
+                                            </dl>
+                                        </details>
+                                    <{/if}>
+                                </td>
+                            </tr>
+                        <{/foreach}>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="ul-toolbar" style="margin-top:10px">
+                    <div class="ul-bar">
+                        <select name="op" required aria-label="<{$smarty.const._AM_USERLOG_LOG_SELECT}>">
+                            <option value=""><{$smarty.const._AM_USERLOG_LOG_SELECT}></option>
+                            <option value="export-csv"><{$smarty.const._AM_USERLOG_LOG_EXPORT_CSV_SELECT}></option>
+                            <{if $engine == 'db'}><option value="del"><{$smarty.const._AM_USERLOG_LOG_DELETE_SELECT}></option><{/if}>
+                        </select>
+                        <button class="ul-btn ul-btn-quiet" type="submit"><{$smarty.const._AM_USERLOG_APPLY}></button>
+                    </div>
+                    <{$pagenav}>
                 </div>
             </form>
+        <{else}>
+            <p class="ul-empty"><{$smarty.const._AM_USERLOG_EMPTY}></p>
         <{/if}>
-        <form name="select"
-              action="logs.php?op=<{if $query_page}>&amp;<{$query_page}><{/if}><{if $query_entry}><{$query_entry}><{/if}>"
-              method="POST"
-              onsubmit="if(window.document.select.op.value =='') {return false;} else if (window.document.select.op.value =='del') {return deleteSubmitValid('log_id[]');} else if (isOneChecked('log_id[]')) {return true;} else {alert('<{$smarty.const._AM_USERLOG_LOG_ERRORSELECT}>'); return false;};">
-            <input type="hidden" name="confirm" value="1">
-            <div class="floatleft">
-                <a href="#submitDown"><img src="<{xoModuleIcons16 down.png}>" alt="<{$smarty.const._AM_USERLOG_DOWN}>"
-                                           title="<{$smarty.const._AM_USERLOG_DOWN}>"></a>
-                <select name="op">
-                    <option value=""><{$smarty.const._AM_USERLOG_LOG_SELECT}></option>
-                    <option value="del"><{$smarty.const._AM_USERLOG_LOG_DELETE_SELECT}></option>
-                    <option value="export-csv"><{$smarty.const._AM_USERLOG_LOG_EXPORT_CSV_SELECT}></option>
-                </select>
-                <input id="submitUp" class="formButton" type="submit" name="submitselect"
-                       value="<{$smarty.const._SUBMIT}>" title="<{$smarty.const._SUBMIT}>">
-            </div>
-            <{$pagenav}>
-            <div class="clear"></div>
-            <div class="head boxshadow1 border x-small">
-                <div class="width1 floatleft center">
-                    <{$smarty.const._ALL}>:
-                </div>
-                <div class="width1 floatleft center">
-                    <input title="<{$smarty.const._ALL}>" type="checkbox" name="id_check" id="id_check" value="1"
-                           onclick="xoopsCheckAll('select', 'id_check');">
-                </div>
-                <{foreach item=title key=header from=$headers}>
-                    <div title="<{$title}>"
-                         class="truncate width<{if $header == "admin" || $header == "pageadmin" || $header == "log_id" || $header == "uid" || $header == "item_name" || $header == "item_id"}>1<{else}><{$widthC}><{/if}> floatleft center">
-                        <a class="ui-corner-all tooltip <{$orderentry}>" title="<{$title}>"
-                           href="logs.php?limitentry=<{$limitentry}>&amp;sortentry=<{$header}><{if $query_page}>&amp;<{$query_page}><{/if}><{if $sortentry eq $header}>&amp;orderentry=<{if $orderentry eq 'DESC'}>ASC<{else}>DESC<{/if}><{/if}> "
-                           alt="<{$title}>"><{if $sortentry eq $header}><img
-                                src="<{xoModuleIcons16 DESC.png}>"><{/if}><{$title}></a>
-                    </div>
-                <{/foreach}>
-                <div class="clear"></div>
-            </div>
-            <{foreach item=log key=log_id from=$logs}>
-                <div class="<{cycle values='even,odd'}> border x-small">
-                    <div class="width1 floatleft center">
-                        <input type="image" src="<{xoModuleIcons16 delete.png}>" alt="<{$smarty.const._DELETE}>"
-                               title="<{$smarty.const._DELETE}>"
-                               onclick="window.document.select.op.value ='del';window.document.getElementById('log_id[<{$log_id}>]').checked = true; window.document.forms.select.click();">
-                    </div>
-                    <div class="width1 floatleft center">
-                        <input type="checkbox" name="log_id[]" id="log_id[<{$log_id}>]" value="<{$log_id}>">
-                    </div>
-                    <{foreach item=title key=header from=$headers}>
-                        <div title="<{$log.$header}>"
-                             class="edit_col truncate width<{if $header == "admin" || $header == "pageadmin" || $header == "log_id" || $header == "uid" || $header == "item_name" || $header == "item_id"}>1<{else}><{$widthC}><{/if}> floatleft center">
-                            <{if $header == "uname"}>
-                                <a href="<{$xoops_url}>/userinfo.php?uid=<{$log.uid}>"><{$log.uname}></a>
-                            <{elseif $header == "user_ip"}>
-                                <a href="http://www.whois.sc/<{$log.user_ip}>"><{$log.user_ip}></a>
-                            <{elseif $header == "admin" || $header == "pageadmin"}>
-                                <{if $log.$header == 1}><{$smarty.const._YES}><{else}><{$smarty.const._NO}><{/if}>
-                            <{elseif $header == "referer"}>
-                                <a href="<{$log.referer}>"><{$log.referer}></a>
-                            <{elseif $header == "item_id"}>
-                                <{if $log.item_id gt 0}><{$log.item_id}><{/if}>
-                            <{else}>
-                                <{$log.$header}>
-                            <{/if}>
-                        </div>
-                    <{/foreach}>
-                    <div class="clear"></div>
-                </div>
-            <{/foreach}>
-        </form>
-        <div class="floatleft">
-            <a id="submitDown" href="#submitUp"><img src="<{xoModuleIcons16 up.png}>"
-                                                     alt="<{$smarty.const._AM_USERLOG_UP}>"
-                                                     title="<{$smarty.const._AM_USERLOG_UP}>"></a>
-        </div>
-        <{$pagenav}>
-        <div class="clear"></div>
     </div>
-<{/if}>
-<{$form}>
-<script type="text/javascript">
-    function deleteSubmitValid($name) {
-        if ($name == null || isOneChecked($name)) {
-            return confirm('<{$smarty.const._AM_USERLOG_LOG_DELETE_CONFIRM}>');
-        } else {
-            alert('<{$smarty.const._AM_USERLOG_LOG_DELETE_ERRORSELECT}>');
-            return false;
-        }
-        return false;
-    }
-</script>
+</div>

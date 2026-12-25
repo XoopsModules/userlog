@@ -131,10 +131,9 @@ class Query
                 $block[$log_id]['msg']     .= ('register' === $block[$log_id]['loginOrRegister']) ? _ERRORS : _US_INCORRECTLOGIN;
                 $block[$log_id]['color']   = 'RED';
             }
-            $GLOBALS['XoopsModuleConfig']->setConfig('format_date', $this->helper->getConfig('format_date_history'));
-            $block[$log_id]['log_time'] = $loginObj->getLogTime();
+            $block[$log_id]['log_time'] = $this->helper->formatTime($loginObj->getVar('log_time'), $this->helper->getConfig('format_date_history'));
+            unset($block[$log_id]['pass'], $block[$log_id]['vpass']);
         }
-        unset($block[$log_id]['pass'], $block[$log_id]['vpass']);
 
         return $block;
     }
@@ -295,9 +294,15 @@ class Query
         }
         $block = [];
         foreach ($modulesadminObjs as $maObj) {
-            $query = parse_url($maObj->referer(), PHP_URL_QUERY);
-            parse_str($query, $moduleAdmin);
-            $moduleAdmin['op_lang']          = constant('_AM_SYSTEM_MODULES_' . mb_strtoupper($moduleAdmin['op']));
+            $moduleAdmin = [];
+            parse_str((string)parse_url((string)$maObj->getVar('referer', 'n'), PHP_URL_QUERY), $moduleAdmin);
+            $op     = is_string($moduleAdmin['op'] ?? null) ? $moduleAdmin['op'] : '';
+            $module = is_string($moduleAdmin['module'] ?? null) ? $moduleAdmin['module'] : '';
+            if ('' === $op || '' === $module) {
+                continue;
+            }
+            $constant                        = '_AM_SYSTEM_MODULES_' . mb_strtoupper($op);
+            $moduleAdmin['op_lang']          = defined($constant) ? constant($constant) : $op;
             $moduleAdmin['log_time']         = $maObj->getLogTime();
             $block[$maObj->getVar('log_id')] = $moduleAdmin;
         }

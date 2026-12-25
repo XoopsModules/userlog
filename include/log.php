@@ -43,13 +43,22 @@ $setting   = $scope = '';
 list($setting, $scope) = $logsetObj->getSet();
 
 // if there is a setting and setting is active
-if (!empty($setting) && mb_strpos($setting, 'active')) {
+$setting = Userlog\Json::decodeList($setting);
+if (in_array('active', $setting, true)) {
     // check scope
-    if (!empty($scope)) { // empty scope means ALL
-        $scope_arr = explode(',', $scope);
+    $scope_arr = Userlog\Json::decodeList($scope);
+    if ($scope_arr) { // empty scope means ALL
         // if this URI is not in scope return
-        if (!in_array($helper->getLogModule()->dirname(), $scope_arr)) {
+        if (!in_array($helper->getLogModule()->dirname(), $scope_arr, true)) {
             return true;
+        }
+    }
+
+    // Pages outside any module use the System module object; its name is still a language constant.
+    if ('system-root' === $helper->getLogModule()->dirname()) {
+        xoops_loadLanguage('modinfo', 'system');
+        if (defined('_MI_SYSTEM_NAME')) {
+            $helper->getLogModule()->setVar('name', _MI_SYSTEM_NAME);
         }
     }
 
@@ -73,6 +82,8 @@ if (!empty($setting) && mb_strpos($setting, 'active')) {
             }
         }
     }
+    // Views below read the module manifest, so use the real folder name. The stored values
+    // were read above and keep 'system-root' for pages outside any module.
     if ('system-root' === $helper->getLogModule()->dirname()) {
         $helper->getLogModule()->setVar('dirname', 'system');
     }
@@ -112,26 +123,3 @@ if (!empty($setting) && mb_strpos($setting, 'active')) {
 }
 // update all time stats
 $statsObj->updateAll('log', $helper->getConfig('probstatsallhit')); // default prob = 1
-
-// START to log redirects when $xoopsConfig['redirect_message_ajax'] = true
-// We need to shift the position of userlog to the top of 'system_modules_active' cache file list.
-// because to log redirect pages when $xoopsConfig['redirect_message_ajax'] = true IF eventCoreIncludeFunctionsRedirectheader in system module runs first it will exit()
-// IMO It is a bug in XOOPS255/modules/system/preloads/core.php
-// IMO exit() should be commented or we should find some way to make sure all eventCoreIncludeFunctionsRedirectheader events will run before any exit();
-/*
-if (!headers_sent() && isset($xoopsConfig['redirect_message_ajax']) && $xoopsConfig['redirect_message_ajax']) {
-    $_SESSION['redirect_message'] = $args[2];
-    header("Location: " . preg_replace("/[&]amp;/i", '&', $url));
-    exit(); // IMO exit() should be commented
-}
-*/
-if ($modules_list = \XoopsCache::read('system_modules_active')) {
-    $key = array_search(USERLOG_DIRNAME, $modules_list, true);
-    // if userlog is not in the top
-    if (0 != $key) {
-        unset($modules_list[$key]);
-        array_unshift($modules_list, USERLOG_DIRNAME);
-        \XoopsCache::write('system_modules_active', $modules_list);
-    }
-}
-// END to log redirects when $xoopsConfig['redirect_message_ajax'] = true

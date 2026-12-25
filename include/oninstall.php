@@ -20,3 +20,12 @@
  */
 defined('XOOPS_ROOT_PATH') || die('Restricted access');
 require_once __DIR__ . '/common.php';
+
+/**
+ * Honours the extra restriction in admin/addon/perm.php.
+ */
+function xoops_module_pre_install_userlog(\XoopsModule $module): bool
+{
+    return \XoopsModules\Userlog\Access::isAllowed($GLOBALS['xoopsUser'] ?? null);
+}
+

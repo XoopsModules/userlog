@@ -107,7 +107,7 @@ class Setting extends \XoopsObject
     {
         if ($this->setDb(true)) {
             // use $this->getVar('unique_id') (int ip) instead of $this->unique_id() (string ip)
-            if ($this->setFile($this->logby(), $this->getVar('unique_id'), [$this->options(), $this->scope()])) {
+            if ($this->setFile($this->logby(), $this->getVar('unique_id'), [$this->getVar('options', 'n'), $this->getVar('scope', 'n')])) {
                 return true;
             }
         }
@@ -169,14 +169,14 @@ class Setting extends \XoopsObject
                 in_array($sLogbyId, $gid_unique_gid)
                 || // if ip setting exist in db return it
                 $sLogbyId == $ip_unique_ip) {
-                $sets = [$setObj->options(), $setObj->scope()];
+                $sets = [$setObj->getVar('options', 'n'), $setObj->getVar('scope', 'n')];
                 $this->setFile($sLogby, $sUnique_id, $sets); // build cache
 
                 return $sets;
             }
             // if all exist in db
             if (0 == $sUnique_id) {
-                $sets = [$setObj->options(), $setObj->scope()];
+                $sets = [$setObj->getVar('options', 'n'), $setObj->getVar('scope', 'n')];
                 $this->setFile('all', 0, $sets); // build cache
 
                 return $sets;
@@ -300,13 +300,13 @@ class Setting extends \XoopsObject
             $uname      = $this->helper->getUser()->getVar('uname');
             $last_login = $this->helper->getUser()->getVar('last_login');
             $admin      = $this->helper->getUser()->isAdmin();
-            $groups     = 'g' . implode('g', array_unique($this->helper->getUser()->getGroups())); // g1g2
+            $groups     = array_values(array_unique(array_map('intval', $this->helper->getUser()->getGroups())));
         } else {
             $uid        = 0;
             $uname      = '';
             $last_login = 0;
             $admin      = 0;
-            $groups     = 'g' . XOOPS_GROUP_ANONYMOUS; // g3
+            $groups     = [(int)XOOPS_GROUP_ANONYMOUS];
         }
         $tempUserLog = explode('/', $_SERVER['PHP_SELF']);
         $options     = [
@@ -373,7 +373,7 @@ class Setting extends \XoopsObject
             'pagetitle'      => [
                 'type'  => 'text',
                 'title' => _AM_USERLOG_PAGETITLE,
-                'value' => isset($GLOBALS['xoopsTpl']) ? $GLOBALS['xoopsTpl']->get_template_vars('xoops_pagetitle') : '',
+                'value' => isset($GLOBALS['xoopsTpl']) ? $GLOBALS['xoopsTpl']->getTemplateVars('xoops_pagetitle') : '',
             ],
             'pageadmin'      => [
                 'type'  => 'bool',
@@ -490,8 +490,8 @@ class Setting extends \XoopsObject
             ],
         ];
         $ret         = $this->helper->getFromKeys($options, $option);
-        // patch Login/Register History
-        if (isset($ret['post']['value'])) {
+        // patch Login/Register History. It checks the password, so only when values are wanted.
+        if (('value' === $V || '' === $V) && !empty($ret['post']['value'])) {
             $ret['post']['value'] = $this->helper->patchLoginHistory($ret['post']['value'], $uid, !empty($ret['unset_pass']['value']));
         }
         if (empty($V)) {
