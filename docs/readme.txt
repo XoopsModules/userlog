@@ -74,10 +74,10 @@ Features:
 User ID,Username,Is Admin?(y/n),Groups,User Last Visit,User IP,User agent,URL (Request URI),Script name,Referer URI,Page title,Is Page admin?(y/n),Module dirname,Module name,Item name,Item ID,Request method (GET, POST, ...),$_GET,$_POST,$_REQUEST,$_FILES,$_ENV,$_SESSION,$_COOKIE,Headers list,Logger
 [/quote]
 - Any active module in your installation can be selected and userlog will log users activities only in those modules.
-- You can navigate/delete/purge/export to CSV user logs in admin/logs.
+- You can navigate/delete/purge/export to JSON user logs in admin/logs.
 - You can render logs from database or file source engine in admin/logs.php.
 - To search for logs based on a criteria you have an advance form in admin/logs.php
-- You can see/delete/rename/copy/merge/compress(zip)/export to CSV log files in admin/file.php.
+- You can see/delete/rename/copy/merge/compress(zip)/export to JSON log files in admin/file.php.
 - You can see total module views, total user views, total group views in admin/stats.php
 - you have an advance form to see any item views using some criteria like what is the module/link/log time/viewer uid/viewer group id of the item in admin/stats.php
 - by activating the views block you can set a most viewed items in a module or in the whole website in a specific period of time. e.g.: today most viewed (hot) news
@@ -140,17 +140,3 @@ Warning: Smarty error: unable to read resource: "db:userlog_block_stats_type.tpl
 [/code]
 It is a XOOPS core 2.5.6 bug. find below the bug and its solution:
 https://sourceforge.net/p/xoops/bugs/1269/ block template file will not updated after update the module
-
-5- If you test userlog in local and you be disconnected or your internet connection was low you may have this error:
-[code]
-Fatal error: Call to undefined function phpbrowscap\curl_init() in xoops256\modules\Userlog\class\phpbrowscap\Browscap.php on line 793
-[/code]
-or this:
-[code]
-Fatal error: Maximum execution time of 30 seconds exceeded in xoops256\modules\Userlog\class\phpbrowscap\Browscap.php on line 749
-[/code]
-userlog need php_browscap.ini to get the browser data from user agent.
-You should go to:
-http://browsers.garykeith.com/stream.asp?PHP_BrowsCapINI
-
-then download php_browscap.ini and copy it to xoops_data/caches/xoops_cache/browscap

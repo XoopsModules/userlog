@@ -40,7 +40,8 @@ if (!$helper->getConfig('status')) {
 $logsetObj = Userlog\Setting::getInstance();
 $statsObj  = Userlog\Stats::getInstance();
 $setting   = $scope = '';
-list($setting, $scope) = $logsetObj->getSet();
+// getSet() returns false when no setting matches
+list($setting, $scope) = $logsetObj->getSet() ?: ['', ''];
 
 // if there is a setting and setting is active
 $setting = Userlog\Json::decodeList($setting);

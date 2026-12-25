@@ -106,6 +106,8 @@ class Setting extends \XoopsObject
     public function storeSet($force = true)
     {
         if ($this->setDb(true)) {
+            // getSet() may have cached the old setting under another key, so drop them all
+            $this->cleanCache();
             // use $this->getVar('unique_id') (int ip) instead of $this->unique_id() (string ip)
             if ($this->setFile($this->logby(), $this->getVar('unique_id'), [$this->getVar('options', 'n'), $this->getVar('scope', 'n')])) {
                 return true;

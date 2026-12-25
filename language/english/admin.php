@@ -202,9 +202,9 @@ define('_AM_USERLOG_LOG_SELECT', 'Select action to operate in the current page.'
 define('_AM_USERLOG_LOG_SELECT_BULK', 'Select action to operate in all pages.');
 define('_AM_USERLOG_LOG_ERRORSELECT', 'You select nothing.');
 // logs.php export
-define('_AM_USERLOG_LOG_EXPORT_CSV_SELECT', 'Export selected logs in the current page to csv.');
-define('_AM_USERLOG_LOG_EXPORT_CSV_ALL', 'Export all rendered logs in all pages to csv?');
-define('_AM_USERLOG_LOG_EXPORT_SUCCESS', '%1$d logs exported successfully to csv file. Csv file: %2$s');
+define('_AM_USERLOG_LOG_EXPORT_JSON_SELECT', 'Export selected logs in the current page to JSON.');
+define('_AM_USERLOG_LOG_EXPORT_JSON_ALL', 'Export all rendered logs in all pages to JSON?');
+define('_AM_USERLOG_LOG_EXPORT_SUCCESS', '%1$d logs exported successfully to a JSON file: %2$s');
 define('_AM_USERLOG_LOG_EXPORT_ERROR', 'Error. You input an invalid criteria for export.');
 // logs.php template
 define('_AM_USERLOG_SHOW_FORM', 'Show head form');
@@ -250,7 +250,7 @@ define('_AM_USERLOG_FILE_RENAME', 'Rename');
 define('_AM_USERLOG_FILE_COPY', 'Copy');
 define('_AM_USERLOG_FILE_ZIP', 'Compress (Zip)');
 define('_AM_USERLOG_FILE_MERGE', 'Merge');
-define('_AM_USERLOG_FILE_EXPORT_CSV', 'Export to CSV');
+define('_AM_USERLOG_FILE_EXPORT_JSON', 'Export to JSON');
 define('_AM_USERLOG_FILE_FILENAME', 'Enter the result file name, e.g.: myfile');
 define('_AM_USERLOG_FILE_FILENAME_DSC', 'Advise: Leave it empty to auto generate by using the current criteria and date. If you enter an already existed file name for zip file, new files will be added/overwritten in old archive file.');
 define('_AM_USERLOG_FILE_MERGE_SUCCESS', '%1$d files merged successfully into %2$s');

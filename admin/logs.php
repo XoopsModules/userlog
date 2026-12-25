@@ -169,30 +169,36 @@ $GLOBALS['xoopsTpl']->assign('limitentry', $limitentry);
 $GLOBALS['xoopsTpl']->assign('sortentry', $sortentry);
 $GLOBALS['xoopsTpl']->assign('orderentry', $orderentry);
 
+// the export takes the rows as stored
+$storedLogs = $logs;
+
 // prepared for display. timestamps and var_export
 $logs = $loglogObj->arrayToDisplay($logs);
 
-// column titles, also used as CSV header
+// column titles
 $headers = $logsetObj->getOptions('', 'title');
 unset($headers['active'], $headers['inside'], $headers['outside'], $headers['unset_pass'], $headers['store_db'], $headers['store_file'], $headers['views']);
 
 // START export
 if (0 === mb_strpos($opentry, 'export')) {
     list($opentry, $export) = explode('-', $opentry);
-    // if it is not bulk export get the actual logs in the page
-    if (is_numeric($log_id[0] ?? null)) {
-        $logs = $helper->getFromKeys($logs, $log_id);
-    }
-    $totalLogsExport = count($logs);
-    switch ($export) {
-        case 'csv':
-            if ($csvFile = $loglogObj->exportLogsToCsv($logs, $headers, 'engine_' . $engine . '_total_' . $totalLogsExport, ';')) {
-                redirect_header('logs.php?op=' . $query_entry . (!empty($query_page) ? '&amp;' . $query_page : '') . '&amp;limitentry=' . (empty($limitentry) ? $helper->getConfig('logs_perpage') : $limitentry), 7, sprintf(_AM_USERLOG_LOG_EXPORT_SUCCESS, $totalLogsExport, $csvFile));
-            }
-            redirect_header('logs.php?op=' . $query_entry . (!empty($query_page) ? '&amp;' . $query_page : '') . '&amp;limitentry=' . (empty($limitentry) ? $helper->getConfig('logs_perpage') : $limitentry), 1, _AM_USERLOG_LOG_EXPORT_ERROR);
-            break;
-        default:
-            break;
+    if ('json' === $export) {
+        if (is_numeric($log_id[0] ?? null)) {
+            // selected rows of the current page
+            $exportRows = $helper->getFromKeys($storedLogs, $log_id);
+        } elseif ('db' === $engine) {
+            // all pages: the listed rows are only one page
+            $exportRows = $helper->getHandler('Log')->getLogs(0, 0, $criteria, '`' . $sortentry . '`', $orderentry, null, false);
+        } else {
+            [$exportRows] = $loglogObj->getLogsFromFiles($file, 0, 0, $options, $sortentry, $orderentry);
+        }
+        $backUrl    = 'logs.php?op=' . $query_entry . (!empty($query_page) ? '&amp;' . $query_page : '');
+        $totalRows  = count($exportRows);
+        $exportFile = $loglogObj->exportLogsToJson($exportRows, 'engine_' . $engine . '_total_' . $totalRows);
+        if ($exportFile) {
+            redirect_header($backUrl, 7, sprintf(_AM_USERLOG_LOG_EXPORT_SUCCESS, $totalRows, $exportFile));
+        }
+        redirect_header($backUrl, 3, _AM_USERLOG_LOG_EXPORT_ERROR);
     }
 }
 // END export

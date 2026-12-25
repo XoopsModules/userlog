@@ -62,15 +62,13 @@ switch ($op) {
         }
         $confirm = Request::getString('confirm', 0, 'post');
         if ($confirm) {
-            $msgDel = '';
-            if ($logsetObj->deleteFile($logsetObj->logby(), $logsetObj->getVar('unique_id'))) { //use getVar to get IP long
-                $msgDel = _AM_USERLOG_SET_CLEANCACHE_SUCCESS;
-            }
             if (!$helper->getHandler('Setting')->delete($logsetObj)) {
                 redirect_header('setting.php', 1, sprintf(_AM_USERLOG_SET_DELETE_ERROR, $logsetObj->name()));
             }
-            $msgDel .= '<br>' . sprintf(_AM_USERLOG_SET_DELETE_SUCCESS, $logsetObj->name());
-            redirect_header('setting.php', 1, sprintf($msgDel, 1)); // one cache file deleted
+            // after the database delete, so no request can cache the removed setting again
+            $numFiles = $logsetObj->cleanCache();
+            $msgDel   = sprintf(_AM_USERLOG_SET_CLEANCACHE_SUCCESS, $numFiles) . '<br>' . sprintf(_AM_USERLOG_SET_DELETE_SUCCESS, $logsetObj->name());
+            redirect_header('setting.php', 1, $msgDel);
         } else {
             xoops_confirm(['op' => 'del', 'set_id' => $logsetObj->set_id(), 'confirm' => 1], 'setting.php', sprintf(_AM_USERLOG_SET_DELETE_CONFIRM, $logsetObj->name()), _DELETE);
             xoops_cp_footer();

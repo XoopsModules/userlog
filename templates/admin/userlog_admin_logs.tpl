@@ -62,7 +62,7 @@
                     <input type="hidden" name="log_id" value="bulk">
                     <select name="op" required aria-label="<{$smarty.const._AM_USERLOG_LOG_SELECT_BULK}>">
                         <option value=""><{$smarty.const._AM_USERLOG_LOG_SELECT_BULK}></option>
-                        <option value="export-csv"><{$smarty.const._AM_USERLOG_LOG_EXPORT_CSV_ALL}></option>
+                        <option value="export-json"><{$smarty.const._AM_USERLOG_LOG_EXPORT_JSON_ALL}></option>
                         <{if $engine == 'db'}><option value="del"><{$smarty.const._AM_USERLOG_LOG_PURGE_ALL}></option><{/if}>
                     </select>
                     <button class="ul-btn ul-btn-quiet" type="submit"><{$smarty.const._AM_USERLOG_APPLY}></button>
@@ -124,7 +124,7 @@
                     <div class="ul-bar">
                         <select name="op" required aria-label="<{$smarty.const._AM_USERLOG_LOG_SELECT}>">
                             <option value=""><{$smarty.const._AM_USERLOG_LOG_SELECT}></option>
-                            <option value="export-csv"><{$smarty.const._AM_USERLOG_LOG_EXPORT_CSV_SELECT}></option>
+                            <option value="export-json"><{$smarty.const._AM_USERLOG_LOG_EXPORT_JSON_SELECT}></option>
                             <{if $engine == 'db'}><option value="del"><{$smarty.const._AM_USERLOG_LOG_DELETE_SELECT}></option><{/if}>
                         </select>
                         <button class="ul-btn ul-btn-quiet" type="submit"><{$smarty.const._AM_USERLOG_APPLY}></button>

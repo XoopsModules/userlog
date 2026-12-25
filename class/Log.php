@@ -420,78 +420,45 @@ class Log extends \XoopsObject
 
     /**
      * @param array  $log_files
-     * @param        $headers
-     * @param string $csvNamePrefix
-     * @param string $delimiter
+     * @param string $namePrefix
      *
-     * @return bool|string
+     * @return bool|string the written file, or false
      */
-    public function exportFilesToCsv($log_files, $headers, $csvNamePrefix = 'list_', $delimiter = ';')
+    public function exportFilesToJson($log_files, $namePrefix = 'list_')
     {
         $log_files = $this->parseFiles($log_files);
-        if (0 == ($totalFiles = count($log_files))) {
+        if (0 == count($log_files)) {
             $this->setErrors(_AM_USERLOG_FILE_SELECT_ONE);
 
             return false;
         }
-        list($logs, $totalLogs) = $this->getLogsFromFiles($log_files);
-        $logs          = $this->arrayToDisplay($logs);
-        $csvNamePrefix = basename($csvNamePrefix);
-        if ($csvFile = $this->exportLogsToCsv($logs, $headers, $csvNamePrefix . 'from_file_total_' . $totalLogs, $delimiter)) {
-            return $csvFile;
-        }
+        [$logs, $totalLogs] = $this->getLogsFromFiles($log_files);
 
-        return false;
+        return $this->exportLogsToJson($logs, basename($namePrefix) . 'from_file_total_' . $totalLogs);
     }
 
     /**
-     * @param        $logs
-     * @param        $headers
-     * @param string $csvNamePrefix
-     * @param string $delimiter
+     * @param array  $logs       rows as stored, not prepared for display
+     * @param string $namePrefix
      *
-     * @return bool|string
+     * @return bool|string the written file, or false
      */
-    public function exportLogsToCsv($logs, $headers, $csvNamePrefix = 'list_', $delimiter = ';')
+    public function exportLogsToJson($logs, $namePrefix = 'list_')
     {
-        $csvFile = $this->helper->getConfig('logfilepath') . '/' . USERLOG_DIRNAME . '/export/csv/' . $csvNamePrefix . '_' . date('Y-m-d_H-i-s') . '.csv';
-        // file create/open/write
-        /** @var \XoopsFileHandler $fileHandler */
-        $fileHandler = \XoopsFile::getHandler();
-        $fileHandler->__construct($csvFile, false);
-        // force to create file if not exist
-        if (!$fileHandler->exists()) {
-            $fileHandler->__construct($csvFile, true); // create file and folder
-            $this->setErrors("File was not exist create file ({$csvFile})");
-        }
-        if (false === $fileHandler->open('a')) {
-            $this->setErrors("Cannot open file ({$csvFile})");
+        $folder = $this->helper->getConfig('logfilepath') . '/' . USERLOG_DIRNAME . '/export/json';
+        if (!is_dir($folder) && !mkdir($folder, 0755, true) && !is_dir($folder)) {
+            $this->setErrors("Cannot create folder ({$folder})");
 
             return false;
         }
-        if (!fputcsv($fileHandler->handle, $headers, $delimiter, '"', '')) {
+        $file = $folder . '/' . basename($namePrefix) . '_' . date('Y-m-d_H-i-s') . '.json';
+        if (false === file_put_contents($file, LogExporter::toJson($logs), LOCK_EX)) {
+            $this->setErrors("Cannot write to file ({$file})");
+
             return false;
         }
-        foreach ($logs as $thisRow) {
-            if (!fputcsv($fileHandler->handle, array_map([$this, 'csvCell'], $thisRow), $delimiter, '"', '')) {
-                return false;
-            }
-        }
-        $fileHandler->close();
 
-        return $csvFile;
-    }
-
-    /**
-     * Stop spreadsheet programs from running a logged value as a formula.
-     *
-     * @param mixed $value
-     *
-     * @return mixed
-     */
-    private function csvCell($value)
-    {
-        return is_string($value) && preg_match('/^[=+\-@\t\r]/', $value) ? "'" . $value : $value;
+        return $file;
     }
 
     /**

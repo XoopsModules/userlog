@@ -1,3 +1,10 @@
+<h5>1.21  [NOT RELEASED]</h5>  XOOPS 2.8.0, PHP 8.2+
+<hr>
+- Log exports are JSON files (export/json) instead of CSV
+- Deleting or saving a setting clears the cached settings, so it takes effect at once
+- Fixed the Help pages with Smarty 5
+- Removed the bundled Browscap library and php_browscap.ini
+
 <h5>1.20 Beta 1   [NOT RELEASED]</h5>  Dev: Xoops 2.5.9, PHP 7.2.3
 <hr>
 - Namespaces, Autoload (mamba)

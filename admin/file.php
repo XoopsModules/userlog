@@ -86,13 +86,10 @@ switch ($opentry) {
         }
         redirect_header('file.php', 5, sprintf(_AM_USERLOG_ERROR, implode("<br\>", $loglogObj->getErrors())));
         break;
-    case 'export-csv':
-        $logsetObj = Userlog\Setting::getInstance();
-        $headers   = $logsetObj->getOptions('', 'title');
-        unset($headers['store_db'], $headers['store_file'], $headers['views']);
-        if ($csvFile = $loglogObj->exportFilesToCsv($file, $headers, $filename, ';')) {
-            $msgCsv = sprintf(_AM_USERLOG_FILE_EXOPORT_SUCCESS, $totalFiles, $csvFile);
-            redirect_header('file.php', 5, $msgCsv);
+    case 'export-json':
+        if ($jsonFile = $loglogObj->exportFilesToJson($file, $filename)) {
+            $msgJson = sprintf(_AM_USERLOG_FILE_EXOPORT_SUCCESS, $totalFiles, $jsonFile);
+            redirect_header('file.php', 5, $msgJson);
         }
         redirect_header('file.php', 5, sprintf(_AM_USERLOG_ERROR, implode("<br\>", $loglogObj->getErrors())));
         break;
@@ -102,12 +99,12 @@ $fileEl = $loglogObj->buildFileSelectEle($file, true, 10); // multiselect = true
 $form->addElement($fileEl);
 $actionEl = new \XoopsFormSelect(_AM_USERLOG_FILE_ACTION, 'op', $opentry);
 $actions  = [
-    'zip'        => _AM_USERLOG_FILE_ZIP,
-    'del'        => _DELETE,
-    'rename'     => _AM_USERLOG_FILE_RENAME,
-    'copy'       => _AM_USERLOG_FILE_COPY,
-    'merge'      => _AM_USERLOG_FILE_MERGE,
-    'export-csv' => _AM_USERLOG_FILE_EXPORT_CSV,
+    'zip'         => _AM_USERLOG_FILE_ZIP,
+    'del'         => _DELETE,
+    'rename'      => _AM_USERLOG_FILE_RENAME,
+    'copy'        => _AM_USERLOG_FILE_COPY,
+    'merge'       => _AM_USERLOG_FILE_MERGE,
+    'export-json' => _AM_USERLOG_FILE_EXPORT_JSON,
 ];
 $actionEl->addOptionArray($actions);
 $actionEl->setExtra("onchange=\"var el = document.forms.filemanager.filename.parentElement.parentElement; el.className = ''; if (this.value == 'del') { el.className = 'hidden'}\"");
