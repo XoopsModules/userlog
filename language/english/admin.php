@@ -83,6 +83,9 @@ define('_AM_USERLOG_SET_UNIQUE_ID', 'Unique ID');
 define('_AM_USERLOG_SET_UNIQUE_ID_DSC', 'Unique id, e.g.: uid=1, gid=3 (anonymous), ip=66.249.66.1, 0=all users');
 define('_AM_USERLOG_SET_GID', 'Group ID');
 define('_AM_USERLOG_SET_IP', 'Visitor IP');
+define('_AM_USERLOG_SET_DB_WARNING', 'Database storage adds one row for every logged page view, roughly %s KB each. At 1,000 page views a day that is about %s MB a month. The table is trimmed to about %s rows (about %s MB) when statistics are updated; change that limit in Preferences.');
+define('_AM_USERLOG_SET_DB_CONFIRM', 'I understand how the database will grow, turn on database storage');
+define('_AM_USERLOG_SET_DB_NOT_CONFIRMED', 'Database storage was NOT turned on because it was not confirmed. This setting stores to file.');
 define('_AM_USERLOG_SET_OPTIONS', 'Options');
 define('_AM_USERLOG_SET_OPTIONS_DSC',
        'Log which user/page data? Notice: selecting no option means all options. Selecting no store option (File and/or Database) means File. Selecting views means store uid, groups, script name, pagetitle, pageadmin, module dirname, module name, item name, item id in Database');

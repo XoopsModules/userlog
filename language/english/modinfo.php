@@ -45,6 +45,10 @@ define('_MI_USERLOG_CONFCAT_PROB_DSC', 'Probability to work on database (These d
 // config logfile
 define('_MI_USERLOG_MAXLOGFILESIZE', 'Maximum file size for current working Log file (in bytes)');
 define('_MI_USERLOG_MAXLOGFILESIZE_DSC', 'Advise: Set it below 1MB because some servers set limitations for viewing large files in CPanel.');
+define('_MI_USERLOG_MAXLOGFILES', 'Maximum number of old Log files to keep');
+define('_MI_USERLOG_MAXLOGFILES_DSC', 'When there are more, the oldest are deleted. Minimum 1. The current working file is not counted.');
+define('_MI_USERLOG_MAXLOGFILESPERIOD', 'Delete old Log files after this many days');
+define('_MI_USERLOG_MAXLOGFILESPERIOD_DSC', '0 = no age limit. Files you have renamed yourself are never deleted.');
 define('_MI_USERLOG_LOGFILEPATH', 'Log file full path');
 define('_MI_USERLOG_LOGFILEPATH_DSC', 'Advise: a path outside wwwroot is safe from browsing by everybody');
 define('_MI_USERLOG_LOGFILENAME', 'Current working Log file name');

@@ -257,6 +257,26 @@ $modversion['config'][] = [
 ];
 
 $modversion['config'][] = [
+    'name'        => 'maxlogfiles',
+    'title'       => '_MI_USERLOG_MAXLOGFILES',
+    'description' => '_MI_USERLOG_MAXLOGFILES_DSC',
+    'formtype'    => 'textbox',
+    'valuetype'   => 'int',
+    'default'     => 10,
+    'category'    => 'logfile',
+];
+
+$modversion['config'][] = [
+    'name'        => 'maxlogfilesperiod',
+    'title'       => '_MI_USERLOG_MAXLOGFILESPERIOD',
+    'description' => '_MI_USERLOG_MAXLOGFILESPERIOD_DSC',
+    'formtype'    => 'textbox',
+    'valuetype'   => 'int',
+    'default'     => 30,
+    'category'    => 'logfile',
+];
+
+$modversion['config'][] = [
     'name'        => 'logfilepath',
     'title'       => '_MI_USERLOG_LOGFILEPATH',
     'description' => '_MI_USERLOG_LOGFILEPATH_DSC',

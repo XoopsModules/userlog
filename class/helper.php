@@ -177,6 +177,22 @@ class Helper extends \Xmf\Module\Helper
     }
 
     /**
+     * Apply the age and count limits to the rotated log files of every log folder.
+     */
+    public function pruneLogFiles(): void
+    {
+        foreach ($this->object->getInfo('log_paths') as $path) {
+            LogRetention::prune(
+                $path . '/' . USERLOG_DIRNAME,
+                (string)$this->getConfig('logfilename'),
+                $this->logext,
+                (int)($this->getConfig('maxlogfiles') ?? 10),
+                (int)($this->getConfig('maxlogfilesperiod') ?? 30)
+            );
+        }
+    }
+
+    /**
      * @return string
      */
     public function getWorkingFile()

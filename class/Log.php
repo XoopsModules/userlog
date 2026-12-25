@@ -395,6 +395,7 @@ class Log extends \XoopsObject
 
                 return false;
             }
+            $this->helper->pruneLogFiles();
         }
         $folder = dirname($log_file);
         if (!is_dir($folder) && !mkdir($folder, 0755, true) && !is_dir($folder)) {

@@ -116,14 +116,19 @@ switch ($op) {
         }
         $options_arr = $logsetObj->getOptions($option, 'key'); // empty means all. sanitize options
         $options_arr = Userlog\StorageDefaults::apply($ticked, array_values(array_unique($options_arr)));
-        $logsetObj->setVar('options', Userlog\Json::encode($options_arr));
+        $alreadyOn   = !$logsetObj->isNew() && in_array('store_db', Userlog\Json::decodeList($logsetObj->getVar('options', 'n')), true);
+        $gated       = Userlog\StorageDefaults::gateDatabase($options_arr, $alreadyOn, Request::getBool('db_confirm', false, 'post'));
+        if ($gated !== $options_arr) {
+            $message .= '<br>' . _AM_USERLOG_SET_DB_NOT_CONFIRMED;
+        }
+        $logsetObj->setVar('options', Userlog\Json::encode($gated));
         $logsetObj->setVar('scope', $scope ? Userlog\Json::encode(array_values($scope)) : '');
         if ($logsetObj->storeSet(true)) {
             $message .= '<br>' . _AM_USERLOG_SET_CACHE;
         } else {
             redirect_header('setting.php', 1, _AM_USERLOG_SET_ERROR);
         }
-        redirect_header('setting.php', 1, sprintf($message, $logsetObj->name()));
+        redirect_header('setting.php', $gated !== $options_arr ? 8 : 1, sprintf($message, $logsetObj->name()));
         break;
     case 'cancel':
         redirect_header('setting.php', 1, _AM_USERLOG_SET_CANCEL);
@@ -217,6 +222,20 @@ switch ($op) {
         $optionEle = new \XoopsFormLabel(_AM_USERLOG_SET_OPTIONS, $check_all . "<br\>" . $optionEle->render());
         $optionEle->setDescription(_AM_USERLOG_SET_OPTIONS_DSC);
 
+        $entryBytes = Userlog\StorageDefaults::averageEntrySize($helper->getWorkingFile());
+        $maxLogs    = (int)$helper->getConfig('maxlogs');
+        $dbWarning  = sprintf(
+            _AM_USERLOG_SET_DB_WARNING,
+            number_format($entryBytes / 1024, 1),
+            number_format($entryBytes * 1000 * 30 / 1048576),
+            number_format($maxLogs),
+            number_format($entryBytes * $maxLogs / 1048576)
+        );
+        $dbOn        = $set_id && in_array('store_db', $options_arr, true);
+        $dbConfirmEle = new \XoopsFormCheckBox('', 'db_confirm', $dbOn ? 1 : 0);
+        $dbConfirmEle->addOption(1, _AM_USERLOG_SET_DB_CONFIRM);
+        $dbEle = new \XoopsFormLabel(_AM_USERLOG_STORE_DB, '<div style="border-left:4px solid #d9822b;background:#fff4e0;color:#333;padding:6px 10px;margin-bottom:6px">' . $dbWarning . '</div>' . $dbConfirmEle->render());
+
         $scope_arr         = Userlog\Json::decodeList($logsetObj->getVar('scope', 'n'));
         $scopeEle          = new \XoopsFormCheckBox(_AM_USERLOG_SET_SCOPE, 'scope[]', $scope_arr);
         $scopeEle->columns = 4;
@@ -232,6 +251,7 @@ switch ($op) {
         $form->addElement($logbyEle);
         $form->addElement($unique_idEle, true);
         $form->addElement($optionEle);
+        $form->addElement($dbEle);
         $form->addElement($scopeEle);
         $form->addElement($set_idEle);
         $form->addElement($submitEle);

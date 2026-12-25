@@ -169,6 +169,7 @@ class Stats extends \XoopsObject
                 $this->update('set', 0, $sets);
                 break;
             case 'file':
+                $this->helper->pruneLogFiles();
                 list($allFiles, $totalFiles) = $this->helper->getAllLogFiles();
                 foreach ($allFiles as $path => $files) {
                     $log_file = $path . '/' . $this->helper->getConfig('logfilename') . '.' . $this->helper->logext;

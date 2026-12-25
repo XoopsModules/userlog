@@ -6,6 +6,8 @@
 - Removed the bundled Browscap library and php_browscap.ini
 - Statistics are saved again, and the update probabilities are real percentages
 - Logs are browsed from files by default; a new setting stores to file, not database
+- Old log files are deleted by count (10) and age (30 days), both set in Preferences
+- Turning on database storage shows the expected growth and needs a confirmation
 - Fixed warnings on empty statistics and missing log folders, and the group statistics
 
 <h5>1.20 Beta 1   [NOT RELEASED]</h5>  Dev: Xoops 2.5.9, PHP 7.2.3
