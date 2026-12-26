@@ -101,6 +101,7 @@ $modversion = [
         $moduleDirName . '_stats',
         $moduleDirName . '_daily',
         $moduleDirName . '_visitor',
+        $moduleDirName . '_login',
     ],
 ];
 
@@ -137,6 +138,11 @@ $modversion['templates'] = [
         'file'        => $moduleDirName . '_admin_stats.tpl',
         'type'        => 'admin', // $type = 'blocks' -> templates/blocks , 'admin' -> templates/admin , 'module' | '' -> templates
         'description' => 'Logs Statistics',
+    ],
+    [
+        'file'        => $moduleDirName . '_admin_security.tpl',
+        'type'        => 'admin', // $type = 'blocks' -> templates/blocks , 'admin' -> templates/admin , 'module' | '' -> templates
+        'description' => 'Failed logins and admin actions',
     ],
     [
         'file'        => $moduleDirName . '_admin_stats_list.tpl',
@@ -241,6 +247,35 @@ $modversion['config'][] = [
     'valuetype'   => 'int',
     'default'     => 1,
     'options'     => [],
+];
+
+$modversion['config'][] = [
+    'name'        => 'skipadmins',
+    'title'       => '_MI_USERLOG_SKIPADMINS',
+    'description' => '_MI_USERLOG_SKIPADMINS_DSC',
+    'formtype'    => 'yesno',
+    'valuetype'   => 'int',
+    'default'     => 0,
+    'options'     => [],
+];
+
+$modversion['config'][] = [
+    'name'        => 'faillogins',
+    'title'       => '_MI_USERLOG_FAILLOGINS',
+    'description' => '_MI_USERLOG_FAILLOGINS_DSC',
+    'formtype'    => 'yesno',
+    'valuetype'   => 'int',
+    'default'     => 1,
+    'options'     => [],
+];
+
+$modversion['config'][] = [
+    'name'        => 'blockafter',
+    'title'       => '_MI_USERLOG_BLOCKAFTER',
+    'description' => '_MI_USERLOG_BLOCKAFTER_DSC',
+    'formtype'    => 'textbox',
+    'valuetype'   => 'int',
+    'default'     => 0,
 ];
 
 $modversion['config'][] = [

@@ -82,3 +82,14 @@ CREATE TABLE userlog_visitor (
   PRIMARY KEY (day, code)
 )
   ENGINE = InnoDB;
+
+CREATE TABLE userlog_login (
+  login_id   INT(11) UNSIGNED NOT NULL AUTO_INCREMENT,
+  login_time INT(11) UNSIGNED NOT NULL DEFAULT 0,
+  uname      VARCHAR(50)      NOT NULL DEFAULT '',
+  ip         VARCHAR(45)      NOT NULL DEFAULT '',
+  PRIMARY KEY (login_id),
+  KEY ip_time (ip, login_time),
+  KEY login_time (login_time)
+)
+  ENGINE = InnoDB;

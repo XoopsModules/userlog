@@ -116,7 +116,8 @@ if (in_array('active', $setting, true)) {
         $_SERVER,
         defined('USERLOG_REDIRECT') || http_response_code() >= 300
     );
-    if ($pageView) {
+    $isWebmaster = $helper->getUser() && in_array((int)XOOPS_GROUP_ADMIN, array_map('intval', $helper->getUser()->getGroups()), true);
+    if ($pageView && !($isWebmaster && $helper->getConfig('skipadmins'))) {
         $helper->dailyTotals()->record($pageView, XOOPS_URL, (int)($helper->getConfig('keepstats') ?? Userlog\DailyTotals::MAX_DAYS));
     }
     if (!empty($tolog['views'])) {

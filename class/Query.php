@@ -355,6 +355,36 @@ class Query
     }
 
     /**
+     * @return list<array{text: string, time: string, ip: string}> submitted admin forms in plain words
+     */
+    public function adminActions(int $days, int $limit = 30): array
+    {
+        if ($this->helper->readsFiles()) {
+            $rows = $this->helper->fileRows(0, $days);
+        } else {
+            $criteria = new \CriteriaCompo(new \Criteria('request_method', 'POST'));
+            $criteria->add(new \Criteria('pageadmin', 1));
+            $criteria->add(new \Criteria('log_time', time() - $days * 86400, '>'));
+            $fields = ['log_id', 'log_time', 'uid', 'uname', 'user_ip', 'url', 'referer', 'pageadmin', 'module', 'module_name', 'request_method', 'post'];
+            $rows   = array_map(
+                static fn (Log $log): array => array_combine($fields, array_map(static fn (string $f) => $log->getVar($f, 'n'), $fields)),
+                $this->helper->getHandler('Log')->getLogs($limit, 0, $criteria, 'log_id', 'DESC', $fields, true)
+            );
+        }
+        $list = [];
+        foreach (AdminActions::fromRows($rows, $limit) as $action) {
+            $constant = '_AM_USERLOG_SEC_ACT_' . strtoupper($action['action']) . ('' === $action['object'] ? '_FORM' : '');
+            $list[]   = [
+                'text' => sprintf(constant($constant), $action['uname'], $action['object'], $action['module']),
+                'time' => $this->helper->formatTime($action['time'], 'elapse'),
+                'ip'   => $action['ip'],
+            ];
+        }
+
+        return $list;
+    }
+
+    /**
      * Registered users by pages opened, from the logs (so never longer ago than the logs are kept).
      *
      * @return list<array{uid: int, uname: string, views: int, last: string}>

@@ -100,8 +100,6 @@ $GLOBALS['xoopsTpl']->assign([
         _AM_USERLOG_ALL          => $counts['all'],
         _AM_USERLOG_STATS_FILE   => $helper->getAllLogFiles()[1],
     ],
-    'loginsHistory' => $queryObj->loginregHistoryShow([10, 0, 0, 0, 0, 'DESC']),
-    'moduleAdmin'   => $queryObj->modulesadminShow([10]),
 ]);
 // END overview
 

@@ -228,6 +228,11 @@ class Helper extends \Xmf\Module\Helper
         );
     }
 
+    public function failedLogins(): FailedLogins
+    {
+        return new FailedLogins(\XoopsDatabaseFactory::getDatabaseConnection());
+    }
+
     public function dailyTotals(): DailyTotals
     {
         return new DailyTotals(\XoopsDatabaseFactory::getDatabaseConnection(), $this->visitorKey());

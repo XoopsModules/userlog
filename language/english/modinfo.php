@@ -28,6 +28,12 @@ define('_MI_USERLOG_STATUS', 'Log status:');
 define('_MI_USERLOG_STATUS_DSC', 'Active: Module will do its job. Idle: The module will not log anything');
 define('_MI_USERLOG_ACTIVE', 'Active');
 define('_MI_USERLOG_IDLE', 'Idle');
+define('_MI_USERLOG_SKIPADMINS', 'Leave webmasters out of the statistics?');
+define('_MI_USERLOG_SKIPADMINS_DSC', 'Yes: pages opened by members of the Webmasters group are not counted as views or visitors. The logs still show them.');
+define('_MI_USERLOG_FAILLOGINS', 'Record failed logins?');
+define('_MI_USERLOG_FAILLOGINS_DSC', 'Stores the time, the IP address and the account name for 30 days, never the password. A name that belongs to no account is not stored.');
+define('_MI_USERLOG_BLOCKAFTER', 'Block an IP address after this many failed logins in 24 hours');
+define('_MI_USERLOG_BLOCKAFTER_DSC', '0 = never. 20 to 50 is reasonable, the minimum is 5. Needs the Protector module, which does the blocking for its own suspension time and never blocks its reliable IPs. Protector also stops fast attacks by itself; this option catches slow ones. Caution: people in one office or school often share an address.');
 define('_MI_USERLOG_POSTLOG', 'Log any POST method?');
 define('_MI_USERLOG_POSTLOG_DSC', 'In some weird situations (e.g.: send a pm, custom forms, hacks, ported modules like mediawiki, ...), there is no redirect message after submit. If you want to log any POST method regardless of redirect message set it to yes.');
 // config categories

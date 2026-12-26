@@ -64,6 +64,12 @@ $adminmenu[] = [
 ];
 
 $adminmenu[] = [
+    'title' => _AM_USERLOG_ADMENU_SECURITY,
+    'link'  => 'admin/security.php',
+    'icon'  => $pathIcon32 . '/permissions.png',
+];
+
+$adminmenu[] = [
     'title' => _AM_USERLOG_ABOUT,
     'link'  => 'admin/about.php',
     'icon'  => $pathIcon32 . '/about.png',

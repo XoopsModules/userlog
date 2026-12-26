@@ -35,6 +35,19 @@ class UserlogCorePreload extends \XoopsPreloadItem
         require_once dirname(__DIR__) . '/include/log.php';
     }
 
+    /**
+     * First signal of a redirect. The System module can end the request at the next one,
+     * so what must not be missed belongs here.
+     *
+     * @param $args [url, time, message, ...]
+     */
+    public static function eventCoreIncludeFunctionsRedirectheaderStart($args)
+    {
+        defined('USERLOG_REDIRECT') || define('USERLOG_REDIRECT', true);
+        require_once dirname(__DIR__) . '/include/failedlogin.php';
+        userlog_failed_login((string)($args[2] ?? ''));
+    }
+
     // to log redirects because usually prorammers use exit() after redirect_header function.
 
     /**
@@ -42,7 +55,6 @@ class UserlogCorePreload extends \XoopsPreloadItem
      */
     public static function eventCoreIncludeFunctionsRedirectheader($args)
     {
-        defined('USERLOG_REDIRECT') || define('USERLOG_REDIRECT', true);
         require_once dirname(__DIR__) . '/include/log.php';
     }
 

@@ -80,14 +80,6 @@
             <{/if}>
         </section>
         <section class="ul-panel">
-            <h2><{$smarty.const._AM_USERLOG_LOGIN_REG_HISTORY}></h2>
-            <{include file="db:`$smarty.const.USERLOG_DIRNAME`_block_login_reg_history.tpl" block=$loginsHistory}>
-        </section>
-        <section class="ul-panel">
-            <h2><{$smarty.const._AM_SYSTEM_MODULES_ADMIN}></h2>
-            <{include file="db:`$smarty.const.USERLOG_DIRNAME`_admin_stats_moduleadmin.tpl" block=$moduleAdmin}>
-        </section>
-        <section class="ul-panel">
             <h2><{$smarty.const._AM_USERLOG_OV_STORED}></h2>
             <ul class="ul-list">
                 <{foreach from=$stored key=label item=number}><li><span><{$label}></span><b><{$number|number_format}></b></li><{/foreach}>

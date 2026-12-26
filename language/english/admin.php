@@ -24,6 +24,7 @@ define('_AM_USERLOG_ADMENU_SETTING', 'Setting');
 define('_AM_USERLOG_ADMENU_LOGS', 'Logs');
 define('_AM_USERLOG_ADMENU_FILE', 'File manager');
 define('_AM_USERLOG_ADMENU_STATS', 'Statistics');
+define('_AM_USERLOG_ADMENU_SECURITY', 'Security');
 define('_AM_USERLOG_ABOUT', 'About');
 // general error
 define('_AM_USERLOG_ERROR', 'An error occurred during the operation. %1$s');
@@ -91,6 +92,36 @@ define('_AM_USERLOG_VIEWS_NODATA', 'No page views logged yet.');
 define('_AM_USERLOG_LOGIN_NONE', 'No logins recorded yet.');
 define('_AM_USERLOG_LOGIN_NODATA', 'Logins are not recorded. To record them, tick $_POST in a logging setting.');
 define('_AM_USERLOG_STATS_NODATA', 'No visitors counted yet.');
+// security view
+define('_AM_USERLOG_SEC_DAY', 'Last 24 hours');
+define('_AM_USERLOG_SEC_FAILED', 'Failed logins');
+define('_AM_USERLOG_SEC_ADDRESSES', 'IP addresses with failed logins');
+define('_AM_USERLOG_SEC_BLOCKED', 'Addresses blocked now');
+define('_AM_USERLOG_SEC_BY_ADDRESS', 'Failed logins by IP address');
+define('_AM_USERLOG_SEC_BY_ACCOUNT', 'Failed logins by account');
+define('_AM_USERLOG_SEC_ACCOUNTS', 'Accounts tried');
+define('_AM_USERLOG_SEC_LAST', 'Last attempt');
+define('_AM_USERLOG_SEC_UNTIL', 'Blocked until');
+define('_AM_USERLOG_SEC_FOREVER', 'No end');
+define('_AM_USERLOG_SEC_NOT_BLOCKED', 'Not blocked');
+define('_AM_USERLOG_SEC_UNKNOWN', 'Unknown names');
+define('_AM_USERLOG_SEC_UNKNOWN_DSC', 'Names that belong to no account are not stored, because some people type their password there by mistake.');
+define('_AM_USERLOG_SEC_NONE', 'No failed logins in this period.');
+define('_AM_USERLOG_SEC_ACTIONS', 'What administrators did');
+define('_AM_USERLOG_SEC_NOACTIONS', 'No admin form was submitted in this period.');
+define('_AM_USERLOG_SEC_PROTECTOR_ON', 'Protector is active. It blocks an address by itself after more than %d login attempts in 10 minutes.');
+define('_AM_USERLOG_SEC_PROTECTOR_OFF', 'Protector is not active. Failed logins are listed here, but nothing is blocked.');
+define('_AM_USERLOG_SEC_NOT_RECORDED', 'Failed logins are not recorded. You can turn that on in Preferences.');
+define('_AM_USERLOG_SEC_BLOCK_ON', 'UserLog asks Protector to block an address after %d failed logins in 24 hours.');
+define('_AM_USERLOG_SEC_BLOCK_OFF', 'Slow attacks, spread over hours, are only listed. To block them too, set a number in Preferences.');
+// %1$s user, %2$s what, %3$s module
+define('_AM_USERLOG_SEC_ACT_SAVED', '%1$s saved %2$s in %3$s');
+define('_AM_USERLOG_SEC_ACT_SAVED_FORM', '%1$s submitted a form in %3$s');
+define('_AM_USERLOG_SEC_ACT_DELETED', '%1$s deleted %2$s in %3$s');
+define('_AM_USERLOG_SEC_ACT_DELETED_FORM', '%1$s deleted something in %3$s');
+define('_AM_USERLOG_SEC_ACT_INSTALLED', '%1$s installed the module %2$s');
+define('_AM_USERLOG_SEC_ACT_UPDATED', '%1$s updated the module %2$s');
+define('_AM_USERLOG_SEC_ACT_UNINSTALLED', '%1$s uninstalled the module %2$s');
 // statistics overview
 define('_AM_USERLOG_OV_PERIOD', 'Last %d days');
 define('_AM_USERLOG_OV_VIEWS', 'Page views');
