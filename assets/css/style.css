@@ -9,7 +9,7 @@
     --ul-line: var(--admin-border, var(--border, #d8dee6));
     --ul-control: var(--admin-control-border, #b9c2cd);
     --ul-accent: var(--primary, var(--admin-action, #24637f));
-    --ul-on-accent: var(--admin-action-text, #fff);
+    --ul-on-accent: var(--admin-action-text, var(--m2-on-primary, #fff));
     --ul-link: var(--primary, #24637f);
     --ul-bar: var(--ul-accent);
     --ul-danger: #a5281f;
