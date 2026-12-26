@@ -166,7 +166,7 @@ class Helper extends \Xmf\Module\Helper
                 continue;
             }
             $folderHandler                           = \XoopsFile::getHandler('folder', $path . '/' . USERLOG_DIRNAME);
-            $allFiles[$path . '/' . USERLOG_DIRNAME] = $folderHandler->find('.*' . $this->logext);
+            $allFiles[$path . '/' . USERLOG_DIRNAME] = $folderHandler->find('.*\.' . $this->logext . '(\.gz)?');
             $totalFiles                              += count($allFiles[$path . '/' . USERLOG_DIRNAME]);
         }
         if (empty($totalFiles)) {
@@ -190,6 +190,25 @@ class Helper extends \Xmf\Module\Helper
                 (int)($this->getConfig('maxlogfilesperiod') ?? 30)
             );
         }
+    }
+
+    /**
+     * @return list<string> rotated log files of every log folder that will be deleted soon
+     */
+    public function expiringLogFiles(): array
+    {
+        $soon = [];
+        foreach ($this->object->getInfo('log_paths') as $path) {
+            $soon = array_merge($soon, LogRetention::expiring(
+                $path . '/' . USERLOG_DIRNAME,
+                (string)$this->getConfig('logfilename'),
+                $this->logext,
+                (int)($this->getConfig('maxlogfiles') ?? 10),
+                (int)($this->getConfig('maxlogfilesperiod') ?? 30)
+            ));
+        }
+
+        return $soon;
     }
 
     /**

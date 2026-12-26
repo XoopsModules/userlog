@@ -1,5 +1,8 @@
 <{$logo}>
 <div class="ul">
+    <{if $expiringWarning}>
+        <div style="border-left:4px solid #d9822b;background:#fff4e0;color:#333;padding:8px 12px;margin-bottom:8px"><{$expiringWarning|escape}></div>
+    <{/if}>
     <div class="ul-panel">
         <form class="ul-bar" action="logs.php" method="get">
             <label><{$smarty.const._AM_USERLOG_UNAME}>

@@ -183,7 +183,7 @@ unset($headers['active'], $headers['inside'], $headers['outside'], $headers['uns
 if (0 === mb_strpos($opentry, 'export')) {
     list($opentry, $export) = explode('-', $opentry);
     if ('json' === $export) {
-        if (is_numeric($log_id[0] ?? null)) {
+        if (!empty($log_id[0]) && 'bulk' !== $log_id[0]) {
             // selected rows of the current page
             $exportRows = $helper->getFromKeys($storedLogs, $log_id);
         } elseif ('db' === $engine) {
@@ -228,7 +228,8 @@ foreach ($logs as $id => $log) {
     if ('' !== trim($data)) {
         $details[$headers['request_method']] = trim($data);
     }
-    $rows[$log['log_id'] ?? $id] = [
+    // file entries are all log_id 0, so their row key is the id from LogFile::keyLines()
+    $rows['db' === $engine ? ($log['log_id'] ?? $id) : $id] = [
         'time'    => (string)($log['log_time'] ?? ''),
         'uid'     => (int)($log['uid'] ?? 0),
         'uname'   => (string)($log['uname'] ?? ''),
@@ -251,7 +252,10 @@ if ('file' === $engine) {
     }
 }
 
+$expiring = 'file' === $engine ? $helper->expiringLogFiles() : [];
+
 $GLOBALS['xoopsTpl']->assign([
+    'expiringWarning' => $expiring ? sprintf(_AM_USERLOG_FILE_EXPIRING, count($expiring), implode(', ', $expiring)) : '',
     'rows'          => $rows,
     'columns'       => $columns,
     'filters'       => array_merge(array_fill_keys($quick, ''), array_intersect_key($options, array_flip($quick))),

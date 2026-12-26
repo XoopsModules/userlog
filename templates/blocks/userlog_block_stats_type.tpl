@@ -1,5 +1,7 @@
 <div class="ul">
-    <{if $block}>
+    <{if $block.empty|default:''}>
+        <p class="ul-empty"><{$block.empty|escape}></p>
+    <{elseif $block}>
         <ul class="ul-list">
             <{foreach from=$block.stats key=stats_link item=views}>
                 <li>

@@ -68,6 +68,9 @@ function userlog_views_show($options)
     $block          = [];
     $block['items'] = $items;
     $block['sort']  = $options[5];
+    if (empty($items)) {
+        $block['empty'] = _AM_USERLOG_BLOCK_NODATA;
+    }
 
     return $block;
 }

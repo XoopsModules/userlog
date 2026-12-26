@@ -7,6 +7,9 @@
 - Statistics are saved again, and the update probabilities are real percentages
 - Logs are browsed from files by default; a new setting stores to file, not database
 - Old log files are deleted by count (10) and age (30 days), both set in Preferences
+- Fixed the Logs page showing only one of the entries stored to file
+- Rotated log files are gzipped, and the Logs page warns before old files are deleted
+- Blocks with no database logs say so instead of disappearing
 - Turning on database storage shows the expected growth and needs a confirmation
 - Fixed warnings on empty statistics and missing log folders, and the group statistics
 

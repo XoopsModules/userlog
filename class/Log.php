@@ -395,6 +395,7 @@ class Log extends \XoopsObject
 
                 return false;
             }
+            $old_file = LogFile::compress($old_file);
             $this->helper->pruneLogFiles();
         }
         $folder = dirname($log_file);
@@ -488,7 +489,7 @@ class Log extends \XoopsObject
         if (empty($logsStr)) {
             return [[], 0];
         }
-        foreach ($logsStr as $id => $log) {
+        foreach (LogFile::keyLines($logsStr) as $id => $log) {
             $logArr = json_decode($log, true);
             // check if data is correct in file before do anything more
             if (!is_array($logArr) || !array_key_exists('log_id', $logArr)) {
@@ -527,9 +528,10 @@ class Log extends \XoopsObject
             // if type is text
             if (!empty($val_arr[0]) && 0 == (int)$val_arr[0]) {
                 foreach ($logs as $id => $log) {
-                    if (is_array($log[$op])) {
+                    if (is_array($log[$op] ?? '')) {
                         $log[$op] = json_encode($log[$op], (PHP_VERSION > '5.4.0') ? JSON_UNESCAPED_UNICODE : 0);
                     }
+                    $log[$op] = (string)($log[$op] ?? '');
                     foreach ($val_arr as $qry) {
                         // if !QUERY eg: !logs.php,views.php
                         if (0 === mb_strpos($qry, '!')) {
@@ -559,6 +561,7 @@ class Log extends \XoopsObject
                     }
                     // query is one int $t (=, < , >)
                     foreach ($logs as $id => $log) {
+                        $log[$op] = $log[$op] ?? 0;
                         switch ($tt) {
                             case 'GT':
                                 if ($log[$op] <= $val_int) {
@@ -580,7 +583,7 @@ class Log extends \XoopsObject
                 } else {
                     // query is an array of int separate with comma. use OR ???
                     foreach ($logs as $id => $log) {
-                        if (!in_array($log[$op], $val_arr)) {
+                        if (!in_array($log[$op] ?? '', $val_arr)) {
                             unset($logs[$id]);
                         }
                     }
@@ -602,7 +605,7 @@ class Log extends \XoopsObject
             // $typeFlag = is_numeric($logs[0][$sort]) ? SORT_NUMERIC : SORT_STRING;
             // Obtain a list of columns
             foreach ($logs as $key => $log) {
-                $col[$key] = $log[$sort];
+                $col[$key] = $log[$sort] ?? '';
                 //$col2[$key]  = $log[$sort2];
             }
             // Add $logs as the last parameter, to sort by the common key
@@ -697,22 +700,16 @@ class Log extends \XoopsObject
         if (!$log_file) {
             $log_file = $this->helper->getWorkingFile();
         }
-        // file open/read
-        $fileHandler = \XoopsFile::getHandler();
-        // not create file if not exist
-        $fileHandler->__construct($log_file, false);
-        if (!$fileHandler->exists()) {
+        if (!is_file($log_file)) {
             $this->setErrors("Cannot open file ({$log_file})");
 
             return [];
         }
-
-        if (false === ($data = $fileHandler->read())) {
+        if (false === ($data = LogFile::read((string)$log_file))) {
             $this->setErrors("Cannot read file ({$log_file})");
 
             return [];
         }
-        $fileHandler->close();
         $logs = explode("\n", $data);
 
         return $logs;
@@ -773,11 +770,12 @@ class Log extends \XoopsObject
             return false;
         }
 
-        $newFileName = basename((string)$newFileName, '.' . $this->helper->logext);
+        $suffix      = '.' . $this->helper->logext . (LogFile::isCompressed($log_file) ? LogFile::GZ : '');
+        $newFileName = basename(basename((string)$newFileName, LogFile::GZ), '.' . $this->helper->logext);
         if (empty($newFileName)) {
-            $newFileName = $fileHandler->name() . '_rename_' . date('Y-m-d_H-i-s');
+            $newFileName = basename($log_file, $suffix) . '_rename_' . date('Y-m-d_H-i-s');
         }
-        $newFile = dirname($log_file) . '/' . $newFileName . '.' . $this->helper->logext;
+        $newFile = dirname($log_file) . '/' . $newFileName . $suffix;
         // check if new file exist => return false
         $fileHandler->__construct($newFile, false);
         if ($fileHandler->exists()) {
@@ -817,11 +815,12 @@ class Log extends \XoopsObject
             return false;
         }
 
-        $newFileName = basename((string)$newFileName, '.' . $this->helper->logext);
+        $suffix      = '.' . $this->helper->logext . (LogFile::isCompressed($log_file) ? LogFile::GZ : '');
+        $newFileName = basename(basename((string)$newFileName, LogFile::GZ), '.' . $this->helper->logext);
         if (empty($newFileName)) {
-            $newFileName = $fileHandler->name() . '_copy_' . date('Y-m-d_H-i-s');
+            $newFileName = basename($log_file, $suffix) . '_copy_' . date('Y-m-d_H-i-s');
         }
-        $newFile = dirname($log_file) . '/' . $newFileName . '.' . $this->helper->logext;
+        $newFile = dirname($log_file) . '/' . $newFileName . $suffix;
         // check if new file exist => return false
         $fileHandler->__construct($newFile, false);
         if ($fileHandler->exists()) {

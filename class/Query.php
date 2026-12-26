@@ -102,7 +102,7 @@ class Query
         $loginsObj = $this->helper->getHandler('Log')->getLogs($args[0], 0, $criteria, 'log_id', $args[5], ['log_id', 'log_time', 'post'], true); // true => as Obj
         $block     = [];
         if (empty($loginsObj)) {
-            return $block;
+            return ['empty' => _AM_USERLOG_BLOCK_NODATA];
         }
         foreach ($loginsObj as $log_id => $loginObj) {
             $block[$log_id]                    = $loginObj->post(); // dont use getVar("post")
@@ -212,7 +212,7 @@ class Query
         $statsObj = Userlog\Stats::getInstance();
         $refViews = $statsObj->getAll($args[1], 0, $args[0], $args[2], $args[3]); // getAll($type = array(), $start = 0, $limit = 0, $sort = "stats_value", $order = "DESC", $otherCriteria = null)
         if (empty($refViews)) {
-            return false;
+            return ['empty' => _AM_USERLOG_BLOCK_NODATA];
         }
         $block = ['stats' => $refViews, 'stats_type' => $args[1]];
 

@@ -1,4 +1,7 @@
 <div class="outer">
+    <{if $block.empty|default:''}>
+        <p class="ul-empty"><{$block.empty|escape}></p>
+    <{/if}>
     <{foreach from=$block.items key=link item=item_content}>
         <{if $block.sort eq "module" || $block.sort eq "module_name" || $block.sort eq "module_count"}>
             <{if $lastmodule neq $item_content.module}>
