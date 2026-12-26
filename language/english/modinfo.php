@@ -63,7 +63,7 @@ define('_MI_USERLOG_SETS_PERPAGE_DSC', 'The default value for viewing settings')
 define('_MI_USERLOG_LOGS_PERPAGE', 'Number of logs per page');
 define('_MI_USERLOG_LOGS_PERPAGE_DSC', 'The default value for viewing logs');
 define('_MI_USERLOG_ENGINE', 'Select the default engine for browsing logs');
-define('_MI_USERLOG_ENGINE_DSC', 'This will be the default engine in logs browsing.');
+define('_MI_USERLOG_ENGINE_DSC', 'Used by the Logs page, the Statistics page and the blocks.');
 define('_MI_USERLOG_FILE', 'Select the default files for browsing logs');
 define('_MI_USERLOG_FILE_DSC', 'This will be the default files in logs browsing.');
 // config logdb

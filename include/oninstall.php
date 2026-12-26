@@ -29,3 +29,20 @@ function xoops_module_pre_install_userlog(\XoopsModule $module): bool
     return \XoopsModules\Userlog\Access::isAllowed($GLOBALS['xoopsUser'] ?? null);
 }
 
+/**
+ * Start with one setting that logs page views to file, so the module records something right away.
+ */
+function xoops_module_install_userlog(\XoopsModule $module): bool
+{
+    xoops_loadLanguage('admin', USERLOG_DIRNAME);
+    $setting = new \XoopsModules\Userlog\Setting();
+    $setting->setNew();
+    $setting->setVar('name', _AM_USERLOG_SET_DEFAULT);
+    $setting->setVar('logby', 'uid');
+    $setting->setVar('unique_id', 0);
+    $setting->setVar('options', \XoopsModules\Userlog\Json::encode(\XoopsModules\Userlog\StorageDefaults::FIRST_SETTING));
+    $setting->setVar('scope', '');
+
+    return $setting->storeSet(true);
+}
+

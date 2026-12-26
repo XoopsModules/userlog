@@ -64,12 +64,13 @@ function userlog_views_show($options)
     $users  = (-1 != $options[3]) ? explode(',', $options[3]) : [];
     $groups = !empty($options[4]) ? explode(',', $options[4]) : [];
 
-    $items          = $loglogObj->getViews($options[0], 0, $options[5], $options[6], $module, $options[2], $users, $groups);
+    $build = static fn (): array => $loglogObj->getViews($options[0], 0, $options[5], $options[6], $module, $options[2], $users, $groups, Userlog\FileReport::BLOCK_ENTRIES);
+    $items = Userlog\Helper::getInstance()->readsFiles() ? Userlog\Helper::getInstance()->cached('views', $options, $build) : $build();
     $block          = [];
     $block['items'] = $items;
     $block['sort']  = $options[5];
     if (empty($items)) {
-        $block['empty'] = _AM_USERLOG_BLOCK_NODATA;
+        $block['empty'] = _AM_USERLOG_VIEWS_NODATA;
     }
 
     return $block;

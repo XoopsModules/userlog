@@ -62,7 +62,7 @@ final class LogRetention
     /**
      * @return array<string, int> rotated file name => rotation time, newest first
      */
-    private static function rotated(string $folder, string $name, string $ext): array
+    public static function rotated(string $folder, string $name, string $ext): array
     {
         if (!\is_dir($folder)) {
             return [];

@@ -2,7 +2,7 @@ userlog guide
 
 Requirements:
 =========================
-XOOPS 2.5.5 php 5.3 mysql 5.0
+XOOPS 2.8.0, PHP 8.2, MySQL or MariaDB
 
 To Install
 =========================

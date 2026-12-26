@@ -14,7 +14,7 @@
                     <span class="ul-state<{if $user.success eq 1}> ul-state-on<{/if}>"><{$user.msg|escape:'html':'UTF-8':false}></span>
                     <span class="ul-muted">
                         <{$user.log_time}>
-                        <{if $xoops_isadmin}>
+                        <{if $xoops_isadmin && $user.link_id}>
                             <a href="<{$smarty.const.USERLOG_ADMIN_URL}>/logs.php?options[log_id]=<{$log_id}>,<{$log_id+1}>">#<{$log_id}></a>
                         <{/if}>
                     </span>

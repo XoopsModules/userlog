@@ -70,13 +70,13 @@ class Log extends \XoopsObject
         $this->initVar('user_ip', XOBJ_DTYPE_TXTBOX, null, true, 45);
         $this->initVar('user_agent', XOBJ_DTYPE_TXTBOX, null, true, 255);
         $this->initVar('url', XOBJ_DTYPE_TXTBOX, null, true, 255);
-        $this->initVar('script', XOBJ_DTYPE_TXTBOX, null, true, 50);
+        $this->initVar('script', XOBJ_DTYPE_TXTBOX, null, true, 100);
         $this->initVar('referer', XOBJ_DTYPE_TXTBOX, null, true, 255);
         $this->initVar('pagetitle', XOBJ_DTYPE_TXTBOX, null, false, 255);
         $this->initVar('pageadmin', XOBJ_DTYPE_INT, null, false);
         $this->initVar('module', XOBJ_DTYPE_TXTBOX, null, true, 25);
         $this->initVar('module_name', XOBJ_DTYPE_TXTBOX, null, true, 50);
-        $this->initVar('item_name', XOBJ_DTYPE_TXTBOX, null, false, 10);
+        $this->initVar('item_name', XOBJ_DTYPE_TXTBOX, null, false, 50);
         $this->initVar('item_id', XOBJ_DTYPE_INT, null, false);
         $this->initVar('request_method', XOBJ_DTYPE_TXTBOX, null, false, 20);
         $this->initVar('zget', XOBJ_DTYPE_SOURCE);
@@ -151,6 +151,7 @@ class Log extends \XoopsObject
      * @param int    $since
      * @param array  $users
      * @param array  $groups
+     * @param int    $maxEntries newest log file entries to read; 0 = all. Not used for the database.
      *
      * @return array
      */
@@ -162,8 +163,21 @@ class Log extends \XoopsObject
         $modules = [],
         $since = 0,
         $users = [],
-        $groups = [])
+        $groups = [],
+        $maxEntries = 0)
     {
+        if ($this->helper->readsFiles()) {
+            return FileReport::views(
+                $this->helper->fileRows((int)$maxEntries, $since),
+                (int)$limit,
+                (int)$start,
+                (string)$sort,
+                (string)$order,
+                $modules,
+                $users,
+                $groups
+            );
+        }
         if (!empty($modules)) {
             $criteriaModule = new \CriteriaCompo();
             foreach ($modules as $module_dir => $items) {
@@ -249,17 +263,15 @@ class Log extends \XoopsObject
         $items = []; // very important!!!
         foreach ($loglogsObj as $key => $loglogObj) {
             $module_dirname = $loglogObj->module();
-            $item_id        = $loglogObj->item_id();
-            if (!empty($item_id)) {
-                $link = 'modules/' . $module_dirname . '/' . $loglogObj->script() . '?' . $loglogObj->item_name() . '=' . $item_id;
-            } elseif ('system-root' !== $module_dirname) {
-                $link = 'modules/' . $module_dirname . (('system' !== $module_dirname
-                                                         && $loglogObj->pageadmin()) ? '/admin/' : '/') . $loglogObj->script();
-            } else {
-                $link = $loglogObj->script();
-            }
+            $link           = FileReport::link(
+                (string)$module_dirname,
+                (string)$loglogObj->script(),
+                (string)$loglogObj->item_name(),
+                (int)$loglogObj->item_id(),
+                (bool)$loglogObj->pageadmin()
+            );
             $items[$link]                 = [];
-            $items[$link]['count']        = $itemViews[$key];
+            $items[$link]['count']        = (int)$itemViews[$key];
             $items[$link]['pagetitle']    = $loglogObj->pagetitle();
             $items[$link]['module']       = $module_dirname;
             $items[$link]['module_name']  = $loglogObj->module_name();
@@ -285,6 +297,7 @@ class Log extends \XoopsObject
     public function store($tolog, $force = true)
     {
         $tolog = (new Redactor())->redact($tolog);
+        $this->countVisitor($tolog);
         if ($this->store > 1) {
             $this->storeFile($tolog);
         } // store file
@@ -297,6 +310,21 @@ class Log extends \XoopsObject
     }
 
     /**
+     * Count referral, browser and operating system in the statistics table, one row per name.
+     */
+    private function countVisitor(array $tolog): void
+    {
+        $statsObj = Userlog\Stats::getInstance();
+        if (!empty($tolog['referer']) && !str_contains((string)$tolog['referer'], XOOPS_URL)) {
+            $statsObj->update('referral', 0, 1, true, (string)parse_url((string)$tolog['referer'], PHP_URL_HOST)); // auto increment 1
+        }
+        if (!empty($tolog['user_agent'])) {
+            $statsObj->update('browser', 0, 1, true, UserAgent::browser($tolog['user_agent'])); // auto increment 1
+            $statsObj->update('OS', 0, 1, true, UserAgent::platform($tolog['user_agent'])); // auto increment 1
+        }
+    }
+
+    /**
      * @param      $tolog
      * @param bool $force
      *
@@ -304,6 +332,11 @@ class Log extends \XoopsObject
      */
     public function storeDb($tolog, $force = true)
     {
+        // TEXT columns have no default, and strict SQL mode refuses a row that leaves one out
+        $texts = array_filter($this->vars, static fn (array $var): bool => XOBJ_DTYPE_SOURCE === $var['data_type']);
+        foreach (array_keys($texts) as $option) {
+            $this->setVar($option, '');
+        }
         // set vars
         foreach ($tolog as $option => $logvalue) {
             if (!empty($logvalue)) {
@@ -311,20 +344,10 @@ class Log extends \XoopsObject
                 if ($logvalue && is_array($logvalue)) {
                     $logvalue = Json::encode($logvalue);
                 }
-                switch ($option) {
-                    // update referral in stats table
-                    case 'referer':
-                        if (false === mb_strpos($logvalue, XOOPS_URL)) {
-                            $statsObj = Userlog\Stats::getInstance();
-                            $statsObj->update('referral', 0, 1, true, parse_url($logvalue, PHP_URL_HOST)); // auto increment 1
-                        }
-                        break;
-                    // update browser and OS in stats table
-                    case 'user_agent':
-                        $statsObj = Userlog\Stats::getInstance();
-                        $statsObj->update('browser', 0, 1, true, UserAgent::browser($logvalue)); // auto increment 1
-                        $statsObj->update('OS', 0, 1, true, UserAgent::platform($logvalue)); // auto increment 1
-                        break;
+                // XOOPS rejects the whole entry when one value is too long, so cut long URLs and names
+                $maxLength = $this->vars[$option]['maxlength'] ?? null;
+                if ($maxLength && is_string($logvalue)) {
+                    $logvalue = mb_strcut($logvalue, 0, $maxLength, 'UTF-8');
                 }
                 $this->setVar($option, $logvalue);
             }

@@ -365,7 +365,7 @@ class Setting extends \XoopsObject
             'user_agent'     => [
                 'type'  => 'text',
                 'title' => _AM_USERLOG_USER_AGENT,
-                'value' => $_SERVER['HTTP_USER_AGENT'],
+                'value' => $_SERVER['HTTP_USER_AGENT'] ?? '',
             ],
             'url'            => [
                 'type'  => 'text',
@@ -447,7 +447,7 @@ class Setting extends \XoopsObject
             'session'        => [
                 'type'  => 'text',
                 'title' => _AM_USERLOG_SESSION,
-                'value' => $_SESSION,
+                'value' => $_SESSION ?? [],
             ],
             'cookie'         => [
                 'type'  => 'text',

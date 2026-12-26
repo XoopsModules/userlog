@@ -212,6 +212,46 @@ class Helper extends \Xmf\Module\Helper
     }
 
     /**
+     * @param int      $max  newest entries to read; 0 = all
+     * @param int|null $since period as in getSinceTime(); empty = all
+     *
+     * @return \Generator<int, array<string, mixed>> log file entries, newest first
+     */
+    public function fileRows(int $max = 0, $since = 0): \Generator
+    {
+        return FileReport::rows(
+            $this->getConfig('logfilepath') . '/' . USERLOG_DIRNAME,
+            (string)$this->getConfig('logfilename'),
+            $this->logext,
+            $max,
+            empty($since) ? 0 : time() - $this->getSinceTime($since)
+        );
+    }
+
+    /**
+     * Reports come from the engine chosen in Preferences, like the Logs page.
+     */
+    public function readsFiles(): bool
+    {
+        return 'db' !== $this->getConfig('engine');
+    }
+
+    /**
+     * Reuse a block result for a few minutes, because blocks run on every page view.
+     */
+    public function cached(string $name, array $args, callable $build): array
+    {
+        $key  = USERLOG_DIRNAME . '_block_' . $name . '_' . md5(serialize($args));
+        $data = \XoopsCache::read($key);
+        if (!is_array($data)) {
+            $data = $build();
+            \XoopsCache::write($key, $data, FileReport::BLOCK_CACHE);
+        }
+
+        return $data;
+    }
+
+    /**
      * @return string
      */
     public function getWorkingFile()

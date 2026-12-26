@@ -87,7 +87,10 @@ define('_AM_USERLOG_SET_DB_WARNING', 'Database storage adds one row for every lo
 define('_AM_USERLOG_SET_DB_CONFIRM', 'I understand how the database will grow, turn on database storage');
 define('_AM_USERLOG_SET_DB_NOT_CONFIRMED', 'Database storage was NOT turned on because it was not confirmed. This setting stores to file.');
 define('_AM_USERLOG_FILE_EXPIRING', '%d old log file(s) will be deleted soon: %s. To keep them, zip or rename them in File manager.');
-define('_AM_USERLOG_BLOCK_NODATA', 'Nothing to show yet. This block reads logs stored in the database: turn on database storage in a setting.');
+define('_AM_USERLOG_VIEWS_NODATA', 'No page views logged yet.');
+define('_AM_USERLOG_LOGIN_NODATA', 'No logins logged. To record them, tick $_POST in a logging setting.');
+define('_AM_USERLOG_STATS_NODATA', 'No visitors counted yet.');
+define('_AM_USERLOG_SET_DEFAULT', 'Default');
 define('_AM_USERLOG_SET_OPTIONS', 'Options');
 define('_AM_USERLOG_SET_OPTIONS_DSC',
        'Log which user/page data? Notice: selecting no option means all options. Selecting no store option (File and/or Database) means File. Selecting views means store uid, groups, script name, pagetitle, pageadmin, module dirname, module name, item name, item id in Database');

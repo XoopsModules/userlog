@@ -14,6 +14,16 @@ final class StorageDefaults
     public const NEW_SETTING = ['active', 'inside', 'outside', 'unset_pass', 'store_file'];
 
     /**
+     * The setting a fresh install creates: page views of everybody, to file.
+     * Submitted form data, cookies and sessions are left out on purpose.
+     */
+    public const FIRST_SETTING = [
+        'log_id', 'log_time', 'uid', 'uname', 'admin', 'groups', 'user_ip', 'user_agent', 'url', 'script', 'referer',
+        'pagetitle', 'pageadmin', 'module', 'module_name', 'item_name', 'item_id', 'request_method',
+        'active', 'inside', 'outside', 'unset_pass', 'store_file', 'views',
+    ];
+
+    /**
      * Turning database storage on needs an explicit confirmation; without it the setting stores to file.
      *
      * @param list<string> $options

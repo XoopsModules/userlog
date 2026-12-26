@@ -57,7 +57,7 @@ class Stats extends \XoopsObject
         $this->helper = Userlog\Helper::getInstance();
         $this->initVar('stats_id', XOBJ_DTYPE_INT, null, false);
         $this->initVar('stats_type', XOBJ_DTYPE_TXTBOX, null, false, 10);
-        $this->initVar('stats_link', XOBJ_DTYPE_TXTBOX, null, false, 100);
+        $this->initVar('stats_link', XOBJ_DTYPE_TXTBOX, null, false, 255);
         $this->initVar('stats_value', XOBJ_DTYPE_INT, null, false);
         $this->initVar('stats_period', XOBJ_DTYPE_INT, null, false);
         $this->initVar('time_update', XOBJ_DTYPE_INT, null, false);

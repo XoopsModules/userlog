@@ -19,6 +19,7 @@
  * @author          XOOPS Project <www.xoops.org> <www.xoops.ir>
  */
 
+use XoopsModules\Userlog\FileReport;
 use XoopsModules\Userlog\Query;
 
 defined('XOOPS_ROOT_PATH') || die('Restricted access');
@@ -45,7 +46,7 @@ function userlog_login_reg_history_show($options)
 {
     $queryObj = Query::getInstance();
 
-    return $queryObj->loginregHistoryShow($options);
+    return $queryObj->loginregHistoryShow($options, FileReport::BLOCK_ENTRIES);
 }
 
 /**

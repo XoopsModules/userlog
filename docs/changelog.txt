@@ -9,7 +9,10 @@
 - Old log files are deleted by count (10) and age (30 days), both set in Preferences
 - Fixed the Logs page showing only one of the entries stored to file
 - Rotated log files are gzipped, and the Logs page warns before old files are deleted
-- Blocks with no database logs say so instead of disappearing
+- Blocks and Statistics read log files too, following the Engine preference; empty blocks say why
+- Database logging works with strict SQL mode (the MariaDB default) and with long URLs
+- Browser, system and referral counts work with file storage
+- A new installation starts with a setting that logs page views to file
 - Turning on database storage shows the expected growth and needs a confirmation
 - Fixed warnings on empty statistics and missing log folders, and the group statistics
 

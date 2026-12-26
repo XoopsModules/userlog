@@ -69,12 +69,19 @@ class Query
     // args[5] - Order - DESC, ASC default: DESC
 
     /**
-     * @param $args
+     * @param array $args
+     * @param int   $maxEntries newest log file entries to read; 0 = all. Not used for the database.
      *
      * @return array
      */
-    public function loginregHistoryShow($args)
+    public function loginregHistoryShow($args, $maxEntries = 0)
     {
+        if ($this->helper->readsFiles()) {
+            $build  = fn (): array => FileReport::logins($this->helper->fileRows($maxEntries), (int)$args[0], (int)$args[1], (int)$args[2], (int)$args[3], (int)$args[4], (string)$args[5]);
+            $logins = $maxEntries ? $this->helper->cached('logins', $args, $build) : $build();
+
+            return $this->loginRows($logins);
+        }
         $criteria = new \CriteriaCompo();
         $criteria->add(new \Criteria('uid', 0), 'AND');
         $criteria->add(new \Criteria('post', '%pass%', 'LIKE'), 'AND'); // login or register
@@ -100,12 +107,29 @@ class Query
             $criteria->add(new \Criteria('post', '%last_visit%', $opt[$args[$i]]), 'AND'); // never login before "NOT LIKE" login before "LIKE"
         }
         $loginsObj = $this->helper->getHandler('Log')->getLogs($args[0], 0, $criteria, 'log_id', $args[5], ['log_id', 'log_time', 'post'], true); // true => as Obj
-        $block     = [];
-        if (empty($loginsObj)) {
-            return ['empty' => _AM_USERLOG_BLOCK_NODATA];
+        $logins    = [];
+        foreach ($loginsObj ?: [] as $log_id => $loginObj) {
+            $logins[$log_id] = ['log_time' => $loginObj->getVar('log_time'), 'post' => (array)$loginObj->post()]; // dont use getVar("post")
         }
-        foreach ($loginsObj as $log_id => $loginObj) {
-            $block[$log_id]                    = $loginObj->post(); // dont use getVar("post")
+
+        return $this->loginRows($logins, true);
+    }
+
+    /**
+     * @param array $logins    [['log_time' => int, 'post' => array], ...]
+     * @param bool  $linkToLog the keys are database log ids
+     *
+     * @return array rows for the template
+     */
+    private function loginRows(array $logins, bool $linkToLog = false): array
+    {
+        if ([] === $logins) {
+            return ['empty' => _AM_USERLOG_LOGIN_NODATA];
+        }
+        $block = [];
+        foreach ($logins as $log_id => $login) {
+            $block[$log_id]                    = $login['post'];
+            $block[$log_id]['link_id']         = $linkToLog ? $log_id : 0;
             $block[$log_id]['loginOrRegister'] = !empty($block[$log_id]['vpass']) ? 'register' : 'login';
             if (!empty($block[$log_id]['success'])) {
                 $block[$log_id]['msg'] = _AM_USERLOG_SUCCESS . ' ';
@@ -131,7 +155,7 @@ class Query
                 $block[$log_id]['msg']     .= ('register' === $block[$log_id]['loginOrRegister']) ? _ERRORS : _US_INCORRECTLOGIN;
                 $block[$log_id]['color']   = 'RED';
             }
-            $block[$log_id]['log_time'] = $this->helper->formatTime($loginObj->getVar('log_time'), $this->helper->getConfig('format_date_history'));
+            $block[$log_id]['log_time'] = $this->helper->formatTime($login['log_time'], $this->helper->getConfig('format_date_history'));
             unset($block[$log_id]['pass'], $block[$log_id]['vpass']);
         }
 
@@ -212,7 +236,7 @@ class Query
         $statsObj = Userlog\Stats::getInstance();
         $refViews = $statsObj->getAll($args[1], 0, $args[0], $args[2], $args[3]); // getAll($type = array(), $start = 0, $limit = 0, $sort = "stats_value", $order = "DESC", $otherCriteria = null)
         if (empty($refViews)) {
-            return ['empty' => _AM_USERLOG_BLOCK_NODATA];
+            return ['empty' => _AM_USERLOG_STATS_NODATA];
         }
         $block = ['stats' => $refViews, 'stats_type' => $args[1]];
 
