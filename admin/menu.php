@@ -75,9 +75,7 @@ $adminmenu[] = [
     'icon'  => $pathIcon32 . '/about.png',
 ];
 
-// add js, css, toggle_cookie to admin pages
+// add js, css to admin pages
 global $xoTheme;
 $xoTheme->addScript('modules/' . USERLOG_DIRNAME . '/assets/js/scripts.js');
 $xoTheme->addStylesheet('modules/' . USERLOG_DIRNAME . '/assets/css/style.css');
-$toggle_script = 'var toggle_cookie="' . $helper->cookiePrefix . 'TOGGLE' . '";';
-$xoTheme->addScript(null, ['type' => 'text/javascript'], $toggle_script);

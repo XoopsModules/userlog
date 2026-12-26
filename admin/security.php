@@ -27,6 +27,21 @@ xoops_cp_header();
 $helper    = Userlog\Helper::getInstance();
 $queryObj  = Userlog\Query::getInstance();
 $logins    = $helper->failedLogins();
+
+if ('testmail' === Request::getString('op', '', 'POST')) {
+    if (!$GLOBALS['xoopsSecurity']->check()) {
+        redirect_header('security.php', 3, implode('<br>', $GLOBALS['xoopsSecurity']->getErrors()));
+    }
+    $alerts = new Userlog\SecurityAlerts(\XoopsDatabaseFactory::getDatabaseConnection());
+    $sent   = $alerts->send(
+        sprintf(_AM_USERLOG_MAIL_TEST_SUBJECT, $GLOBALS['xoopsConfig']['sitename']),
+        _AM_USERLOG_MAIL_TEST . "\n\n" . sprintf(_AM_USERLOG_MAIL_FOOTER, XOOPS_URL . '/modules/' . USERLOG_DIRNAME . '/admin/security.php')
+    );
+    $address = htmlspecialchars((string)$GLOBALS['xoopsConfig']['adminmail'], ENT_QUOTES);
+    redirect_header('security.php', $sent ? 5 : 10, $sent
+        ? sprintf(_AM_USERLOG_SEC_TESTMAIL_SENT, $address)
+        : sprintf(_AM_USERLOG_SEC_TESTMAIL_FAILED, $address, htmlspecialchars($alerts->error, ENT_QUOTES)));
+}
 $protector = Userlog\ProtectorBridge::create();
 $blocked   = $protector ? $protector->blocked() : [];
 $periods   = [1, 7, 30];

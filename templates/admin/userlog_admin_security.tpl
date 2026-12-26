@@ -6,20 +6,25 @@
                 <a class="ul-btn<{if $period != $days}> ul-btn-quiet<{/if}>" href="security.php?days=<{$period}>"<{if $period == $days}> aria-current="page"<{/if}>><{if $period == 1}><{$smarty.const._AM_USERLOG_SEC_DAY}><{else}><{$smarty.const._AM_USERLOG_OV_PERIOD|sprintf:$period}><{/if}></a>
             <{/foreach}>
         </span>
+        <form action="security.php" method="post">
+            <{securityToken}>
+            <button class="ul-btn ul-btn-quiet" type="submit" name="op" value="testmail"><{$smarty.const._AM_USERLOG_SEC_TESTMAIL}></button>
+        </form>
     </nav>
     <div class="ul-panel ul-note<{if !$protectorOn}> ul-note-warning<{/if}>">
         <{foreach from=$notes item=note}><p><{$note}></p><{/foreach}>
     </div>
 
-    <div class="ul-grid">
+    <div class="ul-tiles">
         <{foreach from=$tiles item=tile}>
             <section class="ul-panel ul-tile"><h2><{$tile.0}></h2><p class="ul-figure"><{$tile.1}></p></section>
         <{/foreach}>
+    </div>
 
-        <section class="ul-panel ul-wide">
+        <section class="ul-panel">
             <h2><{$smarty.const._AM_USERLOG_SEC_BY_ADDRESS}></h2>
             <{if $byAddress}>
-                <div class="ul-scroll"><table>
+                <div class="ul-scroll"><table class="ul-table">
                     <thead><tr>
                         <th><{$smarty.const._AM_USERLOG_USER_IP}></th>
                         <th class="ul-num"><{$smarty.const._AM_USERLOG_SEC_FAILED}></th>
@@ -44,6 +49,7 @@
             <{/if}>
         </section>
 
+    <div class="ul-grid">
         <section class="ul-panel ul-two">
             <h2><{$smarty.const._AM_USERLOG_SEC_ACTIONS}></h2>
             <{if $actions}>

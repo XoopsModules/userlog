@@ -19,6 +19,9 @@ final class SecurityAlerts
     private const DAY  = 86400;
     private const TYPE = 'alert';
 
+    /** Why the last message was not sent. */
+    public string $error = '';
+
     private readonly string $table;
 
     public function __construct(private readonly \XoopsDatabase $db)
@@ -59,6 +62,8 @@ final class SecurityAlerts
         global $xoopsConfig;
         $address = (string)($xoopsConfig['adminmail'] ?? '');
         if ('' === $address) {
+            $this->error = 'adminmail';
+
             return false;
         }
         try {
@@ -70,11 +75,15 @@ final class SecurityAlerts
             $mailer->setSubject($subject);
             $mailer->setBody($body);
 
-            return (bool)$mailer->send();
+            if ($mailer->send()) {
+                return true;
+            }
+            $this->error = \trim(\strip_tags(\implode(' ', (array)$mailer->getErrors(false))));
         } catch (\Throwable $e) {
+            $this->error = $e->getMessage();
             \trigger_error('UserLog could not send a security message: ' . $e->getMessage(), E_USER_WARNING);
-
-            return false;
         }
+
+        return false;
     }
 }

@@ -10,8 +10,8 @@ namespace XoopsModules\Userlog;
  */
 final class StorageDefaults
 {
-    /** Ticked when a new setting form opens. */
-    public const NEW_SETTING = ['active', 'inside', 'outside', 'unset_pass', 'store_file'];
+    /** Submitted and technical data: can hold private information, so the form keeps them apart. */
+    public const DATA_FIELDS = ['post', 'zget', 'request', 'files', 'session', 'cookie', 'env', 'header', 'logger'];
 
     /**
      * The setting a fresh install creates: page views of everybody, to file.

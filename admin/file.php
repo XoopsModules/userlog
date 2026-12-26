@@ -48,10 +48,10 @@ if (!empty($opentry) && (0 == $confirm || 0 == $totalFiles)) {
 switch ($opentry) {
     case 'del':
         if ($deleteFiles = $loglogObj->deleteFiles($file)) {
-            $msgDel = sprintf(_AM_USERLOG_FILE_DELETE_SUCCESS, $deleteFiles) . "<br\>" . implode("<br\>", $loglogObj->getErrors());
+            $msgDel = sprintf(_AM_USERLOG_FILE_DELETE_SUCCESS, $deleteFiles) . "<br>" . implode("<br>", $loglogObj->getErrors());
             redirect_header('file.php', 5, $msgDel);
         }
-        redirect_header('file.php', 5, sprintf(_AM_USERLOG_ERROR, implode("<br\>", $loglogObj->getErrors())));
+        redirect_header('file.php', 5, sprintf(_AM_USERLOG_ERROR, implode("<br>", $loglogObj->getErrors())));
         break;
     case 'rename':
         // only one file. 0 file or more than one file => error
@@ -61,7 +61,7 @@ switch ($opentry) {
         if ($newFile = $loglogObj->renameFile($file[0], $filename)) {
             redirect_header('file.php', 5, sprintf(_AM_USERLOG_FILE_RENAME_SUCCESS, $file[0], $newFile));
         }
-        redirect_header('file.php', 5, sprintf(_AM_USERLOG_ERROR, implode("<br\>", $loglogObj->getErrors())));
+        redirect_header('file.php', 5, sprintf(_AM_USERLOG_ERROR, implode("<br>", $loglogObj->getErrors())));
         break;
     case 'copy':
         // only one file. 0 file or more than one file => error
@@ -71,53 +71,56 @@ switch ($opentry) {
         if ($newFile = $loglogObj->copyFile($file[0], $filename)) {
             redirect_header('file.php', 5, sprintf(_AM_USERLOG_FILE_COPY_SUCCESS, $file[0], $newFile));
         }
-        redirect_header('file.php', 5, sprintf(_AM_USERLOG_ERROR, implode("<br\>", $loglogObj->getErrors())));
+        redirect_header('file.php', 5, sprintf(_AM_USERLOG_ERROR, implode("<br>", $loglogObj->getErrors())));
         break;
     case 'merge':
         if ($mergeFile = $loglogObj->mergeFiles($file, $filename)) {
             redirect_header('file.php', 5, sprintf(_AM_USERLOG_FILE_MERGE_SUCCESS, $totalFiles, $mergeFile));
         }
-        redirect_header('file.php', 5, sprintf(_AM_USERLOG_ERROR, implode("<br\>", $loglogObj->getErrors())));
+        redirect_header('file.php', 5, sprintf(_AM_USERLOG_ERROR, implode("<br>", $loglogObj->getErrors())));
         break;
     case 'zip':
         if ($zipFile = $loglogObj->zipFiles($file, $filename)) {
-            $msgZip = sprintf(_AM_USERLOG_FILE_ZIP_SUCCESS, $totalFiles, $zipFile) . "<br\>" . implode("<br\>", $loglogObj->getErrors());
+            $msgZip = sprintf(_AM_USERLOG_FILE_ZIP_SUCCESS, $totalFiles, $zipFile) . "<br>" . implode("<br>", $loglogObj->getErrors());
             redirect_header('file.php', 5, $msgZip);
         }
-        redirect_header('file.php', 5, sprintf(_AM_USERLOG_ERROR, implode("<br\>", $loglogObj->getErrors())));
+        redirect_header('file.php', 5, sprintf(_AM_USERLOG_ERROR, implode("<br>", $loglogObj->getErrors())));
         break;
     case 'export-json':
         if ($jsonFile = $loglogObj->exportFilesToJson($file, $filename)) {
             $msgJson = sprintf(_AM_USERLOG_FILE_EXOPORT_SUCCESS, $totalFiles, $jsonFile);
             redirect_header('file.php', 5, $msgJson);
         }
-        redirect_header('file.php', 5, sprintf(_AM_USERLOG_ERROR, implode("<br\>", $loglogObj->getErrors())));
+        redirect_header('file.php', 5, sprintf(_AM_USERLOG_ERROR, implode("<br>", $loglogObj->getErrors())));
         break;
 }
-$form   = new \XoopsThemeForm(_AM_USERLOG_ADMENU_FILE, 'filemanager', 'file.php', 'post', true);
-$fileEl = $loglogObj->buildFileSelectEle($file, true, 10); // multiselect = true, size=10
-$form->addElement($fileEl);
-$actionEl = new \XoopsFormSelect(_AM_USERLOG_FILE_ACTION, 'op', $opentry);
-$actions  = [
-    'zip'         => _AM_USERLOG_FILE_ZIP,
-    'del'         => _DELETE,
-    'rename'      => _AM_USERLOG_FILE_RENAME,
-    'copy'        => _AM_USERLOG_FILE_COPY,
-    'merge'       => _AM_USERLOG_FILE_MERGE,
-    'export-json' => _AM_USERLOG_FILE_EXPORT_JSON,
-];
-$actionEl->addOptionArray($actions);
-$actionEl->setExtra("onchange=\"var el = document.forms.filemanager.filename.parentElement.parentElement; el.className = ''; if (this.value == 'del') { el.className = 'hidden'}\"");
-$form->addElement($actionEl);
-$filenameEl = new \XoopsFormText(_AM_USERLOG_FILE_FILENAME, 'filename', 50, 255, '');
-$filenameEl->setDescription(_AM_USERLOG_FILE_FILENAME_DSC);
-$form->addElement($filenameEl);
-$submitEl = new \XoopsFormButton(_SUBMIT, 'submitfilemanager', _SUBMIT, 'submit');
-$form->addElement($submitEl);
-$confirmEl                         = new \XoopsFormHidden('confirm', 0);
-$confirmEl->customValidationCode[] = "if (confirm('" . _AM_USERLOG_FILE_CONFIRM . " ' + myform.op.options[myform.op.selectedIndex].innerHTML + '\\n " . _AM_USERLOG_FILE . ": ' + myform.file.value)) {myform.confirm.value = 1;} else {return false;};";
-$form->addElement($confirmEl);
-$GLOBALS['xoopsTpl']->assign('form', $form->render());
+$folder  = $helper->getConfig('logfilepath') . '/' . USERLOG_DIRNAME;
+$logRows = [];
+foreach ($helper->getAllLogFiles()[0][$folder] ?? [] as $name) {
+    $path      = $folder . '/' . $name;
+    $size      = (int)filesize($path);
+    $logRows[] = [
+        'path'    => $path,
+        'name'    => $name,
+        'size'    => $size < 1048576 ? number_format($size / 1024, 1) . ' KB' : number_format($size / 1048576, 1) . ' MB',
+        'time'    => $helper->formatTime((int)filemtime($path)),
+        'working' => $path === $helper->getWorkingFile(),
+    ];
+}
+// the working file first, then the newest
+usort($logRows, static fn (array $a, array $b): int => [$b['working'], $b['name']] <=> [$a['working'], $a['name']]);
+$GLOBALS['xoopsTpl']->assign([
+    'logFiles'   => $logRows,
+    'folderNote' => sprintf(_AM_USERLOG_FILE_FOLDER, htmlspecialchars($folder, ENT_QUOTES)),
+    'actions'    => [
+        'zip'         => _AM_USERLOG_FILE_ZIP,
+        'export-json' => _AM_USERLOG_FILE_EXPORT_JSON,
+        'merge'       => _AM_USERLOG_FILE_MERGE,
+        'copy'        => _AM_USERLOG_FILE_COPY,
+        'rename'      => _AM_USERLOG_FILE_RENAME,
+        'del'         => _DELETE,
+    ],
+]);
 $GLOBALS['xoopsTpl']->assign('logo', $adminObject->displayNavigation(basename(__FILE__)));
 // template
 $template_main = USERLOG_DIRNAME . '_admin_file.tpl';

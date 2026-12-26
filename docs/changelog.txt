@@ -10,6 +10,9 @@
 - Fixed the Logs page showing only one of the entries stored to file
 - Rotated log files are gzipped, and the Logs page warns before old files are deleted
 - Blocks and Statistics read log files too, following the Engine preference; empty blocks say why
+- List of settings shows the real state, details and modules of each setting
+- Admin pages follow the colors of the admin theme, also in dark mode
+- New setting form in groups, file list with size and date, quick filters for the logs, button for a test email
 - Logging no longer pauses after XOOPS empties its cache
 - New Security page: failed logins by IP address and account, and admin actions in plain words
 - After 30 failed logins in 24 hours the Protector module blocks the address; the number can be changed in Preferences

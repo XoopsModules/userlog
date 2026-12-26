@@ -9,7 +9,7 @@
         <span class="ul-muted"><{$countedNote}></span>
     </nav>
 
-    <div class="ul-grid">
+    <div class="ul-tiles">
         <{foreach from=$tiles item=tile}>
             <section class="ul-panel ul-tile">
                 <h2><{$tile.title}></h2>
@@ -18,13 +18,14 @@
                 <{if $tile.hint|default:''}><p class="ul-muted"><{$tile.hint}></p><{/if}>
             </section>
         <{/foreach}>
+    </div>
 
-        <section class="ul-panel ul-wide">
+        <section class="ul-panel">
             <h2><{$chartTitle}></h2>
             <div class="ul-chart">
                 <span class="ul-axis" style="bottom:100%"><{$chart.max|number_format}></span>
                 <span class="ul-axis" style="bottom:50%"><{math equation="x/2" x=$chart.max assign=half}><{$half|number_format}></span>
-                <span class="ul-axis" style="bottom:0">0</span>
+                <span class="ul-axis ul-axis-zero" style="bottom:0">0</span>
                 <div class="ul-columns" role="img" aria-label="<{$chartTitle}>">
                     <{foreach from=$chart.columns item=column}>
                         <span class="ul-column" data-tip="<{$column.label}>: <{$column.views|number_format}> <{$smarty.const._AM_USERLOG_OV_VIEWS|lower}>, <{$column.visitors|number_format}> <{$smarty.const._AM_USERLOG_OV_VISITORS|lower}>"><i style="height:<{$column.height}>%"></i></span>
@@ -33,18 +34,19 @@
             </div>
             <div class="ul-range ul-muted"><span><{$chart.columns.0.label}></span><span><{$chart.columns[$chart.columns|count - 1].label}></span></div>
             <details>
-                <summary><{$smarty.const._AM_USERLOG_OV_TABLE}></summary>
-                <div class="ul-scroll"><table>
+                <summary class="ul-more"><{$smarty.const._AM_USERLOG_OV_TABLE}></summary>
+                <div class="ul-scroll"><table class="ul-table">
                     <thead><tr><th><{$smarty.const._AM_USERLOG_OV_DAY}></th><th><{$smarty.const._AM_USERLOG_OV_VIEWS}></th><th><{$smarty.const._AM_USERLOG_OV_VISITORS}></th></tr></thead>
                     <tbody><{foreach from=$chart.columns item=column}><tr><td><{$column.label}></td><td><{$column.views|number_format}></td><td><{$column.visitors|number_format}></td></tr><{/foreach}></tbody>
                 </table></div>
             </details>
         </section>
 
+    <div class="ul-grid">
         <section class="ul-panel ul-two">
             <h2><{$smarty.const._AM_USERLOG_OV_CONTENT}></h2>
             <{if $topPages}>
-                <div class="ul-scroll"><table>
+                <div class="ul-scroll"><table class="ul-table">
                     <thead><tr><th><{$smarty.const._AM_USERLOG_PAGETITLE}></th><th class="ul-num"><{$smarty.const._AM_USERLOG_OV_VIEWS}></th><th class="ul-num"><{$smarty.const._AM_USERLOG_OV_VISITORS}></th></tr></thead>
                     <tbody>
                     <{foreach from=$topPages item=page}>
@@ -85,10 +87,11 @@
                 <{foreach from=$stored key=label item=number}><li><span><{$label}></span><b><{$number|number_format}></b></li><{/foreach}>
             </ul>
         </section>
+    </div>
 
-        <section class="ul-panel ul-wide">
+        <section class="ul-panel">
             <details<{if $queried}> open<{/if}>>
-                <summary><{$smarty.const._AM_USERLOG_OV_QUERY}></summary>
+                <summary class="ul-more"><{$smarty.const._AM_USERLOG_OV_QUERY}></summary>
                 <{if $queried}>
                     <{if $items}>
                         <ul class="ul-list">
@@ -106,5 +109,4 @@
                 <{$form}>
             </details>
         </section>
-    </div>
 </div>

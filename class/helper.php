@@ -37,7 +37,6 @@ class Helper extends \Xmf\Module\Helper
     public $user;
     public $debugArray   = [];
     public $logext       = 'log';
-    public $cookiePrefix = '';
     public $groupList;
 
     /**
@@ -48,7 +47,6 @@ class Helper extends \Xmf\Module\Helper
         $moduleDirName      = basename(dirname(__DIR__));
         $this->debug        = $debug;
         parent::__construct($moduleDirName);
-        $this->cookiePrefix = $moduleDirName . '_' . ($this->getUser() ? $this->getUser()->getVar('uid') : '');
     }
 
     /**
@@ -379,18 +377,6 @@ class Helper extends \Xmf\Module\Helper
         }
 
         return class_exists('XoopsLocal') ? \XoopsLocal::formatTimestamp($intTime, $dateFormat, $timeoffset) : \XoopsLocale::formatTimestamp($intTime, $dateFormat, $timeoffset); // use XoopsLocale in xoops26
-    }
-
-    /**
-     * @param string $name
-     *
-     * @return array
-     */
-    public function getCookie($name = 'TOGGLE')
-    {
-        $toggles = Request::getString($this->cookiePrefix . $name, null, 'cookie');
-
-        return explode(',', $toggles);
     }
 
     /**

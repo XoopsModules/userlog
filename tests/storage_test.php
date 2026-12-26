@@ -14,8 +14,8 @@ $checks = [
     'no storage ticked: file'   => ['uid', 'store_file'] === StorageDefaults::apply(['uid'], ['uid']),
     'database on purpose'       => ['uid', 'store_db'] === StorageDefaults::apply(['uid', 'store_db'], ['uid', 'store_db']),
     'both on purpose'           => $all === StorageDefaults::apply($all, $all),
-    'new form stores to file'   => \in_array('store_file', StorageDefaults::NEW_SETTING, true)
-        && !\in_array('store_db', StorageDefaults::NEW_SETTING, true),
+    'new form stores to file'   => \in_array('store_file', StorageDefaults::FIRST_SETTING, true)
+        && !\in_array('store_db', StorageDefaults::FIRST_SETTING, true),
     'database unconfirmed: file' => ['uid', 'store_file'] === StorageDefaults::gateDatabase(['uid', 'store_db'], false, false),
     'database confirmed'         => ['uid', 'store_db'] === StorageDefaults::gateDatabase(['uid', 'store_db'], false, true),
     'database already on stays'  => ['uid', 'store_db'] === StorageDefaults::gateDatabase(['uid', 'store_db'], true, false),

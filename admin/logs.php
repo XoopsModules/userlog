@@ -235,6 +235,7 @@ foreach ($logs as $id => $log) {
         'uname'   => (string)($log['uname'] ?? ''),
         'user_ip' => (string)($log['user_ip'] ?? ''),
         'module'  => (string)($log['module'] ?? ''),
+        'module_name' => (string)($log['module_name'] ?? ''),
         'url'     => (string)($log['url'] ?? ''),
         'method'  => trim($method),
         'details' => $details,
@@ -252,9 +253,25 @@ if ('file' === $engine) {
     }
 }
 
+// one click switches a filter on or off
+$me           = (string)$GLOBALS['xoopsUser']->getVar('uname', 'n');
+$quickFilters = [];
+foreach ([
+    [_AM_USERLOG_QUICK_NOADMIN, 'url', '!/admin'],
+    [_AM_USERLOG_QUICK_NOTME, 'uname', '!' . $me],
+    [_AM_USERLOG_QUICK_FORMS, 'request_method', 'POST'],
+    [_AM_USERLOG_SEC_DAY, 'log_timeGT', '1'],
+] as [$label, $key, $value]) {
+    $on             = ($options[$key] ?? '') === $value;
+    $others         = $on ? array_diff_key($options, [$key => 1]) : [$key => $value] + $options;
+    $quickFilters[] = ['label' => $label, 'on' => $on, 'url' => htmlspecialchars('logs.php?' . http_build_query(['engine' => $engine, 'limitentry' => $limitentry, 'options' => $others]), ENT_QUOTES)];
+}
+
 $expiring = 'file' === $engine ? $helper->expiringLogFiles() : [];
 
 $GLOBALS['xoopsTpl']->assign([
+    'quickFilters'  => $quickFilters,
+    'moreOpen'      => $engine !== $helper->getConfig('engine') || Request::hasVar('file', 'GET'),
     'expiringWarning' => $expiring ? sprintf(_AM_USERLOG_FILE_EXPIRING, count($expiring), implode(', ', $expiring)) : '',
     'rows'          => $rows,
     'columns'       => $columns,

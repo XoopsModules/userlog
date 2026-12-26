@@ -38,20 +38,23 @@ if ($set_id && !is_object($logsetObj)) {
 }
 $name  = Request::getString('name', '', 'post');
 $logby = Request::getString('logby', '', 'post');
-if ('ip' === $logby) {
-    $unique_id = Request::getString('unique_id', -1, 'post');
-    $unique_id = ip2long($unique_id);
-} else {
-    $unique_id = Request::getInt('unique_id', -1, 'post');
-}
+// "everybody" is stored as user id 0
+$unique_id = match ($logby) {
+    'all'   => 0,
+    'uid'   => Request::getInt('user_id', 0, 'post') ?: -1,
+    'gid'   => Request::getInt('group_id', 0, 'post') ?: -1,
+    'ip'    => ip2long(Request::getString('ip_address', '', 'post')),
+    default => -1,
+};
+$logby = 'all' === $logby ? 'uid' : $logby;
 $option = Request::getArray('option', '', 'post');
 
-$scope = Request::getArray('scope', '', 'post');
+$scope = array_values(array_filter(Request::getArray('scope', [], 'post')));
 
 $startentry = Request::getInt('startentry', 0);
 
-// every change needs a valid token; delete and cache cleaning ask first
-if (('addsetting' === $op || ('del' === $op && Request::getBool('confirm', false, 'post')) || ('cleanCash' === $op && 'POST' === Request::getMethod()))
+// every change needs a valid token; delete asks first
+if (('addsetting' === $op || ('del' === $op && Request::getBool('confirm', false, 'post')))
     && !$GLOBALS['xoopsSecurity']->check()) {
     redirect_header('setting.php', 3, implode('<br>', $GLOBALS['xoopsSecurity']->getErrors()));
 }
@@ -76,21 +79,23 @@ switch ($op) {
         break;
     case 'addsetting':
         $message = _AM_USERLOG_SET_EDIT;
-        // check to insure only one (logby and unique_id) added to database
-        if (!$set_id) {
-            $criteria = new \CriteriaCompo();
+        if (false === $unique_id || $unique_id < 0) {
+            redirect_header('setting.php' . ($set_id ? '?set_id=' . $set_id : ''), 5, _AM_USERLOG_SET_ERROR);
+        }
+        // one setting for each user, group, IP address and everybody
+        $criteria = new \CriteriaCompo();
+        $criteria->add(new \Criteria('unique_id', $unique_id));
+        if (0 !== $unique_id) {
             $criteria->add(new \Criteria('logby', $logby));
-            $criteria->add(new \Criteria('unique_id', $unique_id));
-            $logsetObj = $helper->getHandler('Setting')->getObjects($criteria);
-            if ($logsetObj) {
-                $logsetObj = $logsetObj[0];
-                $message   = _AM_USERLOG_SET_UPDATE;
-            } elseif ('' !== $logby) {
-                $logsetObj = $helper->getHandler('Setting')->create();
-                $message   = _AM_USERLOG_SET_CREATE;
-            } else {
-                redirect_header('setting.php', 1, _AM_USERLOG_SET_ERROR);
+        }
+        foreach ($helper->getHandler('Setting')->getObjects($criteria) as $other) {
+            if ((int)$other->set_id() !== $set_id) {
+                redirect_header('setting.php?set_id=' . (int)$other->set_id() . '#setting', 5, sprintf(_AM_USERLOG_SET_EXISTS, $other->name()));
             }
+        }
+        if (!$set_id) {
+            $logsetObj = $helper->getHandler('Setting')->create();
+            $message   = _AM_USERLOG_SET_CREATE;
         }
         $logsetObj->setVar('name', $name);
         $logsetObj->setVar('logby', $logby);
@@ -122,29 +127,13 @@ switch ($op) {
             $message .= '<br>' . _AM_USERLOG_SET_DB_NOT_CONFIRMED;
         }
         $logsetObj->setVar('options', Userlog\Json::encode($gated));
-        $logsetObj->setVar('scope', $scope ? Userlog\Json::encode(array_values($scope)) : '');
+        $logsetObj->setVar('scope', $scope ? Userlog\Json::encode($scope) : '');
         if ($logsetObj->storeSet(true)) {
             $message .= '<br>' . _AM_USERLOG_SET_CACHE;
         } else {
             redirect_header('setting.php', 1, _AM_USERLOG_SET_ERROR);
         }
         redirect_header('setting.php', $gated !== $options_arr ? 8 : 1, sprintf($message, $logsetObj->name()));
-        break;
-    case 'cancel':
-        redirect_header('setting.php', 1, _AM_USERLOG_SET_CANCEL);
-    // no break
-    case 'cleanCash':
-        if ('POST' !== Request::getMethod()) {
-            xoops_confirm(['op' => 'cleanCash'], 'setting.php', _AM_USERLOG_SET_CLEANCACHE_ALL);
-            xoops_cp_footer();
-            break;
-        }
-        // delete all settings caches
-        if ($numfiles = $logsetObj->cleanCache()) {
-            redirect_header('setting.php', 1, sprintf(_AM_USERLOG_SET_CLEANCACHE_SUCCESS, $numfiles));
-        } else {
-            redirect_header('setting.php', 1, _AM_USERLOG_SET_CLEANCACHE_NOFILE);
-        }
         break;
     case 'default':
     default:
@@ -153,113 +142,96 @@ switch ($op) {
         // unset userlog
         //unset($dirNames[USERLOG_DIRNAME]);
         // get all settings as array
-        $sets      = $helper->getHandler('Setting')->getSets($helper->getConfig('sets_perpage'), $startentry, null, 'set_id', 'DESC', null, false);
+        $sets      = $helper->getHandler('Setting')->getSets($helper->getConfig('sets_perpage'), $startentry);
         $totalSets = $helper->getHandler('Setting')->getCount();
         $pagenav   = new \XoopsPageNav($totalSets, $helper->getConfig('sets_perpage'), $startentry, 'startentry');
         // check set arrays
-        foreach ($sets as $id => $set) {
+        foreach ($sets as $id => $setObj) {
+            // the stored values: escaped ones are no longer JSON
+            $set = [];
+            foreach (['set_id', 'name', 'logby', 'unique_id', 'options', 'scope'] as $field) {
+                $set[$field] = $setObj->getVar($field, 'n');
+            }
+            $sets[$id] = $set;
             // ip to string
             if ('ip' === $set['logby']) {
-                $sets[$id]['unique_id'] = long2ip($set['unique_id']);
+                $sets[$id]['unique_id'] = long2ip((int)$set['unique_id']);
             }
-            // logby to title
-            $sets[$id]['logby'] = $logsetObj->all_logby[$set['logby']];
+            $sets[$id]['who'] = match (true) {
+                0 === (int)$set['unique_id'] => _AM_USERLOG_SET_EVERYBODY,
+                'gid' === $set['logby']      => $logsetObj->all_logby['gid'] . ': ' . ($helper->getGroupList()[$set['unique_id']] ?? $set['unique_id']),
+                default                      => $logsetObj->all_logby[$set['logby']] . ': ' . $sets[$id]['unique_id'],
+            };
 
             // options to title
             $options              = $logsetObj->getOptions(Userlog\Json::decodeList($set['options']), 'title');
             $sets[$id]['active']  = !empty($options['active']); // add active option to smarty var
+            // what is recorded, without the rules
+            $options              = array_diff_key($options, array_flip(['active', 'inside', 'outside', 'unset_pass', 'store_file', 'store_db', 'views']));
+            $sets[$id]['fields']  = count($options);
             $sets[$id]['options'] = implode(',', $options);
 
             // modules to name
-            if (empty($set['scope'])) {
-                $sets[$id]['scope'] = _ALL; // no scope means all
-                continue;
-            }
-            $scope   = Userlog\Json::decodeList($set['scope']);
-            $dir_str = '';
-            foreach ($scope as $sc) {
-                if (isset($dirNames[$sc])) {
-                    $dir_str .= ',' . $dirNames[$sc];
-                }
-            }
-            $sets[$id]['scope'] = $dir_str;
+            $scope = Userlog\Json::decodeList($set['scope']);
+            // no scope means all
+            $sets[$id]['scope'] = [] === $scope || [] === array_diff(array_keys($dirNames), $scope)
+                ? _ALL
+                : implode(', ', array_intersect_key($dirNames, array_flip($scope)));
         }
         // buttons
         $adminObject = \Xmf\Module\Admin::getInstance();
-        if ($totalSets > 0) {
-            $adminObject->addItemButton(_AM_USERLOG_SET_CLEANCACHE_ALL, 'setting.php?op=cleanCash', 'delete');
-        }
-        if ($set_id) { // if in edit mode add a button
-            $adminObject->addItemButton(_AM_USERLOG_SET_ADD, 'setting.php');
-        }
         // template
         $template_main = USERLOG_DIRNAME . '_admin_sets.tpl';
         // form
-        $form    = new \XoopsThemeForm($set_id ? _EDIT . ' ' . $logsetObj->name() : _AM_USERLOG_SET_ADD, 'setting', 'setting.php?op=addsetting', 'post', true);
-        $nameEle = new \XoopsFormText(_AM_USERLOG_SET_NAME, 'name', 10, 20, $logsetObj->name());
-        $nameEle->setDescription(_AM_USERLOG_SET_NAME_DSC);
-
-        $logbyEle = new \XoopsFormSelect(_AM_USERLOG_SET_LOGBY, 'logby', $logsetObj->logby());
-        $logbyEle->addOptionArray($logsetObj->all_logby);
-        $logbyEle->setDescription(_AM_USERLOG_SET_LOGBY_DSC);
-
-        $unique_idEle = new \XoopsFormText(_AM_USERLOG_SET_UNIQUE_ID, 'unique_id', 10, 20, $logsetObj->unique_id());
-        $unique_idEle->setDescription(_AM_USERLOG_SET_UNIQUE_ID_DSC);
-
-        $options_arr        = !$logsetObj->getVar('set_id')
-            ? Userlog\StorageDefaults::NEW_SETTING
-            : Userlog\Json::decodeList($logsetObj->getVar('options', 'n'));
-        $optionEle          = new \XoopsFormCheckBox(_AM_USERLOG_SET_OPTIONS, 'option[]', $options_arr);
-        $optionEle->columns = 4;
-        $headers            = $logsetObj->getOptions('', 'title');
-        // always log id and time
-        unset($headers['log_id'], $headers['log_time']);
-        $optionEle->addOptionArray($headers);
-        //$optionEle->isRequired();
-        //$optionEle->renderValidationJS();
-        $check_all = _ALL . ": <input type=\"checkbox\" name=\"option_check\" id=\"option_check\" value=\"0\" onclick=\"xoopsCheckGroup('setting', 'option_check','option[]');\">";
-        //$optiontrayEle = new \XoopsFormElementTray(_AM_USERLOG_SET_OPTIONS, "<br\>", 'tray');
-        $optionEle = new \XoopsFormLabel(_AM_USERLOG_SET_OPTIONS, $check_all . "<br\>" . $optionEle->render());
-        $optionEle->setDescription(_AM_USERLOG_SET_OPTIONS_DSC);
+        $ticked = $set_id ? Userlog\Json::decodeList($logsetObj->getVar('options', 'n')) : Userlog\StorageDefaults::FIRST_SETTING;
+        $titles = $logsetObj->getOptions('', 'title');
+        $fields = static fn (array $names): array => array_map(static fn (string $field): array => ['name' => $field, 'label' => $titles[$field], 'on' => in_array($field, $ticked, true)], $names);
 
         $entryBytes = Userlog\StorageDefaults::averageEntrySize($helper->getWorkingFile());
         $maxLogs    = (int)$helper->getConfig('maxlogs');
-        $dbWarning  = sprintf(
-            _AM_USERLOG_SET_DB_WARNING,
-            number_format($entryBytes / 1024, 1),
-            number_format($entryBytes * 1000 * 30 / 1048576),
-            number_format($maxLogs),
-            number_format($entryBytes * $maxLogs / 1048576)
-        );
-        $dbOn        = $set_id && in_array('store_db', $options_arr, true);
-        $dbConfirmEle = new \XoopsFormCheckBox('', 'db_confirm', $dbOn ? 1 : 0);
-        $dbConfirmEle->addOption(1, _AM_USERLOG_SET_DB_CONFIRM);
-        $dbEle = new \XoopsFormLabel(_AM_USERLOG_STORE_DB, '<div style="border-left:4px solid #d9822b;background:#fff4e0;color:#333;padding:6px 10px;margin-bottom:6px">' . $dbWarning . '</div>' . $dbConfirmEle->render());
-
-        $scope_arr         = Userlog\Json::decodeList($logsetObj->getVar('scope', 'n'));
-        $scopeEle          = new \XoopsFormCheckBox(_AM_USERLOG_SET_SCOPE, 'scope[]', $scope_arr);
-        $scopeEle->columns = 4;
-        $scopeEle->addOptionArray($dirNames);
-        $check_all = _ALL . ": <input type=\"checkbox\" name=\"scope_check\" id=\"scope_check\" value=\"1\" onclick=\"xoopsCheckGroup('setting', 'scope_check','scope[]');\">";
-        $scopeEle  = new \XoopsFormLabel(_AM_USERLOG_SET_SCOPE, $check_all . "<br\>" . $scopeEle->render());
-        $scopeEle->setDescription(_AM_USERLOG_SET_SCOPE_DSC);
-
-        $submitEle = new \XoopsFormButton('', 'post', _SUBMIT, 'submit');
-        $set_idEle = new \XoopsFormHidden('set_id', $set_id);
-
-        $form->addElement($nameEle, true);
-        $form->addElement($logbyEle);
-        $form->addElement($unique_idEle, true);
-        $form->addElement($optionEle);
-        $form->addElement($dbEle);
-        $form->addElement($scopeEle);
-        $form->addElement($set_idEle);
-        $form->addElement($submitEle);
+        $scope_arr  = $set_id ? Userlog\Json::decodeList($logsetObj->getVar('scope', 'n')) : [];
+        $scopes     = [];
+        foreach ($dirNames as $dir => $dirName) {
+            $scopes[] = ['name' => $dir, 'label' => $dirName, 'on' => in_array((string)$dir, $scope_arr, true)];
+        }
+        $everybody = !$set_id || 0 === (int)$logsetObj->getVar('unique_id');
+        $form      = [
+            'set_id'     => $set_id,
+            'title'      => $set_id ? _EDIT . ': ' . $logsetObj->name() : _AM_USERLOG_SET_ADD,
+            'name'       => $set_id ? $logsetObj->name() : '',
+            'whos'       => ['all' => _AM_USERLOG_SET_EVERYBODY, 'uid' => _AM_USERLOG_SET_ONE_USER, 'gid' => _AM_USERLOG_SET_ONE_GROUP, 'ip' => _AM_USERLOG_SET_ONE_IP],
+            'logby'      => $everybody ? 'all' : $logsetObj->logby(),
+            'unique_id'  => $everybody ? '' : $logsetObj->unique_id(),
+            'groups'     => $helper->getGroupList(),
+            'when'       => $fields(['active', 'inside', 'outside']),
+            'what'       => [
+                ['title' => _AM_USERLOG_SET_VISITOR, 'caution' => '', 'fields' => $fields(['uname', 'uid', 'groups', 'admin', 'last_login', 'user_ip', 'user_agent'])],
+                ['title' => _AM_USERLOG_SET_PAGE, 'caution' => '', 'fields' => $fields(['url', 'pagetitle', 'module', 'module_name', 'script', 'views', 'item_name', 'item_id', 'pageadmin', 'request_method', 'referer'])],
+                [
+                    'title'   => _AM_USERLOG_SET_DATA,
+                    'caution' => _AM_USERLOG_SET_DATA_DSC,
+                    'open'    => [] !== array_intersect($ticked, Userlog\StorageDefaults::DATA_FIELDS),
+                    'fields'  => $fields(Userlog\StorageDefaults::DATA_FIELDS),
+                ],
+            ],
+            'preset'     => Userlog\Json::encode(Userlog\StorageDefaults::FIRST_SETTING),
+            'where'      => $fields(['store_file', 'store_db', 'unset_pass']),
+            'db_on'      => in_array('store_db', $ticked, true),
+            'db_warning' => sprintf(
+                _AM_USERLOG_SET_DB_WARNING,
+                number_format($entryBytes / 1024, 1),
+                number_format($entryBytes * 1000 * 30 / 1048576),
+                number_format($maxLogs),
+                number_format($entryBytes * $maxLogs / 1048576)
+            ),
+            'scope'      => $scopes,
+            'scoped'     => [] !== $scope_arr,
+        ];
 
         break;
 }
 if (!empty($form)) {
-    $GLOBALS['xoopsTpl']->assign('form', $form->render());
+    $GLOBALS['xoopsTpl']->assign('form', $form);
 }
 if (!empty($sets)) {
     //add set arrays to template
@@ -268,8 +240,7 @@ if (!empty($sets)) {
 if (!empty($pagenav)) {
     $GLOBALS['xoopsTpl']->assign('pagenav', $pagenav->renderNav());
 }
-if (!empty($indexAdmin)) {
-    $GLOBALS['xoopsTpl']->assign('addset', $adminObject->displayButton('left'));
+if (!empty($adminObject)) {
     $GLOBALS['xoopsTpl']->assign('logo', $adminObject->displayNavigation(basename(__FILE__)));
 }
 if (!empty($template_main)) {
