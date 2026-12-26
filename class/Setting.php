@@ -114,88 +114,54 @@ class Setting extends \XoopsObject
     }
 
     /**
-     * Write one cache file per saved setting, so a change applies on the next request.
+     * Cache the saved settings again, so a change applies on the next request.
      *
      * @return int number of old cache files removed
      */
     public function rebuildCache()
     {
         $removed = $this->cleanCache();
-        foreach ($this->helper->getHandler('Setting')->getAll() as $setObj) {
-            $uniqueId = $setObj->getVar('unique_id');
-            // getSet() looks up "for everybody" under its own key
-            $this->setFile($uniqueId ? $setObj->logby() : 'all', $uniqueId, [$setObj->getVar('options', 'n'), $setObj->getVar('scope', 'n')]);
-        }
+        $this->loadSettings();
 
         return $removed;
     }
 
+    /**
+     * @return array{0: string, 1: string}|false [options, scope] for the current visitor
+     */
     public function getSet()
     {
         xoops_load('xoopsuserutility');
-        $options = '';
-        // if uid setting exist in File
-        $unique_uid = $this->helper->getUser() ? $this->helper->getUser()->getVar('uid') : 0;
-        if ($options = $this->getFile('uid', $unique_uid)) {
-            return $options;
+        $user     = $this->helper->getUser();
+        $settings = $this->_loadCacheFile('settings');
+        // XOOPS empties its cache at times, for example after a change in Preferences
+        if (!is_array($settings)) {
+            $settings = $this->loadSettings();
         }
 
-        // if gid setting exist in File
-        $unique_gid = $this->helper->getUser() ? $this->helper->getUser()->getGroups() : [XOOPS_GROUP_ANONYMOUS];
-        foreach ($unique_gid as $gid) {
-            if ($options = $this->getFile('gid', $gid)) {
-                return $options;
-            }
-        }
-        // if ip setting exist in File
-        $unique_ip = \XoopsUserUtility::getIP(); // ip as int
-        if ($options = $this->getFile('ip', $unique_ip)) {
-            return $options;
-        }
-        // if all exist in File
-        if ($options = $this->getFile('all', 0)) {
-            return $options;
-        }
-        ///////////////////////////////////////////////////////////
-        // check probability
-        if (!$this->helper->probCheck($this->helper->getConfig('probset'))) {
-            return false;
-        }
-        // database get All is better for performance???
-        $logsetsObj = $this->helper->getHandler('Setting')->getAll();
-        if (empty($logsetsObj)) {
-            return false;
-        } // if not set in db return false
-        $uid_unique_uid = 'uid' . $unique_uid;
-        foreach ($unique_gid as $key => $gid) {
-            $gid_unique_gid[$key] = 'gid' . $gid;
-        }
-        $ip_unique_ip = 'ip' . $unique_ip;
-        foreach ($logsetsObj as $setObj) {
-            $sLogby     = $setObj->logby();
-            $sUnique_id = $setObj->getVar('unique_id');
-            $sLogbyId   = $sLogby . $sUnique_id;
-            // if uid setting exist in db return it
-            if ($sLogbyId == $uid_unique_uid
-                || // if gid setting exist in db return it
-                in_array($sLogbyId, $gid_unique_gid)
-                || // if ip setting exist in db return it
-                $sLogbyId == $ip_unique_ip) {
-                $sets = [$setObj->getVar('options', 'n'), $setObj->getVar('scope', 'n')];
-                $this->setFile($sLogby, $sUnique_id, $sets); // build cache
+        return SettingLookup::find(
+            $settings,
+            $user ? (int)$user->getVar('uid') : 0,
+            $user ? $user->getGroups() : [XOOPS_GROUP_ANONYMOUS],
+            (string)\XoopsUserUtility::getIP() // ip as int
+        );
+    }
 
-                return $sets;
-            }
-            // if all exist in db
-            if (0 == $sUnique_id) {
-                $sets = [$setObj->getVar('options', 'n'), $setObj->getVar('scope', 'n')];
-                $this->setFile('all', 0, $sets); // build cache
-
-                return $sets;
-            }
+    /**
+     * Read all settings from the database into one cache entry. "No settings" is cached too.
+     *
+     * @return array<string, array{0: string, 1: string}>
+     */
+    private function loadSettings(): array
+    {
+        $settings = [];
+        foreach ($this->helper->getHandler('Setting')->getAll() ?: [] as $setObj) {
+            $key              = SettingLookup::key((string)$setObj->getVar('logby', 'n'), (string)$setObj->getVar('unique_id', 'n'));
+            $settings[$key] ??= [$setObj->getVar('options', 'n'), $setObj->getVar('scope', 'n')];
         }
+        $this->_createCacheFile($settings, 'settings');
 
-        return false;
+        return $settings;
     }
 
     /**
@@ -213,40 +179,6 @@ class Setting extends \XoopsObject
 
     public function getDb()
     {
-    }
-
-    /**
-     * @param string $logby
-     * @param        $unique_id
-     * @param        $options
-     *
-     * @return bool
-     */
-    public function setFile($logby, $unique_id, $options)
-    {
-        return $this->_createCacheFile($options, "setting_{$logby}_{$unique_id}");
-    }
-
-    /**
-     * @param string $logby
-     * @param        $unique_id
-     *
-     * @return bool|mixed
-     */
-    public function getFile($logby, $unique_id)
-    {
-        return $this->_loadCacheFile("setting_{$logby}_{$unique_id}");
-    }
-
-    /**
-     * @param string $logby
-     * @param        $unique_id
-     *
-     * @return bool
-     */
-    public function deleteFile($logby, $unique_id)
-    {
-        return $this->_deleteCacheFile("setting_{$logby}_{$unique_id}");
     }
 
     /**
@@ -279,22 +211,6 @@ class Setting extends \XoopsObject
         $key = USERLOG_DIRNAME . "_{$name}";
 
         return \XoopsCache::read($key);
-    }
-
-    /**
-     * @param null   $name
-     * @param string $root_path
-     *
-     * @return bool
-     */
-    private function _deleteCacheFile($name = null, $root_path = XOOPS_CACHE_PATH)
-    {
-        if (empty($name)) {
-            return false;
-        }
-        $key = USERLOG_DIRNAME . "_{$name}";
-
-        return \XoopsCache::delete($key);
     }
 
     /**

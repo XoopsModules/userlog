@@ -76,7 +76,7 @@ final class AdminActions
     private static function item(array $values): string
     {
         foreach ($values as $name => $value) {
-            if (\ctype_digit($value) && (int)$value > 0 && \preg_match('/^(\w*?)_?id$/i', (string)$name, $m)) {
+            if (!\str_starts_with((string)$name, 'conf') && \ctype_digit($value) && (int)$value > 0 && \preg_match('/^(\w*?)_?id$/i', (string)$name, $m)) {
                 return (\in_array(\strtolower($m[1]), ['', 'item'], true) ? 'item' : \strtolower($m[1])) . ' ' . $value;
             }
         }

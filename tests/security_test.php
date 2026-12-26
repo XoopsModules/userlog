@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 // Run: php tests/security_test.php
 error_reporting(E_ALL);
-foreach (['FailedLogins', 'ProtectorBridge', 'AdminActions'] as $class) {
+foreach (['FailedLogins', 'ProtectorBridge', 'AdminActions', 'SettingLookup'] as $class) {
     require dirname(__DIR__) . "/class/{$class}.php";
 }
 
 use XoopsModules\Userlog\AdminActions;
 use XoopsModules\Userlog\FailedLogins;
 use XoopsModules\Userlog\ProtectorBridge;
+use XoopsModules\Userlog\SettingLookup;
 
 $site     = 'http://site.test/modules/';
 $describe = static fn (array $row): string => implode('|', AdminActions::describe($row + ['module' => 'news', 'module_name' => 'News']));
@@ -37,6 +38,11 @@ $checks = [
     'module update'          => 'updated|userlog|' === $describe(['url' => '/modules/system/admin.php', 'referer' => $site . 'system/admin.php?fct=modulesadmin&op=update&module=userlog']),
     'module uninstall'       => 'uninstalled|news|' === $describe(['url' => '/a.php', 'post' => ['fct' => 'modulesadmin', 'op' => 'uninstall_ok', 'module' => 'news']]),
     'system area'            => 'saved||System > preferences' === $describe(['module_name' => 'System', 'url' => '/modules/system/admin.php?fct=preferences&op=save']),
+    'preferences page'       => 'saved||System > preferences' === $describe(['module_name' => 'System', 'url' => '/modules/system/admin.php?fct=preferences', 'referer' => $site . 'system/admin.php?fct=preferences&op=show&confcat_id=1']),
+    'setting for everybody'  => ['a', ''] === SettingLookup::find(['all' => ['a', '']], 0, [3], '5') && 'all' === SettingLookup::key('uid', '0'),
+    'user before group'      => ['u', ''] === SettingLookup::find(['all' => ['a', ''], 'gid 2' => ['g', ''], 'uid 7' => ['u', '']], 7, [2], '5'),
+    'group before address'   => ['g', ''] === SettingLookup::find(['ip 5' => ['i', ''], 'gid 2' => ['g', '']], 7, ['1', '2'], '5'),
+    'no setting'             => false === SettingLookup::find(['uid 8' => ['u', '']], 7, [2], '5'),
     'only admin forms'       => 1 === count(AdminActions::fromRows([$base, ['request_method' => 'GET'] + $base, ['pageadmin' => 0] + $base, ['uid' => 0] + $base])),
     'limit'                  => 2 === count(AdminActions::fromRows([$base, $base, $base], 2)),
 ];

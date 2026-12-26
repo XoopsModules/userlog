@@ -478,17 +478,6 @@ $modversion['config'][] = [
 ];
 
 $modversion['config'][] = [
-    'name'        => 'probset',
-    'title'       => '_MI_USERLOG_PROBSET',
-    'description' => '_MI_USERLOG_PROBSET_DSC',
-    'formtype'    => 'select',
-    'valuetype'   => 'text',
-    'default'     => 20,
-    'options'     => array_combine(range(1, 100), range(1, 100)),
-    'category'    => 'prob',
-];
-
-$modversion['config'][] = [
     'name'        => 'probstats',
     'title'       => '_MI_USERLOG_PROBSTATS',
     'description' => '_MI_USERLOG_PROBSTATS_DSC',

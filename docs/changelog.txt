@@ -10,6 +10,7 @@
 - Fixed the Logs page showing only one of the entries stored to file
 - Rotated log files are gzipped, and the Logs page warns before old files are deleted
 - Blocks and Statistics read log files too, following the Engine preference; empty blocks say why
+- Logging no longer pauses after XOOPS empties its cache
 - New Security page: failed logins by IP address and account, and admin actions in plain words
 - Failed logins can be handed to the Protector module, which then blocks the address (off by default)
 - Webmasters can be left out of the statistics
