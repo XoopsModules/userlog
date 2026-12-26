@@ -33,7 +33,9 @@ define('_MI_USERLOG_SKIPADMINS_DSC', 'Yes: pages opened by members of the Webmas
 define('_MI_USERLOG_FAILLOGINS', 'Record failed logins?');
 define('_MI_USERLOG_FAILLOGINS_DSC', 'Stores the time, the IP address and the account name for 30 days, never the password. A name that belongs to no account is not stored.');
 define('_MI_USERLOG_BLOCKAFTER', 'Block an IP address after this many failed logins in 24 hours');
-define('_MI_USERLOG_BLOCKAFTER_DSC', '0 = never. 20 to 50 is reasonable, the minimum is 5. Needs the Protector module, which does the blocking for its own suspension time and never blocks its reliable IPs. Protector also stops fast attacks by itself; this option catches slow ones. Caution: people in one office or school often share an address.');
+define('_MI_USERLOG_BLOCKAFTER_DSC', 'The default is 30, the minimum is 5, 0 = never. Needs the Protector module, which does the blocking for its own suspension time and never blocks its reliable IPs. Protector also stops fast attacks by itself; this option catches slow ones. Caution: people in one office or school often share an address.');
+define('_MI_USERLOG_ALERTMAIL', 'Email the administrator about attacks?');
+define('_MI_USERLOG_ALERTMAIL_DSC', 'Sends a message to the site administrator address when an IP address reaches the limit above, and when one account gets 10 failed logins in 24 hours. At most one message a day per address or account, and 10 a day in total.');
 define('_MI_USERLOG_POSTLOG', 'Log any POST method?');
 define('_MI_USERLOG_POSTLOG_DSC', 'In some weird situations (e.g.: send a pm, custom forms, hacks, ported modules like mediawiki, ...), there is no redirect message after submit. If you want to log any POST method regardless of redirect message set it to yes.');
 // config categories

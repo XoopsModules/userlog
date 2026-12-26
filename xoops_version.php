@@ -275,7 +275,17 @@ $modversion['config'][] = [
     'description' => '_MI_USERLOG_BLOCKAFTER_DSC',
     'formtype'    => 'textbox',
     'valuetype'   => 'int',
-    'default'     => 0,
+    'default'     => 30,
+];
+
+$modversion['config'][] = [
+    'name'        => 'alertmail',
+    'title'       => '_MI_USERLOG_ALERTMAIL',
+    'description' => '_MI_USERLOG_ALERTMAIL_DSC',
+    'formtype'    => 'yesno',
+    'valuetype'   => 'int',
+    'default'     => 1,
+    'options'     => [],
 ];
 
 $modversion['config'][] = [

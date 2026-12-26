@@ -114,6 +114,16 @@ define('_AM_USERLOG_SEC_PROTECTOR_OFF', 'Protector is not active. Failed logins 
 define('_AM_USERLOG_SEC_NOT_RECORDED', 'Failed logins are not recorded. You can turn that on in Preferences.');
 define('_AM_USERLOG_SEC_BLOCK_ON', 'UserLog asks Protector to block an address after %d failed logins in 24 hours.');
 define('_AM_USERLOG_SEC_BLOCK_OFF', 'Slow attacks, spread over hours, are only listed. To block them too, set a number in Preferences.');
+define('_AM_USERLOG_SEC_MAIL_ON', 'The administrator gets an email when an address reaches the limit or an account is under attack.');
+define('_AM_USERLOG_SEC_MAIL_OFF', 'Emails about attacks are turned off.');
+// emails: subject %1$s site, %2$s address or account; text %1$s address or account, %2$d number
+define('_AM_USERLOG_MAIL_BLOCKED_SUBJECT', '%1$s: IP address %2$s blocked');
+define('_AM_USERLOG_MAIL_BLOCKED', 'Protector has blocked the IP address %1$s after %2$d failed logins in 24 hours. The block ends after the suspension time set in Protector.');
+define('_AM_USERLOG_MAIL_NOT_BLOCKED_SUBJECT', '%1$s: many failed logins from %2$s');
+define('_AM_USERLOG_MAIL_NOT_BLOCKED', 'There were %2$d failed logins from the IP address %1$s in 24 hours. It was NOT blocked, because Protector is not active or trusts this address.');
+define('_AM_USERLOG_MAIL_ACCOUNT_SUBJECT', '%1$s: failed logins for the account %2$s');
+define('_AM_USERLOG_MAIL_ACCOUNT', 'There were %2$d failed logins for the account %1$s in 24 hours. Perhaps somebody is guessing the password, or the owner has forgotten it. A strong password and two-factor sign-in protect the account.');
+define('_AM_USERLOG_MAIL_FOOTER', 'Details: %s');
 // %1$s user, %2$s what, %3$s module
 define('_AM_USERLOG_SEC_ACT_SAVED', '%1$s saved %2$s in %3$s');
 define('_AM_USERLOG_SEC_ACT_SAVED_FORM', '%1$s submitted a form in %3$s');

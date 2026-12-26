@@ -41,13 +41,34 @@ function userlog_failed_login(string $message): void
     }
     $ip     = (string)\Xmf\IPAddress::fromRequest()->asReadable();
     $logins = $helper->failedLogins();
-    $logins->record($_POST['uname'], $ip);
+    $uname  = $logins->record($_POST['uname'], $ip);
+    $since  = time() - Userlog\ProtectorBridge::WINDOW;
+    $mail   = [];
 
-    $limit = (int)$helper->getConfig('blockafter');
-    if ($limit > 0 && '' !== $ip) {
-        $failures = $logins->count(time() - Userlog\ProtectorBridge::WINDOW, $ip);
-        if (Userlog\ProtectorBridge::shouldBlock($failures, $limit)) {
-            Userlog\ProtectorBridge::create()?->blockVisitor($ip, $failures);
+    $limit    = (int)$helper->getConfig('blockafter');
+    $failures = $limit > 0 && '' !== $ip ? $logins->count($since, $ip) : 0;
+    if (Userlog\ProtectorBridge::shouldBlock($failures, $limit)) {
+        $blocked            = (bool)Userlog\ProtectorBridge::create()?->blockVisitor($ip, $failures);
+        $mail['ip ' . $ip] = [$blocked ? 'BLOCKED' : 'NOT_BLOCKED', $ip, $failures];
+    }
+    $failures = '' === $uname ? 0 : $logins->countAccount($since, $uname);
+    if ($failures >= Userlog\SecurityAlerts::ACCOUNT_LIMIT) {
+        $mail['account ' . $uname] = ['ACCOUNT', $uname, $failures];
+    }
+
+    if ([] === $mail || !$helper->getConfig('alertmail')) {
+        return;
+    }
+    xoops_loadLanguage('admin', USERLOG_DIRNAME);
+    $alerts = new Userlog\SecurityAlerts(\XoopsDatabaseFactory::getDatabaseConnection());
+    $site   = (string)$GLOBALS['xoopsConfig']['sitename'];
+    foreach ($mail as $about => [$kind, $who, $number]) {
+        if ($alerts->claim($about)) {
+            $alerts->send(
+                sprintf(constant('_AM_USERLOG_MAIL_' . $kind . '_SUBJECT'), $site, $who),
+                sprintf(constant('_AM_USERLOG_MAIL_' . $kind), $who, $number) . "\n\n"
+                . sprintf(_AM_USERLOG_MAIL_FOOTER, XOOPS_URL . '/modules/' . USERLOG_DIRNAME . '/admin/security.php')
+            );
         }
     }
 }

@@ -12,7 +12,8 @@
 - Blocks and Statistics read log files too, following the Engine preference; empty blocks say why
 - Logging no longer pauses after XOOPS empties its cache
 - New Security page: failed logins by IP address and account, and admin actions in plain words
-- Failed logins can be handed to the Protector module, which then blocks the address (off by default)
+- After 30 failed logins in 24 hours the Protector module blocks the address; the number can be changed in Preferences
+- The administrator gets an email about blocked addresses and accounts under attack
 - Webmasters can be left out of the statistics
 - New statistics overview: page views and visitors per day, change from the previous period, most read pages, modules, referring sites, active users
 - Daily totals are kept for up to 365 days, also after logs are deleted; admin pages and crawlers are not counted

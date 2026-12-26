@@ -61,6 +61,9 @@ if (!$helper->getConfig('faillogins')) {
 if ($protector) {
     $notes[] = $limit > 0 ? sprintf(_AM_USERLOG_SEC_BLOCK_ON, max(Userlog\ProtectorBridge::MIN_LIMIT, $limit)) : _AM_USERLOG_SEC_BLOCK_OFF;
 }
+if ($helper->getConfig('faillogins')) {
+    $notes[] = $helper->getConfig('alertmail') ? _AM_USERLOG_SEC_MAIL_ON : _AM_USERLOG_SEC_MAIL_OFF;
+}
 
 $adminObject = \Xmf\Module\Admin::getInstance();
 $GLOBALS['xoopsTpl']->assign([

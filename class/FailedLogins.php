@@ -40,8 +40,10 @@ final class FailedLogins
     /**
      * @param string $typedName the name of an account, or anything else that was typed; only the first is stored,
      *                          because people sometimes type their password into the name field
+     *
+     * @return string the account name, or an empty string
      */
-    public function record(string $typedName, string $ip, ?int $now = null): void
+    public function record(string $typedName, string $ip, ?int $now = null): string
     {
         $now  = $now ?? \time();
         $name = $this->accountName($typedName);
@@ -50,6 +52,8 @@ final class FailedLogins
         if (0 === $id % 50 || 1 === $id) {
             $this->prune($now, $id);
         }
+
+        return $name;
     }
 
     public function prune(int $now, int $newestId = 0): void
@@ -60,6 +64,12 @@ final class FailedLogins
     public function count(int $since, string $ip = ''): int
     {
         return (int)($this->rows("SELECT COUNT(*) AS total FROM {$this->table} WHERE login_time >= {$since}" . ('' === $ip ? '' : ' AND ip = ' . $this->db->quote($ip)))[0]['total'] ?? 0);
+    }
+
+    /** Failures for one account from any address. */
+    public function countAccount(int $since, string $uname): int
+    {
+        return (int)($this->rows("SELECT COUNT(*) AS total FROM {$this->table} WHERE login_time >= {$since} AND uname = " . $this->db->quote($uname))[0]['total'] ?? 0);
     }
 
     public function countAddresses(int $since): int
