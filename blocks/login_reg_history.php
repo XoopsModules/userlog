@@ -18,6 +18,9 @@
  * @author          irmtfan (irmtfan@yahoo.com)
  * @author          XOOPS Project <www.xoops.org> <www.xoops.ir>
  */
+
+use XoopsModules\Userlog\Query;
+
 defined('XOOPS_ROOT_PATH') || die('Restricted access');
 require_once dirname(__DIR__) . '/include/common.php';
 
@@ -40,7 +43,7 @@ xoops_loadLanguage('admin', USERLOG_DIRNAME);
  */
 function userlog_login_reg_history_show($options)
 {
-    $queryObj = \UserlogQuery::getInstance();
+    $queryObj = Query::getInstance();
 
     return $queryObj->loginregHistoryShow($options);
 }
@@ -52,7 +55,7 @@ function userlog_login_reg_history_show($options)
  */
 function userlog_login_reg_history_edit($options)
 {
-    $queryObj = \UserlogQuery::getInstance();
+    $queryObj = Query::getInstance();
 
     return $queryObj->loginregHistoryForm($options);
 }
