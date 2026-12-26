@@ -238,7 +238,7 @@ class Query
         $sort        = ['stats_link' => 'name', 'time_update' => 'day'][$args[2]] ?? 'views';
         $rows        = $this->helper->dailyTotals()->top((string)$args[1], $from, $to, (int)$args[0], $sort, (string)$args[3]);
         if ([] === $rows) {
-            return ['empty' => _AM_USERLOG_STATS_NODATA];
+            return ['empty' => DailyTotals::REFERRAL === $args[1] ? _AM_USERLOG_OV_NOREFERRERS : _AM_USERLOG_STATS_NODATA];
         }
         $block = ['stats' => $rows, 'stats_type' => $args[1]];
 
