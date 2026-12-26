@@ -124,7 +124,7 @@ class Query
     private function loginRows(array $logins, bool $linkToLog = false): array
     {
         if ([] === $logins) {
-            return ['empty' => _AM_USERLOG_LOGIN_NODATA];
+            return ['empty' => $this->helper->recordsForms() ? _AM_USERLOG_LOGIN_NONE : _AM_USERLOG_LOGIN_NODATA];
         }
         $block = [];
         foreach ($logins as $log_id => $login) {
@@ -225,6 +225,7 @@ class Query
     // args[1] - stats_type - referral (default), browser, OS
     // args[2] - Sort - stats_link, stats_value (default), time_update
     // args[3] - Order - DESC, ASC default: DESC
+    // args[4] - days to look back, default: 30
 
     /**
      * @param $args
@@ -233,12 +234,13 @@ class Query
      */
     public function stats_typeShow($args)
     {
-        $statsObj = Userlog\Stats::getInstance();
-        $refViews = $statsObj->getAll($args[1], 0, $args[0], $args[2], $args[3]); // getAll($type = array(), $start = 0, $limit = 0, $sort = "stats_value", $order = "DESC", $otherCriteria = null)
-        if (empty($refViews)) {
+        [$from, $to] = StatsOverview::period((int)($args[4] ?? 30));
+        $sort        = ['stats_link' => 'name', 'time_update' => 'day'][$args[2]] ?? 'views';
+        $rows        = $this->helper->dailyTotals()->top((string)$args[1], $from, $to, (int)$args[0], $sort, (string)$args[3]);
+        if ([] === $rows) {
             return ['empty' => _AM_USERLOG_STATS_NODATA];
         }
-        $block = ['stats' => $refViews, 'stats_type' => $args[1]];
+        $block = ['stats' => $rows, 'stats_type' => $args[1]];
 
         return $block;
     }
@@ -303,6 +305,14 @@ class Query
     public function modulesadminShow($args)
     {
         xoops_loadLanguage('admin/modulesadmin', 'system');
+        if ($this->helper->readsFiles()) {
+            $rows = [];
+            foreach (FileReport::moduleAdmin($this->helper->fileRows(), (int)$args[0], (string)($args[1] ?? '')) as $row) {
+                $rows[] = ['referer' => $row['referer'], 'log_time' => $this->helper->formatTime($row['log_time'] ?? 0), 'link_id' => 0];
+            }
+
+            return $this->moduleAdminRows($rows);
+        }
         $criteria = new \CriteriaCompo();
         $criteria->add(new \Criteria('module', 'system'), 'AND');
         $criteria->add(new \Criteria('request_method', 'POST'), 'AND'); // only POST method
@@ -313,24 +323,56 @@ class Query
         $criteria->add(new \Criteria('referer', $refLike, 'LIKE'), 'AND'); // modules admin
 
         $modulesadminObjs = $this->helper->getHandler('Log')->getLogs($args[0], 0, $criteria, 'log_id', 'DESC', ['log_id', 'log_time', 'referer'], true); // true => as Obj
-        if (empty($modulesadminObjs)) {
-            return false;
+        $rows = [];
+        foreach ($modulesadminObjs ?: [] as $maObj) {
+            $rows[] = ['referer' => $maObj->getVar('referer', 'n'), 'log_time' => $maObj->getLogTime(), 'link_id' => $maObj->getVar('log_id')];
         }
+
+        return $this->moduleAdminRows($rows);
+    }
+
+    /**
+     * @param list<array{referer: string, log_time: string, link_id: int}> $rows
+     *
+     * @return array rows for the template
+     */
+    private function moduleAdminRows(array $rows): array
+    {
         $block = [];
-        foreach ($modulesadminObjs as $maObj) {
-            $moduleAdmin = [];
-            parse_str((string)parse_url((string)$maObj->getVar('referer', 'n'), PHP_URL_QUERY), $moduleAdmin);
-            $op     = is_string($moduleAdmin['op'] ?? null) ? $moduleAdmin['op'] : '';
-            $module = is_string($moduleAdmin['module'] ?? null) ? $moduleAdmin['module'] : '';
+        foreach ($rows as $row) {
+            $query = [];
+            parse_str((string)parse_url((string)$row['referer'], PHP_URL_QUERY), $query);
+            $op     = is_string($query['op'] ?? null) ? $query['op'] : '';
+            $module = is_string($query['module'] ?? null) ? $query['module'] : '';
             if ('' === $op || '' === $module) {
                 continue;
             }
-            $constant                        = '_AM_SYSTEM_MODULES_' . mb_strtoupper($op);
-            $moduleAdmin['op_lang']          = defined($constant) ? constant($constant) : $op;
-            $moduleAdmin['log_time']         = $maObj->getLogTime();
-            $block[$maObj->getVar('log_id')] = $moduleAdmin;
+            $constant = '_AM_SYSTEM_MODULES_' . mb_strtoupper($op);
+            $block[]  = ['op_lang' => defined($constant) ? constant($constant) : $op, 'module' => $module] + $row;
         }
 
         return $block;
+    }
+
+    /**
+     * Registered users by pages opened, from the logs (so never longer ago than the logs are kept).
+     *
+     * @return list<array{uid: int, uname: string, views: int, last: string}>
+     */
+    public function activeUsers(int $days, int $limit = 10): array
+    {
+        if ($this->helper->readsFiles()) {
+            $users = FileReport::users($this->helper->fileRows(0, $days), $limit);
+        } else {
+            $db     = \XoopsDatabaseFactory::getDatabaseConnection();
+            $result = $db->query('SELECT uid, MAX(uname) AS uname, COUNT(*) AS views, MAX(log_time) AS last FROM ' . $db->prefix(USERLOG_DIRNAME . '_log')
+                                 . ' WHERE uid > 0 AND log_time > ' . (time() - $days * 86400) . ' GROUP BY uid ORDER BY views DESC, uid ASC', $limit, 0);
+            $users  = [];
+            while ($db->isResultSet($result) && is_array($row = $db->fetchArray($result))) {
+                $users[] = ['uid' => (int)$row['uid'], 'uname' => $row['uname'], 'views' => (int)$row['views'], 'last' => (int)$row['last']];
+            }
+        }
+
+        return array_map(fn (array $user): array => ['last' => $this->helper->formatTime($user['last'], 'elapse')] + $user, $users);
     }
 }

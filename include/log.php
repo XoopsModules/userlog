@@ -65,6 +65,8 @@ if (in_array('active', $setting, true)) {
 
     // get log values
     $tolog = $logsetObj->getOptions($setting, 'value');
+    // the daily totals do not depend on which fields the setting records
+    $visit = $logsetObj->getOptions(['uid', 'user_ip', 'user_agent', 'script', 'referer', 'pagetitle', 'pageadmin', 'module', 'request_method'], 'value');
     // check if all values are empty
     if (empty($tolog)) {
         return true;
@@ -106,10 +108,18 @@ if (in_array('active', $setting, true)) {
         //$GLOBALS['xoopsLogger']->enableRendering();
     }
 
-    // set item in db for views
+    // which item (article, topic, ...) this page shows
+    $logObj->setVar('script', $visit['script'] ?? '');
+    $logObj->setItem();
+    $pageView = Userlog\PageView::fromEntry(
+        ['item_name' => $logObj->item_name(), 'item_id' => $logObj->item_id()] + $visit,
+        $_SERVER,
+        defined('USERLOG_REDIRECT') || http_response_code() >= 300
+    );
+    if ($pageView) {
+        $helper->dailyTotals()->record($pageView, XOOPS_URL, (int)($helper->getConfig('keepstats') ?? Userlog\DailyTotals::MAX_DAYS));
+    }
     if (!empty($tolog['views'])) {
-        $logObj->setVar('script', $tolog['script']);
-        $logObj->setItem();
         // add to save for file
         $tolog['item_name'] = $logObj->item_name();
         $tolog['item_id']   = $logObj->item_id();

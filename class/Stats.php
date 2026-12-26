@@ -45,9 +45,6 @@ class Stats extends \XoopsObject
         'set'      => _AM_USERLOG_STATS_SET,
         'file'     => _AM_USERLOG_STATS_FILE,
         'fileall'  => _AM_USERLOG_STATS_FILEALL,
-        'referral' => _AM_USERLOG_STATS_REFERRAL,
-        'browser'  => _AM_USERLOG_STATS_BROWSER,
-        'OS'       => _AM_USERLOG_STATS_OS,
         'views'    => _AM_USERLOG_STATS_VIEWS,
     ];
 
@@ -205,54 +202,6 @@ class Stats extends \XoopsObject
                     $this->update('log', $per, $logs);
                 }
                 break;
-            case 'referral':
-                $criteria = new \CriteriaCompo();
-                $criteria->add(new \Criteria('referer', XOOPS_URL . '%', 'NOT LIKE'));
-                $criteria->setGroupBy('referer');
-                $outsideReferers = $this->helper->getHandler('Log')->getCounts($criteria);
-                $referrals       = [];
-                foreach ($outsideReferers as $ref => $views) {
-                    if (empty($ref)) {
-                        continue;
-                    }
-                    $outRef = parse_url($ref, PHP_URL_HOST);
-                    if (!isset($referrals[$outRef])) {
-                        $referrals[$outRef] = 0;
-                    }
-                    $referrals[$outRef] += $views;
-                }
-                foreach ($referrals as $ref => $views) {
-                    $this->update('referral', 0, $views, false, $ref);
-                }
-                $this->deleteExpiredStats('referral');
-                break;
-            case 'browser':
-            case 'OS':
-                $criteria = new \CriteriaCompo();
-                $criteria->setGroupBy('user_agent');
-                $agents   = $this->helper->getHandler('Log')->getCounts($criteria);
-                $browsers = [];
-                $OSes     = [];
-                foreach ($agents as $agent => $views) {
-                    if (empty($agent)) {
-                        continue;
-                    }
-                    $browserParent = UserAgent::browser((string)$agent);
-                    $platform      = UserAgent::platform((string)$agent);
-                    if (!isset($browsers[$browserParent])) {
-                        $browsers[$browserParent] = 0;
-                    }
-                    $browsers[$browserParent] += $views;
-                    $OSes[$platform] = ($OSes[$platform] ?? 0) + $views;
-                }
-                foreach ($browsers as $browser => $views) {
-                    $this->update('browser', 0, $views, false, $browser);
-                }
-                foreach ($OSes as $OS => $views) {
-                    $this->update('OS', 0, $views, false, $OS);
-                }
-                $this->deleteExpiredStats(['browser', 'OS']);
-                break;
         }
 
         return true;
@@ -313,8 +262,8 @@ class Stats extends \XoopsObject
         if (empty($value) && !empty($increment)) {
             return false;
         }
-        // for file,referral,browser,OS we should have a link
-        if (in_array($type, ['file', 'referral', 'browser', 'OS']) && empty($link)) {
+        // for file we should have a link
+        if ('file' === $type && empty($link)) {
             return false;
         }
         $statsObj = $this->helper->getHandler('Stats')->create();

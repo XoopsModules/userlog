@@ -152,6 +152,7 @@ class Log extends \XoopsObject
      * @param array  $users
      * @param array  $groups
      * @param int    $maxEntries newest log file entries to read; 0 = all. Not used for the database.
+     * @param bool   $withAdmin  also count admin pages; crawlers are never counted
      *
      * @return array
      */
@@ -164,7 +165,8 @@ class Log extends \XoopsObject
         $since = 0,
         $users = [],
         $groups = [],
-        $maxEntries = 0)
+        $maxEntries = 0,
+        $withAdmin = false)
     {
         if ($this->helper->readsFiles()) {
             return FileReport::views(
@@ -175,7 +177,8 @@ class Log extends \XoopsObject
                 (string)$order,
                 $modules,
                 $users,
-                $groups
+                $groups,
+                (bool)$withAdmin
             );
         }
         if (!empty($modules)) {
@@ -224,6 +227,12 @@ class Log extends \XoopsObject
 
         // add all criterias
         $criteria = new \CriteriaCompo();
+        if (!$withAdmin) {
+            $criteria->add(new \Criteria('pageadmin', 0));
+        }
+        foreach (UserAgent::CRAWLERS as $part) {
+            $criteria->add(new \Criteria('user_agent', '%' . $part . '%', 'NOT LIKE'));
+        }
         if (!empty($criteriaModule)) {
             $criteria->add($criteriaModule);
         }
@@ -297,7 +306,6 @@ class Log extends \XoopsObject
     public function store($tolog, $force = true)
     {
         $tolog = (new Redactor())->redact($tolog);
-        $this->countVisitor($tolog);
         if ($this->store > 1) {
             $this->storeFile($tolog);
         } // store file
@@ -307,21 +315,6 @@ class Log extends \XoopsObject
         $this->storeDb($tolog, $force);
 
         return null;
-    }
-
-    /**
-     * Count referral, browser and operating system in the statistics table, one row per name.
-     */
-    private function countVisitor(array $tolog): void
-    {
-        $statsObj = Userlog\Stats::getInstance();
-        if (!empty($tolog['referer']) && !str_contains((string)$tolog['referer'], XOOPS_URL)) {
-            $statsObj->update('referral', 0, 1, true, (string)parse_url((string)$tolog['referer'], PHP_URL_HOST)); // auto increment 1
-        }
-        if (!empty($tolog['user_agent'])) {
-            $statsObj->update('browser', 0, 1, true, UserAgent::browser($tolog['user_agent'])); // auto increment 1
-            $statsObj->update('OS', 0, 1, true, UserAgent::platform($tolog['user_agent'])); // auto increment 1
-        }
     }
 
     /**
@@ -1048,6 +1041,15 @@ class Log extends \XoopsObject
 
                     return true;
                 }
+            }
+        }
+        // modules without notifications: a number in article_id, storyid, id, ... names the item
+        foreach ($_GET as $name => $value) {
+            if (is_string($name) && is_string($value) && preg_match('/^(?!com_)\w{0,47}id$/i', $name) && ctype_digit($value) && (int)$value > 0) {
+                $this->setVar('item_name', $name);
+                $this->setVar('item_id', (int)$value);
+
+                return true;
             }
         }
 

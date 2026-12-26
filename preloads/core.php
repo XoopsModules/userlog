@@ -42,6 +42,7 @@ class UserlogCorePreload extends \XoopsPreloadItem
      */
     public static function eventCoreIncludeFunctionsRedirectheader($args)
     {
+        defined('USERLOG_REDIRECT') || define('USERLOG_REDIRECT', true);
         require_once dirname(__DIR__) . '/include/log.php';
     }
 

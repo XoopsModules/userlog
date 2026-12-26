@@ -45,6 +45,8 @@ function xoops_module_update_userlog(\XoopsModule $module, $prev_version = null)
     $ret = true;
     // drop the module list that earlier versions reordered; XOOPS rebuilds it
     \XoopsCache::delete('system_modules_active');
+    create_missing_userlog_tables($module);
+    Userlog\Setting::getInstance()->cleanCache(); // also the cached block results
     // first db update
     if (100 == $prev_version) {
         $ret = update_userlog_v100($module);
@@ -63,6 +65,20 @@ function xoops_module_update_userlog(\XoopsModule $module, $prev_version = null)
     }
 
     return $ret;
+}
+
+/**
+ * Tables that this copy of the module does not have yet, from the same file the installer uses.
+ */
+function create_missing_userlog_tables(\XoopsModule $module): void
+{
+    $db = \XoopsDatabaseFactory::getDatabaseConnection();
+    preg_match_all('/CREATE TABLE (userlog_\w+) (\(.*?\)\s*ENGINE = InnoDB);/s', (string)file_get_contents(dirname(__DIR__) . '/sql/mysql.sql'), $tables, PREG_SET_ORDER);
+    foreach ($tables as [, $name, $definition]) {
+        if (!$db->exec('CREATE TABLE IF NOT EXISTS ' . $db->prefix($name) . ' ' . $definition)) {
+            $module->setErrors('Database update failed: ' . $db->error());
+        }
+    }
 }
 
 // update database from v1 to 1.01 (Beta1 to RC1)

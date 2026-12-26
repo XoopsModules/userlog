@@ -52,6 +52,7 @@ final class FileReport
      * @param array<string, ?array>          $modules dirname => ['item_name' => [...], 'script' => [...]]; empty = all
      * @param array                          $users   user ids; empty = all
      * @param array                          $groups  group ids; empty = all
+     * @param bool                           $withAdmin also count admin pages
      *
      * @return array<string, array<string, mixed>> link => view counts
      */
@@ -63,7 +64,8 @@ final class FileReport
         string $order = 'DESC',
         array $modules = [],
         array $users = [],
-        array $groups = []
+        array $groups = [],
+        bool $withAdmin = false
     ): array {
         $users       = \array_map('intval', $users);
         $groups      = \array_map('intval', $groups);
@@ -72,6 +74,8 @@ final class FileReport
         foreach ($rows as $row) {
             $module = (string)($row['module'] ?? '');
             if ('' === $module
+                || (!$withAdmin && !empty($row['pageadmin']))
+                || UserAgent::isCrawler((string)($row['user_agent'] ?? ''))
                 || ($modules && !self::inModules($row, $module, $modules))
                 || ($users && !\in_array((int)($row['uid'] ?? 0), $users, true))
                 || ($groups && !\array_intersect($groups, self::groups($row)))) {
@@ -124,6 +128,72 @@ final class FileReport
         }
 
         return 'ASC' === $order ? \array_slice(\array_reverse($found), 0, $limit ?: null) : $found;
+    }
+
+    /**
+     * @param iterable<array<string, mixed>> $rows
+     * @param array<string, int>             $since name => first second of the period
+     *
+     * @return array<string, int>
+     */
+    public static function countSince(iterable $rows, array $since): array
+    {
+        $counts = \array_fill_keys(\array_keys($since), 0);
+        foreach ($rows as $row) {
+            foreach ($since as $name => $time) {
+                $counts[$name] += (int)((int)($row['log_time'] ?? 0) >= $time);
+            }
+        }
+
+        return $counts;
+    }
+
+    /**
+     * Registered users by number of pages opened, admin pages included.
+     *
+     * @param iterable<array<string, mixed>> $rows newest first
+     *
+     * @return list<array{uid: int, uname: string, views: int, last: int}>
+     */
+    public static function users(iterable $rows, int $limit = 10): array
+    {
+        $users = [];
+        foreach ($rows as $row) {
+            if (0 === $uid = (int)($row['uid'] ?? 0)) {
+                continue;
+            }
+            $users[$uid] ??= ['uid' => $uid, 'uname' => (string)($row['uname'] ?? ''), 'views' => 0, 'last' => (int)($row['log_time'] ?? 0)];
+            ++$users[$uid]['views'];
+        }
+        \usort($users, static fn (array $a, array $b): int => [$b['views'], $a['uid']] <=> [$a['views'], $b['uid']]);
+
+        return \array_slice($users, 0, $limit);
+    }
+
+    /**
+     * Modules installed, updated or removed: submitted forms that came from the module administration.
+     *
+     * @param iterable<array<string, mixed>> $rows newest first
+     *
+     * @return list<array<string, mixed>> log rows
+     */
+    public static function moduleAdmin(iterable $rows, int $limit = 10, string $module = ''): array
+    {
+        $found = [];
+        foreach ($rows as $row) {
+            $referer = (string)($row['referer'] ?? '');
+            if ('system' !== ($row['module'] ?? '') || 'POST' !== ($row['request_method'] ?? '')
+                || !\str_contains($referer, 'modulesadmin&op=')
+                || ('' !== $module && !\str_ends_with($referer, 'module=' . $module))) {
+                continue;
+            }
+            $found[] = $row;
+            if (\count($found) === $limit) {
+                break;
+            }
+        }
+
+        return $found;
     }
 
     public static function link(string $module, string $script, string $itemName, int $itemId, bool $admin): string

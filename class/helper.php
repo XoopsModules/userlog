@@ -228,6 +228,59 @@ class Helper extends \Xmf\Module\Helper
         );
     }
 
+    public function dailyTotals(): DailyTotals
+    {
+        return new DailyTotals(\XoopsDatabaseFactory::getDatabaseConnection(), $this->visitorKey());
+    }
+
+    /**
+     * Secret for the visitor codes, so nobody can work out an IP address from one.
+     */
+    private function visitorKey(): string
+    {
+        $file = $this->getConfig('logfilepath') . '/' . USERLOG_DIRNAME . '/visitor.key';
+        if (!is_file($file)) {
+            if (!is_dir(dirname($file)) && !mkdir(dirname($file), 0755, true) && !is_dir(dirname($file))) {
+                return hash('sha256', XOOPS_ROOT_PATH . XOOPS_DB_PASS);
+            }
+            // mode x: when two visitors arrive together, the first one wins
+            if ($handle = @fopen($file, 'x')) {
+                fwrite($handle, bin2hex(random_bytes(32)));
+                fclose($handle);
+            }
+        }
+
+        return (string)@file_get_contents($file) ?: hash('sha256', XOOPS_ROOT_PATH . XOOPS_DB_PASS);
+    }
+
+    /**
+     * True when an active setting records submitted forms, which the login history needs.
+     */
+    public function recordsForms(): bool
+    {
+        foreach ($this->getHandler('Setting')->getAll() as $setObj) {
+            $options = Json::decodeList($setObj->getVar('options', 'n'));
+            if (in_array('active', $options, true) && in_array('post', $options, true)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * @return array{today: int, week: int, month: int, all: int} log entries in the engine chosen in Preferences
+     */
+    public function logCounts(): array
+    {
+        $since = ['today' => strtotime('today'), 'week' => time() - 7 * 86400, 'month' => time() - 30 * 86400, 'all' => 0];
+        if ($this->readsFiles()) {
+            return FileReport::countSince($this->fileRows(), $since);
+        }
+
+        return array_map(fn (int $time): int => (int)$this->getHandler('Log')->getLogsCount($time ? new \Criteria('log_time', $time, '>=') : null), $since);
+    }
+
     /**
      * Reports come from the engine chosen in Preferences, like the Logs page.
      */
@@ -315,6 +368,10 @@ class Helper extends \Xmf\Module\Helper
             $dateFormat = $this->getConfig('format_date');
         }
         xoops_load('XoopsLocal');
+        // "0 seconds ago" is not handled: XOOPS then reads the word as a date format
+        if (in_array($dateFormat, ['e', 'elapse'], true)) {
+            $intTime = min((int)$intTime, time() - 1);
+        }
 
         return class_exists('XoopsLocal') ? \XoopsLocal::formatTimestamp($intTime, $dateFormat, $timeoffset) : \XoopsLocale::formatTimestamp($intTime, $dateFormat, $timeoffset); // use XoopsLocale in xoops26
     }

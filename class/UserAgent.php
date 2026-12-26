@@ -28,9 +28,25 @@ final class UserAgent
         'Linux'    => '~Linux~',
     ];
 
+    /**
+     * Parts of the names that crawlers and scripts use. Plain text, so the database can search for them too.
+     */
+    public const CRAWLERS = ['bot/', 'bot;', 'bot)', '+http', 'crawl', 'spider', 'slurp', 'curl/', 'wget/', 'python-', 'headless'];
+
+    public static function isCrawler(string $agent): bool
+    {
+        foreach (self::CRAWLERS as $part) {
+            if (false !== \stripos($agent, $part)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public static function browser(string $agent): string
     {
-        if (\preg_match('~bot\b|bot/|crawl|spider|slurp|curl/|wget/|python-requests~i', $agent)) {
+        if (self::isCrawler($agent)) {
             return 'crawler';
         }
 

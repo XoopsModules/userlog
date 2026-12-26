@@ -63,3 +63,22 @@ CREATE TABLE userlog_stats (
   UNIQUE stats_type_link_period (stats_type, stats_link, stats_period)
 )
   ENGINE = InnoDB;
+
+CREATE TABLE userlog_daily (
+  day      DATE                NOT NULL,
+  kind     VARCHAR(10)         NOT NULL,
+  name     VARCHAR(190)        NOT NULL DEFAULT '',
+  title    VARCHAR(255)        NOT NULL DEFAULT '',
+  module   VARCHAR(25)         NOT NULL DEFAULT '',
+  views    INT(11) UNSIGNED    NOT NULL DEFAULT 0,
+  visitors INT(11) UNSIGNED    NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, kind, name)
+)
+  ENGINE = InnoDB;
+
+CREATE TABLE userlog_visitor (
+  day  DATE     NOT NULL,
+  code CHAR(32) NOT NULL,
+  PRIMARY KEY (day, code)
+)
+  ENGINE = InnoDB;

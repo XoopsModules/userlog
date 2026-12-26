@@ -99,6 +99,8 @@ $modversion = [
         $moduleDirName . '_log',
         $moduleDirName . '_set',
         $moduleDirName . '_stats',
+        $moduleDirName . '_daily',
+        $moduleDirName . '_visitor',
     ],
 ];
 
@@ -135,6 +137,11 @@ $modversion['templates'] = [
         'file'        => $moduleDirName . '_admin_stats.tpl',
         'type'        => 'admin', // $type = 'blocks' -> templates/blocks , 'admin' -> templates/admin , 'module' | '' -> templates
         'description' => 'Logs Statistics',
+    ],
+    [
+        'file'        => $moduleDirName . '_admin_stats_list.tpl',
+        'type'        => 'admin', // $type = 'blocks' -> templates/blocks , 'admin' -> templates/admin , 'module' | '' -> templates
+        'description' => 'One list of the statistics overview',
     ],
     [
         'file'        => $moduleDirName . '_admin_stats_moduleadmin.tpl',
@@ -412,6 +419,16 @@ $modversion['config'][] = [
     'formtype'    => 'textbox',
     'valuetype'   => 'int',
     'default'     => 0,
+    'category'    => 'logdb',
+];
+
+$modversion['config'][] = [
+    'name'        => 'keepstats',
+    'title'       => '_MI_USERLOG_KEEPSTATS',
+    'description' => '_MI_USERLOG_KEEPSTATS_DSC',
+    'formtype'    => 'textbox',
+    'valuetype'   => 'int',
+    'default'     => 365,
     'category'    => 'logdb',
 ];
 

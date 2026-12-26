@@ -37,115 +37,73 @@ $sortentry        = Request::getString('sortentry', 'count');
 $orderentry       = Request::getString('orderentry', 'DESC');
 $modules          = Request::getArray('modules');
 $moduleScriptItem = Request::getArray('moduleScriptItem');
-$log_timeGT       = Request::getInt('log_timeGT', 1);
+$log_timeGT       = Request::getInt('log_timeGT', 30);
+$withAdmin        = Request::getBool('withAdmin', false);
+$days             = Request::getInt('days', 30);
+$days             = in_array($days, Userlog\StatsOverview::PERIODS, true) ? $days : 30;
 $users            = array_map('intval', Request::getArray('users', [-1])) ?: [-1];
 $groups           = array_map('intval', Request::getArray('groups', [0])) ?: [0];
 $sortentry        = in_array($sortentry, ['count', 'module', 'module_name', 'module_count'], true) ? $sortentry : 'count';
 $orderentry       = 'ASC' === strtoupper($orderentry) ? 'ASC' : 'DESC';
 
-// update all time stats
-$statsObj = Userlog\Stats::getInstance();
-$statsObj->updateAll('log', 100); // prob = 100
-$statsObj->updateAll('set', 100); // prob = 100
-$statsObj->updateAll('file', 100); // prob = 100
-$statsObj->updateAll('referral', $helper->getConfig('probstats'));
-$statsObj->updateAll('browser', $helper->getConfig('probstats')); // or $statsObj->updateAll("OS", $helper->getConfig("probstats"));
-
-$stats       = $statsObj->getAll(['log', 'logdel', 'set', 'file']);
 $adminObject = \Xmf\Module\Admin::getInstance();
-$adminObject->addInfoBox(_AM_USERLOG_STATS_ABSTRACT);
-$periods = array_flip($statsObj->period);
-$types   = $statsObj->type;
-foreach ($stats as $type => $arr) {
-    if (mb_strlen($type) > 10) {
-        continue;
-    }
-    foreach ($arr as $period => $arr2) {
-        // use sprintf in moduleadmin: sprintf($text, "<span style='color : " . $color . "; font-weight : bold;'>" . $value . "</span>")
-        $adminObject->addInfoBoxLine(sprintf(sprintf(_AM_USERLOG_STATS_TYPE_PERIOD, '%1$s', $types[$type], constant('_AM_USERLOG_' . mb_strtoupper($periods[$period]))) . ' ' . _AM_USERLOG_STATS_TIME_UPDATE . ' ' . $arr2['time_update'], $arr2['value']), '', $arr2['value'] ? 'GREEN' : 'RED');
-    }
+
+// START overview from the daily totals
+$totals = $helper->dailyTotals();
+$since  = $totals->since();
+$sum    = static fn (array $perDay): array => [array_sum(array_column($perDay, 'views')), array_sum(array_column($perDay, 'visitors'))];
+
+[$from, $to]         = Userlog\StatsOverview::period($days);
+[$oldFrom, $oldTo]   = Userlog\StatsOverview::period($days, 1);
+$perDay              = $totals->perDay($from, $to);
+[$views, $visitors]  = $sum($perDay);
+[$oldViews, $oldVisitors] = $sum($totals->perDay($oldFrom, $oldTo));
+$comparable          = '' !== $since && $since <= $oldFrom;
+$changeText          = static function (?int $change) use ($days): string {
+    return null === $change ? _AM_USERLOG_OV_NOCHANGE : sprintf(_AM_USERLOG_OV_CHANGE, ($change > 0 ? '+' : '') . $change, $days);
+};
+$formatDay           = static fn (string $day): string => date(_SHORTDATESTRING, (int)strtotime($day . ' 12:00'));
+$chart               = Userlog\StatsOverview::chart($perDay);
+foreach ($chart['columns'] as $i => $column) {
+    $chart['columns'][$i]['label'] = $formatDay($column['from']) . ($column['from'] === $column['to'] ? '' : ' - ' . $formatDay($column['to']));
 }
-$criteria = new \CriteriaCompo();
-$criteria->setGroupBy('module');
-$moduleViews = $helper->getHandler('Log')->getCounts($criteria);
 $dirNames    = $helper->getModules();
-if (!empty($moduleViews)) {
-    $adminObject->addInfoBox(_AM_USERLOG_VIEW_MODULE);
-    foreach ($moduleViews as $mDir => $views) {
-        if (isset($dirNames[$mDir])) {
-            $adminObject->addInfoBoxLine(sprintf($dirNames[$mDir] . ': %s', $views), '', $views ? 'GREEN' : 'RED');
-        }
-    }
+$moduleViews = [];
+foreach ($totals->modules($from, $to) as $dir => $count) {
+    $moduleViews[] = ['name' => 'system-root' === $dir ? _YOURHOME : ($dirNames[$dir] ?? $dir), 'views' => $count];
 }
-$criteria = new \CriteriaCompo();
-$criteria->setGroupBy('uid');
-$criteria->setLimit(10);
-$userViews = $helper->getHandler('Log')->getCounts($criteria);
-if (!empty($userViews)) {
-    $adminObject->addInfoBox(_AM_USERLOG_VIEW_USER);
-    foreach ($userViews as $uid => $views) {
-        $adminObject->addInfoBoxLine(sprintf(($uid ? '<a href="' . XOOPS_URL . '/userinfo.php?uid=' . $uid . '">' . \XoopsUserUtility::getUnameFromId($uid) . '</a>' : \XoopsUserUtility::getUnameFromId(0)) . ': %s', $views), '', $views ? 'GREEN' : 'RED');
-    }
-}
-$criteria = new \CriteriaCompo();
-$criteria->add(new \Criteria('`groups`', '[%', 'LIKE')); // groups are stored as a JSON list
-$criteria->setGroupBy('`groups`');
-$criteria->setLimit(10);
-$groupViews = $helper->getHandler('Log')->getCounts($criteria);
-if (!empty($groupViews)) {
-    $adminObject->addInfoBox(_AM_USERLOG_VIEW_GROUP);
-    $gidViews = [];
-    foreach ($groupViews as $gids => $views) {
-        foreach (array_unique(Userlog\Json::decodeGroups((string)$gids)) as $gid) {
-            $gidViews[$gid] = ($gidViews[$gid] ?? 0) + $views;
-        }
-    }
-    $groupNames = $helper->getGroupList();
-    foreach ($gidViews as $gid => $views) {
-        $adminObject->addInfoBoxLine(sprintf(($groupNames[$gid] ?? $gid) . ': %s', $views), '', $views ? 'GREEN' : 'RED');
-    }
-}
-// START add stats_type
-// options[0] - number of items to show in block. the default is 10
-// options[1] - stats_type - referral (default), browser, OS
-// options[2] - Sort - stats_link, stats_value (default), time_update
-// options[3] - Order - DESC, ASC default: DESC
-$refViews = $queryObj->stats_typeShow([10, 'referral', 'stats_value', 'DESC']);
-$GLOBALS['xoopsTpl']->assign('refViews', $refViews);
+$counts = $helper->logCounts();
 
-$browserViews = $queryObj->stats_typeShow([10, 'browser', 'stats_value', 'DESC']);
-$GLOBALS['xoopsTpl']->assign('browserViews', $browserViews);
-
-$OSViews = $queryObj->stats_typeShow([10, 'OS', 'stats_value', 'DESC']);
-$GLOBALS['xoopsTpl']->assign('OSViews', $OSViews);
-// END add stats_type
-
-// START Login / Register Patch
-$patchLoginFilePatch = USERLOG_ROOT_PATH . '/class/patch/patch_login_history.php';
-if (file_exists($patchLoginFilePatch)) {
-    require_once $patchLoginFilePatch;
-}
-// END Login / Register Patch
-
-// START add login/register history - TODO: in block
-// options[0] - number of items to show in block. the default is 10
-// options[1] - login or register or both radio select
-// options[2] - failed or successful or both radio select
-// options[3] - inactive or active or both
-// options[4] - never login before or login before or both
-// options[5] - Order - DESC, ASC default: DESC
-
-$loginsHistory = $queryObj->loginregHistoryShow([10, 0, 0, 0, 0, 'DESC']);
-$GLOBALS['xoopsTpl']->assign('loginsHistory', $loginsHistory);
-// END add login/register history - TODO: in block
-
-// START add module admin history
-// args[0] - number of items to show in block. the default is 10
-// args[1] - module dirname - 0 or empty = all modules
-$moduleAdmin = $queryObj->modulesadminShow([10]);
-$GLOBALS['xoopsTpl']->assign('moduleAdmin', $moduleAdmin);
-
-// END add module admin history
+$GLOBALS['xoopsTpl']->assign([
+    'days'        => $days,
+    'periods'     => Userlog\StatsOverview::PERIODS,
+    'tiles'       => [
+        ['title' => _AM_USERLOG_OV_VIEWS, 'value' => number_format($views), 'note' => $changeText(Userlog\StatsOverview::change($views, $oldViews, $comparable))],
+        ['title' => _AM_USERLOG_OV_VISITORS, 'value' => number_format($visitors), 'note' => $changeText(Userlog\StatsOverview::change($visitors, $oldVisitors, $comparable)), 'hint' => _AM_USERLOG_OV_VISITORS_DSC],
+        ['title' => _AM_USERLOG_OV_PER_VISITOR, 'value' => $visitors ? number_format($views / $visitors, 1) : '-', 'note' => ''],
+    ],
+    'chart'       => $chart,
+    'chartTitle'  => $days > 90 ? _AM_USERLOG_OV_PER_WEEK : _AM_USERLOG_OV_PER_DAY,
+    'countedNote' => '' === $since
+        ? ($helper->getHandler('Setting')->getCount() ? _AM_USERLOG_OV_EMPTY : _AM_USERLOG_OV_NOSETTING)
+        : sprintf(_AM_USERLOG_OV_COUNTED, $formatDay($since)),
+    'topPages'    => $totals->top(Userlog\DailyTotals::PAGE, $from, $to),
+    'moduleViews' => $moduleViews,
+    'referrers'   => $totals->top(Userlog\DailyTotals::REFERRAL, $from, $to),
+    'browsers'    => $totals->top(Userlog\DailyTotals::BROWSER, $from, $to, 6),
+    'systems'     => $totals->top(Userlog\DailyTotals::SYSTEM, $from, $to, 6),
+    'activeUsers' => $queryObj->activeUsers($days),
+    'stored'      => [
+        _AM_USERLOG_TODAY        => $counts['today'],
+        sprintf(_AM_USERLOG_OV_PERIOD, 7)  => $counts['week'],
+        sprintf(_AM_USERLOG_OV_PERIOD, 30) => $counts['month'],
+        _AM_USERLOG_ALL          => $counts['all'],
+        _AM_USERLOG_STATS_FILE   => $helper->getAllLogFiles()[1],
+    ],
+    'loginsHistory' => $queryObj->loginregHistoryShow([10, 0, 0, 0, 0, 'DESC']),
+    'moduleAdmin'   => $queryObj->modulesadminShow([10]),
+]);
+// END overview
 
 // START module - script - item
 $module = [];
@@ -170,11 +128,13 @@ foreach ($modules as $dir) {
 $loglogObj = Userlog\Log::getInstance();
 
 // get items views
-$items = $loglogObj->getViews($limitentry, $startentry, $sortentry, $orderentry, $module, $log_timeGT, (-1 != $users[0]) ? $users : [], (0 != $groups[0]) ? $groups : []);
+$queried = Request::hasVar('limitentry');
+$items   = !$queried ? [] : $loglogObj->getViews($limitentry, $startentry, $sortentry, $orderentry, $module, $log_timeGT, (-1 != $users[0]) ? $users : [], (0 != $groups[0]) ? $groups : [], 0, $withAdmin);
+$GLOBALS['xoopsTpl']->assign('queried', $queried);
 $GLOBALS['xoopsTpl']->assign('sortentry', $sortentry);
 $GLOBALS['xoopsTpl']->assign('items', $items);
 // SRART form
-$form = new \XoopsThemeForm(_AM_USERLOG_VIEW, 'views', 'stats.php', 'post', true);
+$form = new \XoopsThemeForm(_AM_USERLOG_OV_QUERY, 'views', 'stats.php', 'post', true);
 // number of items to display element
 $limitEl = new \XoopsFormText(_AM_USERLOG_ITEMS_NUM, 'limitentry', 10, 255, $limitentry);
 $sortEl  = new \XoopsFormSelect(_AM_USERLOG_SORT, 'sortentry', $sortentry);
@@ -230,6 +190,7 @@ $groupEl       = new \XoopsFormLabel(_AM_USERLOG_GROUPS, $groupRadioEl->render()
 $submitEl = new \XoopsFormButton(_SUBMIT, 'submitlogs', _SUBMIT, 'submit');
 // add all elements to form
 $form->addElement($limitEl);
+$form->addElement(new \XoopsFormRadioYN(_AM_USERLOG_OV_WITH_ADMIN, 'withAdmin', (int)$withAdmin));
 $form->addElement($moduleEl);
 $form->addElement($itemsEl);
 $form->addElement($timeEl);
@@ -239,7 +200,6 @@ $form->addElement($sortEl);
 $form->addElement($orderEl);
 $form->addElement($submitEl);
 $GLOBALS['xoopsTpl']->assign('form', $form->render());
-$GLOBALS['xoopsTpl']->assign('stats_abstract', $adminObject->renderInfoBox());
 $GLOBALS['xoopsTpl']->assign('logo', $adminObject->displayNavigation(basename(__FILE__)));
 // template
 $template_main = USERLOG_DIRNAME . '_admin_stats.tpl';

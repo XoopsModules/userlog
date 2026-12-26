@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 // Run: php tests/filereport_test.php
 error_reporting(E_ALL);
-foreach (['Json', 'LogFile', 'LogRetention', 'FileReport', 'StorageDefaults'] as $class) {
+foreach (['Json', 'UserAgent', 'LogFile', 'LogRetention', 'FileReport', 'StorageDefaults'] as $class) {
     require dirname(__DIR__) . "/class/{$class}.php";
 }
 
