@@ -133,3 +133,5 @@ body.dark-mode .ul {
 /* start page */
 .ul-health { margin: 0; padding-inline-start: 18px; }
 .ul-health li { margin-bottom: 6px; overflow-wrap: anywhere; }
+/* "All pages" of ModuleTools repeats the tabs; remove this rule when the library no longer prints it */
+.mt-home section:has(> .mt-page-grid) { display: none; }
