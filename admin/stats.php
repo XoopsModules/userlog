@@ -25,7 +25,8 @@ use XoopsModules\Userlog;
 
 require_once __DIR__ . '/admin_header.php';
 require_once XOOPS_ROOT_PATH . '/class/pagenav.php';
-xoops_cp_header();
+$moduleWorkspace->header();
+$moduleWorkspace->navigation(\Xmf\Module\Admin::getInstance(), basename(__FILE__));
 /** @var Userlog\Helper $helper */
 $helper   = Userlog\Helper::getInstance();
 $queryObj = Userlog\Query::getInstance();
@@ -198,10 +199,9 @@ $form->addElement($sortEl);
 $form->addElement($orderEl);
 $form->addElement($submitEl);
 $GLOBALS['xoopsTpl']->assign('form', $form->render());
-$GLOBALS['xoopsTpl']->assign('logo', $adminObject->displayNavigation(basename(__FILE__)));
 // template
 $template_main = USERLOG_DIRNAME . '_admin_stats.tpl';
 if (!empty($template_main)) {
     $GLOBALS['xoopsTpl']->display("db:{$template_main}");
 }
-xoops_cp_footer();
+$moduleWorkspace->footer();

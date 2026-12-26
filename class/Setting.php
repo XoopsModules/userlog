@@ -306,8 +306,8 @@ class Setting extends \XoopsObject
             'pageadmin'      => [
                 'type'  => 'bool',
                 'title' => _AM_USERLOG_PAGEADMIN,
-                'value' => (isset($GLOBALS['xoopsOption']['pagetype'])
-                            && 'admin' === $GLOBALS['xoopsOption']['pagetype']) ? 1 : 0,
+                'value' => 'admin' === ($GLOBALS['xoopsOption']['pagetype'] ?? '')
+                           || PageView::isAdminScript((string)($_SERVER['SCRIPT_NAME'] ?? '')) ? 1 : 0,
             ],
             'module'         => [
                 'type'  => 'text',

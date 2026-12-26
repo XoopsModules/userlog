@@ -18,13 +18,10 @@
  * @author          irmtfan (irmtfan@yahoo.com)
  * @author          XOOPS Project <www.xoops.org> <www.xoops.ir>
  */
-use Xmf\Module\Admin;
-
 require_once __DIR__ . '/admin_header.php';
-xoops_cp_header();
+$moduleWorkspace->header();
 
-$adminObject->displayNavigation(basename(__FILE__));
-Admin::setPaypal('xoopsfoundation@gmail.com');
-$adminObject->displayAbout(false);
+$moduleWorkspace->navigation(\Xmf\Module\Admin::getInstance(), basename(__FILE__));
+echo \Xoops\ModuleTools\Admin\Workspace::moduleAbout($helper->getModule(), 'xoopsfoundation@gmail.com');
 
 require_once __DIR__ . '/admin_footer.php';

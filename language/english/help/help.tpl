@@ -1,124 +1,57 @@
 <div id="help-template" class="outer">
+    <{* Only while the module supports a core without its own help header: XOOPS 2.8 prints the header itself. *}>
     <{include file=$smarty.const._MI_USERLOG_HELP_HEADER}>
 
-    <h4 class="odd">DESCRIPTION</h4> <br>
-    <p class="even">
-        Userlog is a node logger which can log your user/visitor activities in your site from a preferred node.<br>
-        This is a very useful tool for webmasters in busy sites. For example, you can log your other Admins
-        navigation.<br>
-        Current nodes for logging are: user ID, user group and visitor IP.<br>
-        You can store logs in a database, in a file or both.<br><br>
-        <b>Attention: userlog module will only work in Admin part of modules that use the ModuleAdmin class.</b><br><br>
-    </p>
-    <h4 class="odd"><{$smarty.const._MI_USERLOG_NAME}> > <{$smarty.const._PREFERENCES}></h4>
-    After Installation we strongly recommend to go first to Preferences.<br><br>
-    Here you can set your desired values for important configuration items.<br><br>
-    Important configs are:<br><br>
-    <b><{$smarty.const._MI_USERLOG_CONFCAT_LOGFILE}>:</b>
-    If you need to store logs in a file, set the working path, working file size, working file name, ... here<br><br>
-    <b><{$smarty.const._MI_USERLOG_CONFCAT_LOGDB}>:</b>
-    If you need to store logs in database, set the maximum logs thresholds here.<br><br>
-    <b><{$smarty.const._MI_USERLOG_POSTLOG}>:</b>
-    <{$smarty.const._MI_USERLOG_POSTLOG_DSC}><br><br>
+    <h2 id="overview">Overview</h2>
+    <p>UserLog records who opened which page of your site, and when. It shows page views and visitors, lists failed logins and what administrators did, and can ask the Protector module to block an attacker.</p>
+    <p>It does not replace a full web statistics service. It gives you the most useful figures without sending data to anybody else.</p>
 
-    <h4 class="odd"><{$smarty.const._AM_USERLOG_ADMENU_SETTING}></h4>
-    <p class="even">
-        "Setting" provides a wide range of options that you can use to set for specific users to be logged.<br>
-        <br>
-        <b><{$smarty.const._AM_USERLOG_SET_NAME}>:</b> here you can input any name you like. It is not important for the
-        module activities. It is just for you.<br>
-        <br>
-        <b><{$smarty.const._AM_USERLOG_SET_LOGBY}>:</b> here you will choose the 'node' you want to log users by, and in
-        the next part you should input the Unique ID for this node. Currently you can
-        log users by "user id", "user group" and "visitor IP".<br>
-        - by selecting uid only that specific user will be logged. eg uid=1<br>
-        - by selecting user group all activities of users belong to that specific group will be logged. eg: gid=3<br>
-        - visitor IP is very useful to log robots, malicious visitors and ... eg: ip=66.249.66.1<br>
-        - if you set Unique id = 0 (read the next part) Userlog module will log all users/visitors regardless of
-        logby.<br><br>
-        <{$smarty.const._AM_USERLOG_SET_LOGBY_DSC}><br><br>
+    <h2 id="installation">Installation</h2>
+    <p>UserLog needs XOOPS 2.8.0, PHP 8.2 and ModuleTools 1.12.0, which comes with XOOPS. Blocking attackers also needs the Protector module.</p>
+    <ol>
+        <li>Copy the folder <code>userlog</code> into <code>modules</code>.</li>
+        <li>Install the module in System &gt; Modules. A first setting that records everybody is created for you, and logs are stored in files.</li>
+        <li>To update, replace the files and choose Update in System &gt; Modules.</li>
+    </ol>
 
-        <b><{$smarty.const._AM_USERLOG_SET_UNIQUE_ID}>:</b>: here you must choose one unique ID (node id) to be
-        logged.<br>
-        <{$smarty.const._AM_USERLOG_SET_UNIQUE_ID_DSC}><br>
-        <br>
-        <b><{$smarty.const._AM_USERLOG_SET_OPTIONS}>:</b> you can select which user or page data you want to be logged.
-        Also here you can choose 7 settings:<br>
-        <{$smarty.const._AM_USERLOG_SET_ACTIVE}>,
-        <{$smarty.const._AM_USERLOG_INSIDE}>,
-        <{$smarty.const._AM_USERLOG_OUTSIDE}>,
-        <{$smarty.const._AM_USERLOG_UNSET_PASS}>,
-        <{$smarty.const._AM_USERLOG_STORE_FILE}>,
-        <{$smarty.const._AM_USERLOG_STORE_DB}>,
-        <{$smarty.const._AM_USERLOG_VIEWS}>,
-        <br><br>
-        <{$smarty.const._AM_USERLOG_SET_OPTIONS_DSC}>
-        <br><br>
-        <b><{$smarty.const._AM_USERLOG_SET_SCOPE}>:</b> if you want to log users activities in some specific module, you
-        can do it here.<br>
-        select nothing means all website.<br>
-        <br>
-        Attention: we assume you will not have many settings in your site (eg: less than 100 settings) so we don't
-        provide many navigation facilities like order and sort in set list table. You just
-        have a page navigation.<br>
-        Advise: more settings will only confuse you more. Choose logby and Unique ID wisely to avoid any overlap.<br>
-        For example for a specific user use "uid" but for a group use "gid".<br>
-    </p>
+    <h2 id="usage">Usage</h2>
+    <h3>First steps for administrators</h3>
+    <ol>
+        <li>Open Home. "Needs attention" lists what you should look at first.</li>
+        <li>Open Settings to choose whose visits are recorded and which details. "Recommended selection" is right for most sites.</li>
+        <li>Open Preferences to set how long log files are kept, and after how many failed logins an address is blocked.</li>
+        <li>Open Security and choose "Send a test email" to see whether warnings reach you.</li>
+    </ol>
+    <h3>Settings</h3>
+    <p>A setting applies to everybody, one user, one group or one IP address. When several fit a visitor, only one is used: first the one for the user, then for a group, then for the IP address, then for everybody. Under Modules you can limit a setting to some modules.</p>
+    <p>"Submitted and technical data" can contain private information, such as the text of messages. Record it only for as long as you look for a problem.</p>
+    <h3>Logs</h3>
+    <p>The buttons at the top hide admin pages or your own visits, or show only submitted forms. In the text fields, <code>!</code> in front of a word leaves it out: <code>!/admin</code> as the address hides the admin pages. "More options" switches between files and database.</p>
+    <h3>File manager</h3>
+    <p>UserLog starts a new log file when the current one is full, compresses the old one, and deletes the oldest by number and age. Here you can compress, copy, rename, merge, export or delete files. Exports are JSON files in the folder <code>export</code>, ZIP files are in the folder <code>zip</code>, both inside the log folder.</p>
+    <h3>Statistics</h3>
+    <p>Page views and visitors of the public pages for up to one year, without crawlers. The daily totals hold no names or IP addresses. Preferences can leave webmasters out.</p>
+    <h3>Security</h3>
+    <p>Failed logins by IP address and by account, blocked addresses, and what administrators saved, deleted or installed. Passwords are never stored.</p>
+    <h3>For users</h3>
+    <p>There are no pages for visitors. Three blocks can be shown on the site: views of all pages, the login and registration history, and referrers, browsers or operating systems. The login history is meant for administrators, so check the groups that may see it.</p>
+    <h3>Permissions</h3>
+    <p>Everybody who may administer the module can read all logs. Set this right for each group in System &gt; Groups. To limit it further to some webmasters, list them in <code>admin/addon/perm.php</code>.</p>
 
-    <h4 class="odd"><{$smarty.const._AM_USERLOG_ADMENU_LOGS}></h4>
-    <p class="even">
-        You can see/delete/purge/export users logs through the Admin section of the userlog Module.<br><br>
-        You can get logs from database or file source engine.<br><br>
-        To search for logs based on a criteria you have an advance form.<br><br>
-        Export files will be stored in "the working path"/export folder.<br><br>
-    </p>
-    <h4 class="odd"><{$smarty.const._AM_USERLOG_ADMENU_FILE}></h4>
-    <p class="even">
-        You can see/delete/rename/copy/merge/compress(zip)/export users log files through the file manager of the
-        userlog Module.<br><br>
-        Zip files will be stored in "the working path"/zip folder.<br><br>
-        Export files will be stored in "the working path"/export folder. <br><br>
-        You can select a name for your result (e.g.: copied file) but if you leave that empty, userlog will generate an
-        automatic name by using the current criteria and date.<br><br>
-        The difference between The file manager section and logs section when you select file engine is, in logs section
-        you dynamically work with files data and can see them rows by rows in detail
-        but in file manager you just can work on the whole data in files.<br><br>
-        For example in logs section you can select some rows to export but in file manager you just can export whole
-        data from some selected files.<br><br>
-        <b>Attention: If you work on too many files at once you may end up a white screen. It is because the server runs
-            out of memory and/or cpu.</b>
-    </p>
-    <h4 class="odd"><{$smarty.const._AM_USERLOG_ADMENU_STATS}></h4>
-    <p class="even">
-        You can see total module views, total user views, total group views through the Statistics of the userlog
-        Module.<br><br>
-        You also can see all Referrals, Browsers and Operating systems.<br><br>
-        There is a new login/register history which you can see all attempts by anonymous users (failed and successive)
-        to login or register in your website.<br><br>
-        To start a login/register history, you should add a setting for anonymous users (Group id = 3) or all users
-        (Unique ID = 0) which log at least uid and $_POST.(See above how to add a
-        setting)<br><br>
-        Also you have an advance form to see any item views using some criteria like what is the module/link/log
-        time/viewer uid/viewer group id of the item<br><br>
-        Statistics is under develop. please let us know what do you like to see here.<br><br>
-    </p>
-
-    <h4 class="odd"><{$smarty.const._MI_USERLOG_NAME}> > Blocks</h4>
-    <h3><{$smarty.const._MI_USERLOG_BLOCK_VIEWS}></h3>
-    <p class="even">
-        Many XOOPS users have a wish for a block to see most viewed items in a module or in the whole website in a
-        specific period of time.<br><br>
-        for example in news module we just have a most viewed block that shows forever views.<br><br>
-        Now with userlog module this wish is completely addressed. You have many options in this block. Check it out
-        yourself and play with it to see more.<br>
-        <br><br>
-    </p>
-    <h3><{$smarty.const._AM_USERLOG_LOGIN_REG_HISTORY}></h3>
-    <p class="even">
-        <{$smarty.const._AM_USERLOG_FAIL}> | <{$smarty.const._AM_USERLOG_SUCCESS}>
-    </p>
-    <h3><{$smarty.const._AM_USERLOG_STATS_TYPE}></h3>
-    <p class="even">
-        <{$smarty.const._AM_USERLOG_STATS_TYPE_DSC}>
-    </p>
+    <h2 id="troubleshooting">Troubleshooting</h2>
+    <h3>Nothing is logged</h3>
+    <p><strong>Why:</strong> There is no active setting, logging is switched off in Preferences, or the web server cannot write into the log folder.</p>
+    <p><strong>What to do:</strong> Open Home. It names each of these problems and links to the page where you can solve it.</p>
+    <h3>The Logs page is empty, but the site has visitors</h3>
+    <p><strong>Why:</strong> The page reads files while your setting stores in the database, or the other way round.</p>
+    <p><strong>What to do:</strong> Change "Read from" under "More options", or for good the engine in Preferences.</p>
+    <h3>The database becomes too large</h3>
+    <p><strong>Why:</strong> A setting stores in the database, which adds one row for each page view.</p>
+    <p><strong>What to do:</strong> Edit the setting and choose "Store in files" only. You can also lower the maximum number of logs in Preferences.</p>
+    <h3>An attacker is not blocked</h3>
+    <p><strong>Why:</strong> Protector is not active, the limit in Preferences is 0, or the address is on Protector's list of reliable IPs.</p>
+    <p><strong>What to do:</strong> Open Security. The first lines say whether Protector is active and which limit applies.</p>
+    <h3>No warning arrives by email</h3>
+    <p><strong>Why:</strong> The site cannot send email, or warnings are switched off in Preferences.</p>
+    <p><strong>What to do:</strong> Choose "Send a test email" on the Security page. If it fails, the answer of the mail server is shown. Check it in System &gt; Preferences &gt; Email Settings.</p>
 </div>

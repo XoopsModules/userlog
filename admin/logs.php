@@ -25,7 +25,8 @@ use XoopsModules\Userlog;
 
 require_once __DIR__ . '/admin_header.php';
 require_once XOOPS_ROOT_PATH . '/class/pagenav.php';
-xoops_cp_header();
+$moduleWorkspace->header();
+$moduleWorkspace->navigation(\Xmf\Module\Admin::getInstance(), basename(__FILE__));
 /** @var Userlog\Helper $helper */
 $helper = Userlog\Helper::getInstance();
 // Where do we start ?
@@ -271,6 +272,11 @@ $expiring = 'file' === $engine ? $helper->expiringLogFiles() : [];
 
 $GLOBALS['xoopsTpl']->assign([
     'quickFilters'  => $quickFilters,
+    'searches'      => [
+        ['label' => _AM_USERLOG_SUMMARY_DELETED, 'url' => 'logs.php?options[referer]=del&amp;options[request_method]=POST'],
+        ['label' => _AM_USERLOG_SUMMARY_ADMIN, 'url' => 'logs.php?options[admin]=1'],
+        ['label' => _AM_USERLOG_SUMMARY_GOOGLE, 'url' => 'logs.php?options[referer]=google.com'],
+    ],
     'moreOpen'      => $engine !== $helper->getConfig('engine') || Request::hasVar('file', 'GET'),
     'expiringWarning' => $expiring ? sprintf(_AM_USERLOG_FILE_EXPIRING, count($expiring), implode(', ', $expiring)) : '',
     'rows'          => $rows,
@@ -282,7 +288,5 @@ $GLOBALS['xoopsTpl']->assign([
     'selectedFiles' => array_values(array_map('strval', (array)$file)),
 ]);
 
-$adminObject = \Xmf\Module\Admin::getInstance(); // add this just to include the css file to template
-$GLOBALS['xoopsTpl']->assign('logo', $adminObject->displayNavigation(basename(__FILE__)));
 $GLOBALS['xoopsTpl']->display('db:' . USERLOG_DIRNAME . '_admin_logs.tpl');
-xoops_cp_footer();
+$moduleWorkspace->footer();

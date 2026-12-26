@@ -22,7 +22,8 @@ use Xmf\Request;
 use XoopsModules\Userlog;
 
 require_once __DIR__ . '/admin_header.php';
-xoops_cp_header();
+$moduleWorkspace->header();
+$moduleWorkspace->navigation(\Xmf\Module\Admin::getInstance(), basename(__FILE__));
 /** @var Userlog\Helper $helper */
 $helper    = Userlog\Helper::getInstance();
 $queryObj  = Userlog\Query::getInstance();
@@ -80,7 +81,6 @@ if ($helper->getConfig('faillogins')) {
     $notes[] = $helper->getConfig('alertmail') ? _AM_USERLOG_SEC_MAIL_ON : _AM_USERLOG_SEC_MAIL_OFF;
 }
 
-$adminObject = \Xmf\Module\Admin::getInstance();
 $GLOBALS['xoopsTpl']->assign([
     'days'          => $days,
     'periods'       => $periods,
@@ -96,7 +96,6 @@ $GLOBALS['xoopsTpl']->assign([
     'actions'       => $queryObj->adminActions($days),
     'loginsHistory' => $queryObj->loginregHistoryShow([10, 0, 0, 0, 0, 'DESC']),
     'moduleAdmin'   => $queryObj->modulesadminShow([10]),
-    'logo'          => $adminObject->displayNavigation(basename(__FILE__)),
 ]);
 $GLOBALS['xoopsTpl']->display('db:' . USERLOG_DIRNAME . '_admin_security.tpl');
-xoops_cp_footer();
+$moduleWorkspace->footer();

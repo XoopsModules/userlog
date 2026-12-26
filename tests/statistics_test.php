@@ -35,6 +35,8 @@ $year = StatsOverview::chart($days(365, 2));
 
 $checks = [
     'page view'                => 'modules/news/article.php?storyid=7' === $view()?->link,
+    'module of a script'       => ['news', 'news', ''] === array_map(PageView::moduleOfScript(...), ['/modules/news/admin/index.php', '/sub/modules/news/index.php', '/index.php']),
+    'admin script'             => PageView::isAdminScript('/modules/news/admin/index.php') && !PageView::isAdminScript('/modules/news/admin.php'),
     'referrer host'            => 'example.org' === $view()->referrer('http://site.test'),
     'own site is no referrer'  => '' === $view(['referer' => 'http://www.site.test/x'])->referrer('http://site.test'),
     'no referrer'              => '' === $view(['referer' => ''])->referrer('http://site.test'),

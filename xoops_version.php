@@ -30,7 +30,7 @@ $moduleDirName = basename(__DIR__);
 $modversion = [
     'version'             => 1.21,
     'module_status'       => 'Beta 1',
-    'release_date'        => '2018/01/12', //yyyy/mm/dd
+    'release_date'        => '2026/12/26', //yyyy/mm/dd
     'name'                => _MI_USERLOG_NAME,
     'description'         => _MI_USERLOG_DSC,
     'official'            => 0, //1 indicates supported by XOOPS Dev Team, 0 means 3rd party supported
@@ -61,10 +61,11 @@ $modversion = [
     //    'release'             => '2015-04-04',
     'demo_site_url'       => 'https://xoops.org',
     'demo_site_name'      => 'XOOPS Demo Site',
-    'support_url'         => 'https://xoops.org/modules/newbb/viewforum.php?forum=28/',
+    'support_url'         => 'https://xoops.org/modules/newbb/',
     'support_name'        => 'Support Forum',
-    'module_website_url'  => 'www.xoops.org',
+    'module_website_url'  => 'https://xoops.org',
     'module_website_name' => 'XOOPS Project',
+    'module_github_repository' => 'XoopsModules25x/userlog',
     // ------------------- Min Requirements -------------------
     'min_php'             => '8.2.0',
     'min_xoops'           => '2.8.0-Alpha1',
@@ -508,3 +509,8 @@ $modversion['config'][] = [
     'options'     => range(0, 100),
     'category'    => 'prob',
 ];
+
+// Preferences of the shared administration: look, keyboard shortcuts, order of the tabs
+if (class_exists(\Xoops\ModuleTools\Admin\Workspace::class)) {
+    \Xoops\ModuleTools\Admin\Workspace::register($modversion, 'admin/workspace-tools.php');
+}

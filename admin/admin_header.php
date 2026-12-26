@@ -55,3 +55,13 @@ if (!isset($GLOBALS['xoopsTpl']) || !($GLOBALS['xoopsTpl'] instanceof XoopsTpl))
     require_once $GLOBALS['xoops']->path('class/template.php');
     $xoopsTpl = new \XoopsTpl();
 }
+
+// The shared administration of ModuleTools. It checks the right to administer the module again.
+if (!class_exists(\Xoops\ModuleTools\Admin\ModuleWorkspace::class)) {
+    redirect_header(XOOPS_URL . '/admin.php', 5, 'ModuleTools 1.12.0 or later is required.');
+}
+$workspaceUser = $GLOBALS['xoopsUser'] ?? null;
+if (!$workspaceUser instanceof \XoopsUser || !\Xoops\ModuleTools\Admin\Workspace::canAdminister($helper->getModule(), $workspaceUser)) {
+    redirect_header(XOOPS_URL . '/user.php', 3, _NOPERM);
+}
+$moduleWorkspace = new \Xoops\ModuleTools\Admin\ModuleWorkspace($helper, $workspaceUser, (require __DIR__ . '/workspace.php')['pages']);

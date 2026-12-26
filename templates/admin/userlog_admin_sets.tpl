@@ -1,4 +1,3 @@
-<{$logo}>
 <div class="ul">
     <{if $sets}>
         <div class="ul-panel ul-scroll">

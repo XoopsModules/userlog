@@ -1,4 +1,3 @@
-<{$logo}>
 <div class="ul">
     <p class="ul-muted"><{$folderNote}></p>
     <div class="ul-panel">

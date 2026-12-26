@@ -1,4 +1,3 @@
-<{$logo}>
 <div class="ul">
     <nav class="ul-toolbar" aria-label="<{$smarty.const._AM_USERLOG_STATS_ABSTRACT}>">
         <span class="ul-tabs">

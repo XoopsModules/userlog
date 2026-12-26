@@ -26,7 +26,8 @@ use XoopsModules\Userlog;
 require_once __DIR__ . '/admin_header.php';
 require_once XOOPS_ROOT_PATH . '/class/pagenav.php';
 
-xoops_cp_header();
+$moduleWorkspace->header();
+$moduleWorkspace->navigation(\Xmf\Module\Admin::getInstance(), basename(__FILE__));
 /** @var Userlog\Helper $helper */
 $helper = Userlog\Helper::getInstance();
 $op     = Request::getString('op');
@@ -74,7 +75,7 @@ switch ($op) {
             redirect_header('setting.php', 1, $msgDel);
         } else {
             xoops_confirm(['op' => 'del', 'set_id' => $logsetObj->set_id(), 'confirm' => 1], 'setting.php', sprintf(_AM_USERLOG_SET_DELETE_CONFIRM, $logsetObj->name()), _DELETE);
-            xoops_cp_footer();
+            $moduleWorkspace->footer();
         }
         break;
     case 'addsetting':
@@ -241,9 +242,8 @@ if (!empty($pagenav)) {
     $GLOBALS['xoopsTpl']->assign('pagenav', $pagenav->renderNav());
 }
 if (!empty($adminObject)) {
-    $GLOBALS['xoopsTpl']->assign('logo', $adminObject->displayNavigation(basename(__FILE__)));
-}
+    }
 if (!empty($template_main)) {
     $GLOBALS['xoopsTpl']->display("db:{$template_main}");
 }
-xoops_cp_footer();
+$moduleWorkspace->footer();

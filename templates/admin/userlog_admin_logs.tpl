@@ -1,4 +1,3 @@
-<{$logo}>
 <div class="ul">
     <{if $expiringWarning}>
         <div class="ul-panel ul-note ul-note-warning"><p><{$expiringWarning|escape}></p></div>
@@ -48,6 +47,8 @@
                     <label><{$smarty.const._AM_USERLOG_LOGS_PERPAGE}>
                         <input type="number" name="limitentry" value="<{$limitentry}>" min="1" max="500" style="width:6em"></label>
                 </div>
+                <p style="margin:10px 0 0"><b><{$smarty.const._AM_USERLOG_SUMMARY}>:</b>
+                    <{foreach from=$searches item=search}><a href="<{$search.url}>"><{$search.label}></a> &nbsp; <{/foreach}></p>
             </details>
             <input type="hidden" name="sortentry" value="<{$sortentry}>">
             <input type="hidden" name="orderentry" value="<{$orderentry}>">

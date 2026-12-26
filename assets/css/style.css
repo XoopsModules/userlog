@@ -129,3 +129,7 @@ body.dark-mode .ul {
     .ul-grid > .ul-two { flex-basis: 270px; }
     .ul-optional { display: none; }
 }
+
+/* start page */
+.ul-health { margin: 0; padding-inline-start: 18px; }
+.ul-health li { margin-bottom: 6px; overflow-wrap: anywhere; }

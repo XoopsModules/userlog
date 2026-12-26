@@ -11,6 +11,9 @@
 - Rotated log files are gzipped, and the Logs page warns before old files are deleted
 - Blocks and Statistics read log files too, following the Engine preference; empty blocks say why
 - List of settings shows the real state, details and modules of each setting
+- Administration in the shared design of ModuleTools (1.12.0 or later): start page with what needs attention, search with Ctrl+K, choice between Modern and Classic in Preferences
+- New help page: installation, usage, troubleshooting
+- Forms submitted on admin pages are logged with their module instead of "Home Page"
 - Admin pages follow the colors of the admin theme, also in dark mode
 - New setting form in groups, file list with size and date, quick filters for the logs, button for a test email
 - Logging no longer pauses after XOOPS empties its cache

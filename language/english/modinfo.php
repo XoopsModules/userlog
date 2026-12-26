@@ -105,3 +105,4 @@ define('_MI_USERLOG_OVERVIEW', 'Overview');
 define('_MI_USERLOG_DISCLAIMER', 'Disclaimer');
 define('_MI_USERLOG_LICENSE', 'License');
 define('_MI_USERLOG_SUPPORT', 'Support');
+define('_MI_USERLOG_HELP', 'Help');

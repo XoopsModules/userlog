@@ -53,6 +53,18 @@ final class PageView
         );
     }
 
+    /** Folder of the module that a script such as /modules/news/admin/index.php belongs to; empty outside the modules. */
+    public static function moduleOfScript(string $script): string
+    {
+        return 1 === \preg_match('~/modules/([\w-]+)/(?:[^/]+/)*[^/]+\.php$~', $script, $m) ? $m[1] : '';
+    }
+
+    /** Some modules say only later that a page belongs to their administration, but the folder tells it at once. */
+    public static function isAdminScript(string $script): bool
+    {
+        return 1 === \preg_match('~/modules/[\w-]+/admin/~', $script);
+    }
+
     /** Host of the site that linked here; empty for direct visits and links within this site. */
     public function referrer(string $siteUrl): string
     {

@@ -431,7 +431,15 @@ class Helper extends \Xmf\Module\Helper
         if (isset($xoopsModule) && is_object($xoopsModule)) {
             $this->logmodule = $xoopsModule;
         } else {
-            $moduleHandler   = xoops_getHandler('module');
+            $moduleHandler = xoops_getHandler('module');
+            // submitted forms are logged before XOOPS loads the module of an admin page: go by the script then
+            $dirname = PageView::moduleOfScript((string)($_SERVER['SCRIPT_NAME'] ?? ''));
+            $module  = '' === $dirname ? false : $moduleHandler->getByDirname($dirname);
+            if (is_object($module)) {
+                $this->logmodule = $module;
+
+                return;
+            }
             $this->logmodule = $moduleHandler->getByDirname('system');
             $this->logmodule->setVar('dirname', 'system-root');
         }

@@ -378,6 +378,10 @@ class Query
                 'text' => sprintf(constant($constant), $action['uname'], $action['object'], $action['module']),
                 'time' => $this->helper->formatTime($action['time'], 'elapse'),
                 'ip'   => $action['ip'],
+                'action'    => $action['action'],
+                'uname'     => (string)$action['uname'],
+                'timestamp' => (int)$action['time'],
+                'tone'      => in_array($action['action'], [AdminActions::DELETED, AdminActions::UNINSTALLED], true) ? 'warning' : 'neutral',
             ];
         }
 
