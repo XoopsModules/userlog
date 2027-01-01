@@ -13,7 +13,7 @@ namespace Xmf\Module {
 namespace {
     error_reporting(E_ALL);
     define('XOOPS_ROOT_PATH', __DIR__);
-    require dirname(__DIR__) . '/class/helper.php';
+    require dirname(__DIR__) . '/class/Helper.php';
 
     $helper = (new ReflectionClass(\XoopsModules\Userlog\Helper::class))->newInstanceWithoutConstructor();
     $hits   = static function (int|string $percent) use ($helper): int {

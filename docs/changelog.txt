@@ -1,5 +1,7 @@
-<h5>1.21  [NOT RELEASED]</h5>  XOOPS 2.8.0, PHP 8.2+
+<h5>1.21  [NOT RELEASED]</h5>  XOOPS 2.8.0, PHP 8.4+
 <hr>
+- Works on servers that tell upper and lower case in file names apart (Linux)
+- Standard checks and release job of the XOOPS modules
 - Log exports are JSON files (export/json) instead of CSV
 - Deleting or saving a setting clears the cached settings, so it takes effect at once
 - Fixed the Help pages with Smarty 5

@@ -1,0 +1,3331 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Implicit array creation is not allowed \- variable \$perm might not exist\.$#'
+			identifier: variable.implicitArray
+			count: 1
+			path: admin/addon/perm.php
+
+		-
+			message: '#^Call to an undefined static method Xmf\\Module\\Helper\:\:getHelper\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 2
+			path: admin/admin_header.php
+
+		-
+			message: '#^Parameter \#2 \$size of static method Xmf\\Module\\Admin\:\:iconUrl\(\) expects string, int given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/admin_header.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:getConfig\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: admin/file.php
+
+		-
+			message: '#^Constant USERLOG_DIRNAME not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/file.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 4
+			path: admin/file.php
+
+		-
+			message: '#^Loose comparison via "\!\=" is not allowed\.$#'
+			identifier: notEqual.notAllowed
+			count: 2
+			path: admin/file.php
+
+		-
+			message: '#^Loose comparison via "\=\=" is not allowed\.$#'
+			identifier: equal.notAllowed
+			count: 2
+			path: admin/file.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, bool\|string given\.$#'
+			identifier: if.condNotBoolean
+			count: 4
+			path: admin/file.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, int given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: admin/file.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, string given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: admin/file.php
+
+		-
+			message: '#^Parameter \#1 \$intTime of method XoopsModules\\Userlog\\Helper\:\:formatTime\(\) expects null, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/file.php
+
+		-
+			message: '#^Parameter \#2 \$default of static method Xmf\\Request\:\:getString\(\) expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/file.php
+
+		-
+			message: '#^Parameter \#2 \$mergeFileName of method XoopsModules\\Userlog\\Log\:\:mergeFiles\(\) expects null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/file.php
+
+		-
+			message: '#^Parameter \#2 \$newFileName of method XoopsModules\\Userlog\\Log\:\:copyFile\(\) expects null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/file.php
+
+		-
+			message: '#^Parameter \#2 \$newFileName of method XoopsModules\\Userlog\\Log\:\:renameFile\(\) expects null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/file.php
+
+		-
+			message: '#^Parameter \#2 \$zipFileName of method XoopsModules\\Userlog\\Log\:\:zipFiles\(\) expects null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/file.php
+
+		-
+			message: '#^Variable \$template_main in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: admin/file.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:getConfig\(\)\.$#'
+			identifier: method.notFound
+			count: 7
+			path: admin/index.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:getModule\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: admin/index.php
+
+		-
+			message: '#^Call to an undefined method object\:\:addConfigBoxLine\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: admin/index.php
+
+		-
+			message: '#^Call to an undefined method object\:\:addInfoBox\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: admin/index.php
+
+		-
+			message: '#^Call to an undefined method object\:\:addInfoBoxLine\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: admin/index.php
+
+		-
+			message: '#^Call to an undefined method object\:\:addItemButton\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: admin/index.php
+
+		-
+			message: '#^Call to an undefined method object\:\:displayButton\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: admin/index.php
+
+		-
+			message: '#^Call to an undefined method object\:\:displayIndex\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: admin/index.php
+
+		-
+			message: '#^Cannot call method getCount\(\) on bool\|XoopsObjectHandler\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: admin/index.php
+
+		-
+			message: '#^Constant USERLOG_DIRNAME not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/index.php
+
+		-
+			message: '#^Offset ''action'' does not exist on array\{text\: string, time\: string, ip\: string\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: admin/index.php
+
+		-
+			message: '#^Offset ''timestamp'' does not exist on array\{text\: string, time\: string, ip\: string\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: admin/index.php
+
+		-
+			message: '#^Offset ''tone'' does not exist on array\{text\: string, time\: string, ip\: string\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: admin/index.php
+
+		-
+			message: '#^Offset ''uname'' does not exist on array\{text\: string, time\: string, ip\: string\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: admin/index.php
+
+		-
+			message: '#^Only booleans are allowed in a ternary operator condition, int given\.$#'
+			identifier: ternary.condNotBoolean
+			count: 2
+			path: admin/index.php
+
+		-
+			message: '#^Only booleans are allowed in a ternary operator condition, list\<string\> given\.$#'
+			identifier: ternary.condNotBoolean
+			count: 1
+			path: admin/index.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:getConfig\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: admin/logs.php
+
+		-
+			message: '#^Call to sprintf contains an invalid placeholder\.$#'
+			identifier: argument.sprintf
+			count: 1
+			path: admin/logs.php
+
+		-
+			message: '#^Cannot call method getLogs\(\) on bool\|XoopsObjectHandler\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: admin/logs.php
+
+		-
+			message: '#^Cannot call method getLogsCount\(\) on bool\|XoopsObjectHandler\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: admin/logs.php
+
+		-
+			message: '#^Constant USERLOG_DIRNAME not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/logs.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 11
+			path: admin/logs.php
+
+		-
+			message: '#^Implicit array creation is not allowed \- variable \$criteria_q might not exist\.$#'
+			identifier: variable.implicitArray
+			count: 1
+			path: admin/logs.php
+
+		-
+			message: '#^Implicit array creation is not allowed \- variable \$query_array might not exist\.$#'
+			identifier: variable.implicitArray
+			count: 1
+			path: admin/logs.php
+
+		-
+			message: '#^Loose comparison via "\=\=" is not allowed\.$#'
+			identifier: equal.notAllowed
+			count: 1
+			path: admin/logs.php
+
+		-
+			message: '#^Only booleans are allowed in a ternary operator condition, list\<string\> given\.$#'
+			identifier: ternary.condNotBoolean
+			count: 1
+			path: admin/logs.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, bool\|string given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: admin/logs.php
+
+		-
+			message: '#^Parameter \#1 \$option of method XoopsModules\\Userlog\\Setting\:\:getOptions\(\) expects null, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/logs.php
+
+		-
+			message: '#^Parameter \#1 \$since of method XoopsModules\\Userlog\\Helper\:\:getSinceTime\(\) expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/logs.php
+
+		-
+			message: '#^Parameter \#2 \$default of static method Xmf\\Request\:\:getString\(\) expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/logs.php
+
+		-
+			message: '#^Parameter \#2 \$keys of method XoopsModules\\Userlog\\Helper\:\:getFromKeys\(\) expects null, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/logs.php
+
+		-
+			message: '#^Parameter \#4 \$criteria of method XoopsModules\\Userlog\\Stats\:\:delete\(\) expects null, CriteriaCompo given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/logs.php
+
+		-
+			message: '#^Parameter \#4 \$options of method XoopsModules\\Userlog\\Log\:\:getLogsFromFiles\(\) expects null, array\<string\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/logs.php
+
+		-
+			message: '#^Variable \$pagenav in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: admin/logs.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:getModule\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: admin/menu.php
+
+		-
+			message: '#^Constant USERLOG_DIRNAME not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/menu.php
+
+		-
+			message: '#^Implicit array creation is not allowed \- variable \$adminmenu might not exist\.$#'
+			identifier: variable.implicitArray
+			count: 1
+			path: admin/menu.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:getConfig\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: admin/security.php
+
+		-
+			message: '#^Constant USERLOG_DIRNAME not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/security.php
+
+		-
+			message: '#^Only booleans are allowed in a ternary operator condition, XoopsModules\\Userlog\\ProtectorBridge\|null given\.$#'
+			identifier: ternary.condNotBoolean
+			count: 3
+			path: admin/security.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, XoopsModules\\Userlog\\ProtectorBridge\|null given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: admin/security.php
+
+		-
+			message: '#^Parameter \#1 \$intTime of method XoopsModules\\Userlog\\Helper\:\:formatTime\(\) expects null, int given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/security.php
+
+		-
+			message: '#^Parameter \#1 \$intTime of method XoopsModules\\Userlog\\Helper\:\:formatTime\(\) expects null, int\<2, 2147483646\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/security.php
+
+		-
+			message: '#^Access to an undefined property XoopsObject\:\:\$all_logby\.$#'
+			identifier: property.notFound
+			count: 2
+			path: admin/setting.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:getConfig\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: admin/setting.php
+
+		-
+			message: '#^Call to an undefined method XoopsObject\:\:getOptions\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: admin/setting.php
+
+		-
+			message: '#^Call to an undefined method XoopsObject\:\:logby\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: admin/setting.php
+
+		-
+			message: '#^Call to an undefined method XoopsObject\:\:name\(\)\.$#'
+			identifier: method.notFound
+			count: 6
+			path: admin/setting.php
+
+		-
+			message: '#^Call to an undefined method XoopsObject\:\:rebuildCache\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: admin/setting.php
+
+		-
+			message: '#^Call to an undefined method XoopsObject\:\:set_id\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: admin/setting.php
+
+		-
+			message: '#^Call to an undefined method XoopsObject\:\:storeSet\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: admin/setting.php
+
+		-
+			message: '#^Call to an undefined method XoopsObject\:\:unique_id\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: admin/setting.php
+
+		-
+			message: '#^Call to function array_filter\(\) requires parameter \#2 to be passed to avoid loose comparison semantics\.$#'
+			identifier: arrayFilter.strict
+			count: 1
+			path: admin/setting.php
+
+		-
+			message: '#^Call to function in_array\(\) requires parameter \#3 to be set\.$#'
+			identifier: function.strict
+			count: 1
+			path: admin/setting.php
+
+		-
+			message: '#^Cannot call method create\(\) on bool\|XoopsObjectHandler\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: admin/setting.php
+
+		-
+			message: '#^Cannot call method delete\(\) on bool\|XoopsObjectHandler\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: admin/setting.php
+
+		-
+			message: '#^Cannot call method get\(\) on bool\|XoopsObjectHandler\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: admin/setting.php
+
+		-
+			message: '#^Cannot call method getCount\(\) on bool\|XoopsObjectHandler\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: admin/setting.php
+
+		-
+			message: '#^Cannot call method getObjects\(\) on bool\|XoopsObjectHandler\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: admin/setting.php
+
+		-
+			message: '#^Cannot call method getSets\(\) on bool\|XoopsObjectHandler\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: admin/setting.php
+
+		-
+			message: '#^Constant USERLOG_DIRNAME not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/setting.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 8
+			path: admin/setting.php
+
+		-
+			message: '#^Only booleans are allowed in &&, int given on the left side\.$#'
+			identifier: booleanAnd.leftNotBoolean
+			count: 1
+			path: admin/setting.php
+
+		-
+			message: '#^Only booleans are allowed in a negated boolean, int given\.$#'
+			identifier: booleanNot.exprNotBoolean
+			count: 2
+			path: admin/setting.php
+
+		-
+			message: '#^Only booleans are allowed in a ternary operator condition, int given\.$#'
+			identifier: ternary.condNotBoolean
+			count: 6
+			path: admin/setting.php
+
+		-
+			message: '#^Only booleans are allowed in a ternary operator condition, list\<mixed\> given\.$#'
+			identifier: ternary.condNotBoolean
+			count: 1
+			path: admin/setting.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, string given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: admin/setting.php
+
+		-
+			message: '#^Parameter \#1 \$ticked of static method XoopsModules\\Userlog\\StorageDefaults\:\:apply\(\) expects list\<string\>, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/setting.php
+
+		-
+			message: '#^Parameter \#2 \$default of static method Xmf\\Request\:\:getString\(\) expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/setting.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 3
+			path: admin/setting.php
+
+		-
+			message: '#^Cannot call method getCount\(\) on bool\|XoopsObjectHandler\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: admin/stats.php
+
+		-
+			message: '#^Constant USERLOG_DIRNAME not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/stats.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 3
+			path: admin/stats.php
+
+		-
+			message: '#^Loose comparison via "\!\=" is not allowed\.$#'
+			identifier: notEqual.notAllowed
+			count: 4
+			path: admin/stats.php
+
+		-
+			message: '#^Only booleans are allowed in a ternary operator condition, \(float\|int\) given\.$#'
+			identifier: ternary.condNotBoolean
+			count: 1
+			path: admin/stats.php
+
+		-
+			message: '#^Parameter \#1 \$value of method XoopsFormRadio\:\:addOption\(\) expects string, int given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/stats.php
+
+		-
+			message: '#^Parameter \#1 \$value of method XoopsFormRadio\:\:addOption\(\) expects string, int\<min, \-1\>\|int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/stats.php
+
+		-
+			message: '#^Parameter \#1 \$value of method XoopsFormRadio\:\:addOption\(\) expects string, int\<min, \-2\>\|int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/stats.php
+
+		-
+			message: '#^Parameter \#3 \$value of class XoopsFormRadio constructor expects string\|null, int given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/stats.php
+
+		-
+			message: '#^Parameter \#3 \$value of class XoopsFormRadioYN constructor expects string\|null, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/stats.php
+
+		-
+			message: '#^Parameter \#5 \$value of class XoopsFormText constructor expects string, int given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/stats.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 2
+			path: admin/stats.php
+
+		-
+			message: '#^Variable \$template_main in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: admin/stats.php
+
+		-
+			message: '#^Call to an undefined static method Xmf\\Module\\Helper\:\:getHelper\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: admin/workspace.php
+
+		-
+			message: '#^Constant USERLOG_DIRNAME not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: blocks/login_reg_history.php
+
+		-
+			message: '#^Function userlog_login_reg_history_edit\(\) has parameter \$options with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: blocks/login_reg_history.php
+
+		-
+			message: '#^Function userlog_login_reg_history_show\(\) has parameter \$options with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: blocks/login_reg_history.php
+
+		-
+			message: '#^Function userlog_login_reg_history_show\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: blocks/login_reg_history.php
+
+		-
+			message: '#^Constant USERLOG_DIRNAME not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: blocks/stats_type.php
+
+		-
+			message: '#^Function userlog_stats_type_edit\(\) has parameter \$options with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: blocks/stats_type.php
+
+		-
+			message: '#^Function userlog_stats_type_show\(\) has parameter \$options with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: blocks/stats_type.php
+
+		-
+			message: '#^Function userlog_stats_type_show\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: blocks/stats_type.php
+
+		-
+			message: '#^Call to an undefined method Xmf\\Module\\Helper\:\:cached\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: blocks/views.php
+
+		-
+			message: '#^Call to an undefined method Xmf\\Module\\Helper\:\:readsFiles\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: blocks/views.php
+
+		-
+			message: '#^Constant USERLOG_DIRNAME not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: blocks/views.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 8
+			path: blocks/views.php
+
+		-
+			message: '#^Function userlog_views_edit\(\) has parameter \$options with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: blocks/views.php
+
+		-
+			message: '#^Function userlog_views_show\(\) has parameter \$options with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: blocks/views.php
+
+		-
+			message: '#^Function userlog_views_show\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: blocks/views.php
+
+		-
+			message: '#^Loose comparison via "\!\=" is not allowed\.$#'
+			identifier: notEqual.notAllowed
+			count: 2
+			path: blocks/views.php
+
+		-
+			message: '#^Parameter \#1 \$value of method XoopsFormCheckBox\:\:addOption\(\) expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: blocks/views.php
+
+		-
+			message: '#^Parameter \#1 \$value of method XoopsFormRadio\:\:addOption\(\) expects string, int given\.$#'
+			identifier: argument.type
+			count: 2
+			path: blocks/views.php
+
+		-
+			message: '#^Parameter \#3 \$value of class XoopsFormRadio constructor expects string\|null, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: blocks/views.php
+
+		-
+			message: '#^Parameter \#5 \$value of class XoopsFormText constructor expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: blocks/views.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 2
+			path: class/AdminActions.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\AdminActions\:\:describe\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AdminActions.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\AdminActions\:\:item\(\) has parameter \$values with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AdminActions.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\AdminActions\:\:scalars\(\) has parameter \$values with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/AdminActions.php
+
+		-
+			message: '#^Only booleans are allowed in &&, int\|false given on the right side\.$#'
+			identifier: booleanAnd.rightNotBoolean
+			count: 1
+			path: class/AdminActions.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 1
+			path: class/AdminActions.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Common\\Breadcrumb\:\:addLink\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: class/Common/Breadcrumb.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Common\\Breadcrumb\:\:render\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: class/Common/Breadcrumb.php
+
+		-
+			message: '#^Property XoopsModules\\Userlog\\Common\\Breadcrumb\:\:\$bread has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: class/Common/Breadcrumb.php
+
+		-
+			message: '#^Property XoopsModules\\Userlog\\Common\\Breadcrumb\:\:\$dirname has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: class/Common/Breadcrumb.php
+
+		-
+			message: '#^Property XoopsModules\\Userlog\\Common\\Configurator\:\:\$copyBlankFiles has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: class/Common/Configurator.php
+
+		-
+			message: '#^Property XoopsModules\\Userlog\\Common\\Configurator\:\:\$copyTestFolders has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: class/Common/Configurator.php
+
+		-
+			message: '#^Property XoopsModules\\Userlog\\Common\\Configurator\:\:\$modCopyright has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: class/Common/Configurator.php
+
+		-
+			message: '#^Property XoopsModules\\Userlog\\Common\\Configurator\:\:\$name has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: class/Common/Configurator.php
+
+		-
+			message: '#^Property XoopsModules\\Userlog\\Common\\Configurator\:\:\$oldFiles has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: class/Common/Configurator.php
+
+		-
+			message: '#^Property XoopsModules\\Userlog\\Common\\Configurator\:\:\$oldFolders has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: class/Common/Configurator.php
+
+		-
+			message: '#^Property XoopsModules\\Userlog\\Common\\Configurator\:\:\$paths has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: class/Common/Configurator.php
+
+		-
+			message: '#^Property XoopsModules\\Userlog\\Common\\Configurator\:\:\$renameTables has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: class/Common/Configurator.php
+
+		-
+			message: '#^Property XoopsModules\\Userlog\\Common\\Configurator\:\:\$templateFolders has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: class/Common/Configurator.php
+
+		-
+			message: '#^Property XoopsModules\\Userlog\\Common\\Configurator\:\:\$uploadFolders has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: class/Common/Configurator.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between true and array will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: class/Common/ServerStats.php
+
+		-
+			message: '#^Constant USERLOG_DIRNAME not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: class/DailyTotals.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\DailyTotals\:\:top\(\) should return list\<array\{name\: string, title\: string, module\: string, views\: int, visitors\: int, day\: string\}\> but returns list\<non\-empty\-array\<string, mixed\>\>\.$#'
+			identifier: return.type
+			count: 1
+			path: class/DailyTotals.php
+
+		-
+			message: '#^Only booleans are allowed in a ternary operator condition, int given\.$#'
+			identifier: ternary.condNotBoolean
+			count: 1
+			path: class/DailyTotals.php
+
+		-
+			message: '#^Parameter \#2 \$baseTimestamp of function strtotime expects int\|null, int\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/DailyTotals.php
+
+		-
+			message: '#^Parameter \#2 \$timestamp of function date expects int\|null, int\|false given\.$#'
+			identifier: argument.type
+			count: 3
+			path: class/DailyTotals.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 1
+			path: class/DailyTotals.php
+
+		-
+			message: '#^Constant USERLOG_DIRNAME not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/FailedLogins.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\FailedLogins\:\:byAccount\(\) should return list\<array\{uname\: string, total\: string, addresses\: string, last\: string\}\> but returns list\<array\<string, mixed\>\>\.$#'
+			identifier: return.type
+			count: 1
+			path: class/FailedLogins.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\FailedLogins\:\:byAddress\(\) should return list\<array\{ip\: string, total\: string, accounts\: string, last\: string\}\> but returns list\<array\<string, mixed\>\>\.$#'
+			identifier: return.type
+			count: 1
+			path: class/FailedLogins.php
+
+		-
+			message: '#^Only booleans are allowed in a ternary operator condition, int given\.$#'
+			identifier: ternary.condNotBoolean
+			count: 1
+			path: class/FailedLogins.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 1
+			path: class/FailedLogins.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 4
+			path: class/FileReport.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\FileReport\:\:groups\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/FileReport.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\FileReport\:\:groups\(\) should return list\<int\> but returns array\<int\>\.$#'
+			identifier: return.type
+			count: 1
+			path: class/FileReport.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\FileReport\:\:inModules\(\) has parameter \$modules with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/FileReport.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\FileReport\:\:inModules\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/FileReport.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\FileReport\:\:views\(\) has parameter \$groups with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/FileReport.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\FileReport\:\:views\(\) has parameter \$modules with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/FileReport.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\FileReport\:\:views\(\) has parameter \$users with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/FileReport.php
+
+		-
+			message: '#^Only booleans are allowed in &&, array\<int\> given on the left side\.$#'
+			identifier: booleanAnd.leftNotBoolean
+			count: 2
+			path: class/FileReport.php
+
+		-
+			message: '#^Only booleans are allowed in &&, array\<string, array\|null\> given on the left side\.$#'
+			identifier: booleanAnd.leftNotBoolean
+			count: 1
+			path: class/FileReport.php
+
+		-
+			message: '#^Only booleans are allowed in &&, int given on the left side\.$#'
+			identifier: booleanAnd.leftNotBoolean
+			count: 2
+			path: class/FileReport.php
+
+		-
+			message: '#^Only booleans are allowed in a negated boolean, array\<int\> given\.$#'
+			identifier: booleanNot.exprNotBoolean
+			count: 1
+			path: class/FileReport.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, int given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: class/FileReport.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 3
+			path: class/FileReport.php
+
+		-
+			message: '#^Only booleans are allowed in a ternary operator condition, string given\.$#'
+			identifier: ternary.condNotBoolean
+			count: 1
+			path: class/Form/simpleform.php
+
+		-
+			message: '#^Access to an undefined property XoopsModules\\Userlog\\Helper\:\:\$configs\.$#'
+			identifier: property.notFound
+			count: 3
+			path: class/Helper.php
+
+		-
+			message: '#^Access to an undefined property XoopsModules\\Userlog\\Helper\:\:\$debug\.$#'
+			identifier: property.notFound
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Access to an undefined property XoopsModules\\Userlog\\Helper\:\:\$object\.$#'
+			identifier: property.notFound
+			count: 3
+			path: class/Helper.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:addLog\(\)\.$#'
+			identifier: method.notFound
+			count: 5
+			path: class/Helper.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:getConfig\(\)\.$#'
+			identifier: method.notFound
+			count: 14
+			path: class/Helper.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:initConfig\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Call to an undefined method object\:\:getVar\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: class/Helper.php
+
+		-
+			message: '#^Call to an undefined static method Xmf\\Module\\Helper\:\:__construct\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Call to static method formatTimestamp\(\) on an unknown class XoopsLocale\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Cannot call method getAll\(\) on bool\|XoopsObjectHandler\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Cannot call method getLogsCount\(\) on bool\|XoopsObjectHandler\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Constant USERLOG_DIRNAME not found\.$#'
+			identifier: constant.notFound
+			count: 11
+			path: class/Helper.php
+
+		-
+			message: '#^Constant XOOPS_DB_PASS not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: class/Helper.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 8
+			path: class/Helper.php
+
+		-
+			message: '#^Implicit array creation is not allowed \- variable \$dirNames does not exist\.$#'
+			identifier: variable.implicitArray
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Helper\:\:__construct\(\) has parameter \$debug with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Helper\:\:cached\(\) has parameter \$args with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Helper\:\:cached\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Helper\:\:getAllLogFiles\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Helper\:\:getFromKeys\(\) has parameter \$array with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Helper\:\:getFromKeys\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Helper\:\:getGroupList\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Helper\:\:getHandler\(\) should return bool\|XoopsObjectHandler but returns object\.$#'
+			identifier: return.type
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Helper\:\:getModules\(\) has parameter \$dirnames with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Helper\:\:getUser\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Helper\:\:initGroupList\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Helper\:\:initLogModule\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Helper\:\:initUser\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Helper\:\:logCounts\(\) should return array\{today\: int, week\: int, month\: int, all\: int\} but returns array\<string, int\>\.$#'
+			identifier: return.type
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Helper\:\:patchLoginHistory\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Offset ''pass'' does not exist on null\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Offset ''uname'' does not exist on null\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Only booleans are allowed in a ternary operator condition, int\<\-2591999, max\> given\.$#'
+			identifier: ternary.condNotBoolean
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, resource\|false given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Parameter \#2 \.\.\.\$arg1 of function min expects non\-empty\-array, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Property XoopsModules\\Userlog\\Helper\:\:\$debugArray has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Property XoopsModules\\Userlog\\Helper\:\:\$groupList has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Property XoopsModules\\Userlog\\Helper\:\:\$logext has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Property XoopsModules\\Userlog\\Helper\:\:\$logmodule has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Property XoopsModules\\Userlog\\Helper\:\:\$user has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 1
+			path: class/Helper.php
+
+		-
+			message: '#^Access to an undefined property XoopsModules\\Userlog\\Helper\:\:\$helper\.$#'
+			identifier: property.notFound
+			count: 39
+			path: class/Log.php
+
+		-
+			message: '#^Access to an undefined property XoopsModules\\Userlog\\Helper\:\:\$sourceJSON\.$#'
+			identifier: property.notFound
+			count: 2
+			path: class/Log.php
+
+		-
+			message: '#^Access to an undefined property XoopsModules\\Userlog\\Helper\:\:\$store\.$#'
+			identifier: property.notFound
+			count: 2
+			path: class/Log.php
+
+		-
+			message: '#^Access to an undefined property XoopsModules\\Userlog\\Helper\:\:\$vars\.$#'
+			identifier: property.notFound
+			count: 2
+			path: class/Log.php
+
+		-
+			message: '#^Call to __construct\(\) on an existing object is not allowed\.$#'
+			identifier: constructor.call
+			count: 8
+			path: class/Log.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:exportLogsToJson\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:getFilesFromFolders\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:getLogsFromFiles\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:getVar\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: class/Log.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:initVar\(\)\.$#'
+			identifier: method.notFound
+			count: 28
+			path: class/Log.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:isLogFile\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:parseFiles\(\)\.$#'
+			identifier: method.notFound
+			count: 5
+			path: class/Log.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:readFile\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: class/Log.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:readFiles\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: class/Log.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:script\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: class/Log.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:setErrors\(\)\.$#'
+			identifier: method.notFound
+			count: 28
+			path: class/Log.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:setVar\(\)\.$#'
+			identifier: method.notFound
+			count: 8
+			path: class/Log.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:storeDb\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:storeFile\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:unsetNew\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Call to function in_array\(\) requires parameter \#3 to be set\.$#'
+			identifier: function.strict
+			count: 4
+			path: class/Log.php
+
+		-
+			message: '#^Constant USERLOG_DIRNAME not found\.$#'
+			identifier: constant.notFound
+			count: 5
+			path: class/Log.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 32
+			path: class/Log.php
+
+		-
+			message: '#^Empty array passed to foreach\.$#'
+			identifier: foreach.emptyArray
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Implicit array creation is not allowed \- variable \$col might not exist\.$#'
+			identifier: variable.implicitArray
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Implicit array creation is not allowed \- variable \$col1 might not exist\.$#'
+			identifier: variable.implicitArray
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Implicit array creation is not allowed \- variable \$col2 might not exist\.$#'
+			identifier: variable.implicitArray
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Loose comparison via "\!\=" is not allowed\.$#'
+			identifier: notEqual.notAllowed
+			count: 2
+			path: class/Log.php
+
+		-
+			message: '#^Loose comparison via "\=\=" is not allowed\.$#'
+			identifier: equal.notAllowed
+			count: 11
+			path: class/Log.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Log\:\:__call\(\) has parameter \$args with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Log\:\:arrayToDisplay\(\) has parameter \$logs with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Log\:\:arrayToDisplay\(\) has parameter \$skips with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Log\:\:buildFileSelectEle\(\) has parameter \$currentFile with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Log\:\:deleteFiles\(\) has parameter \$log_files with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Log\:\:deleteFiles\(\) should return int but returns false\.$#'
+			identifier: return.type
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Log\:\:exportFilesToJson\(\) has parameter \$log_files with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Log\:\:exportLogsToJson\(\) has parameter \$logs with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Log\:\:getFilesFromFolders\(\) has parameter \$folders with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Log\:\:getFilesFromFolders\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Log\:\:getLogsFromFiles\(\) has parameter \$log_files with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Log\:\:getLogsFromFiles\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Log\:\:getViews\(\) has parameter \$groups with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Log\:\:getViews\(\) has parameter \$modules with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Log\:\:getViews\(\) has parameter \$users with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Log\:\:getViews\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Log\:\:isLogFile\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Log\:\:mergeFiles\(\) has parameter \$log_files with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Log\:\:parseFiles\(\) has parameter \$log_files with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Log\:\:parseFiles\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Log\:\:readFile\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Log\:\:readFiles\(\) has parameter \$log_files with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Log\:\:readFiles\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Log\:\:store\(\) has parameter \$tolog with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Log\:\:store\(\) should return bool but returns null\.$#'
+			identifier: return.type
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Log\:\:storeDb\(\) has parameter \$tolog with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Log\:\:storeFile\(\) has parameter \$tolog with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Log\:\:zipFiles\(\) has parameter \$log_files with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Log\:\:zipFiles\(\) should return string but returns false\.$#'
+			identifier: return.type
+			count: 2
+			path: class/Log.php
+
+		-
+			message: '#^Only booleans are allowed in &&, int given on the right side\.$#'
+			identifier: booleanAnd.rightNotBoolean
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Only booleans are allowed in &&, int\|false given on the right side\.$#'
+			identifier: booleanAnd.rightNotBoolean
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Only booleans are allowed in a negated boolean, null given\.$#'
+			identifier: booleanNot.exprNotBoolean
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Only booleans are allowed in a ternary operator condition, array\<mixed, mixed\> given\.$#'
+			identifier: ternary.condNotBoolean
+			count: 2
+			path: class/Log.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, XoopsModules\\Userlog\\Plugin\\PluginInterface\|null given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^PHPDoc tag @var with type XoopsModules\\Userlog\\Helper is not subtype of native type \$this\(XoopsModules\\Userlog\\Log\)\.$#'
+			identifier: varTag.nativeType
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Parameter \#3 \$value of method XoopsModules\\Userlog\\Stats\:\:update\(\) expects null, int given\.$#'
+			identifier: argument.type
+			count: 2
+			path: class/Log.php
+
+		-
+			message: '#^Property XoopsModules\\Userlog\\Log\:\:\$sourceJSON has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Property XoopsModules\\Userlog\\Log\:\:\$store has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Variable \$col might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Variable \$flagStr might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^XoopsModules\\Userlog\\Log\:\:__construct\(\) does not call parent constructor from XoopsObject\.$#'
+			identifier: constructor.missingParentCall
+			count: 1
+			path: class/Log.php
+
+		-
+			message: '#^Access to an undefined property XoopsModules\\Userlog\\Helper\:\:\$db\.$#'
+			identifier: property.notFound
+			count: 27
+			path: class/LogHandler.php
+
+		-
+			message: '#^Access to an undefined property XoopsModules\\Userlog\\Helper\:\:\$helper\.$#'
+			identifier: property.notFound
+			count: 1
+			path: class/LogHandler.php
+
+		-
+			message: '#^Access to an undefined property XoopsModules\\Userlog\\Helper\:\:\$keyName\.$#'
+			identifier: property.notFound
+			count: 6
+			path: class/LogHandler.php
+
+		-
+			message: '#^Access to an undefined property XoopsModules\\Userlog\\Helper\:\:\$table\.$#'
+			identifier: property.notFound
+			count: 10
+			path: class/LogHandler.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:addIndex\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: class/LogHandler.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:create\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: class/LogHandler.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:dropIndex\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: class/LogHandler.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:getAll\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: class/LogHandler.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:getCount\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: class/LogHandler.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:showFields\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: class/LogHandler.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:showIndex\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: class/LogHandler.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:showTable\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: class/LogHandler.php
+
+		-
+			message: '#^Call to function in_array\(\) requires parameter \#3 to be set\.$#'
+			identifier: function.strict
+			count: 2
+			path: class/LogHandler.php
+
+		-
+			message: '#^Constant USERLOG_DIRNAME not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/LogHandler.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 10
+			path: class/LogHandler.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\LogHandler\:\:addIndex\(\) has parameter \$fields with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/LogHandler.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\LogHandler\:\:changeIndex\(\) has parameter \$fields with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/LogHandler.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\LogHandler\:\:getLogsCounts\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/LogHandler.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\LogHandler\:\:showFields\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/LogHandler.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\LogHandler\:\:showIndex\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/LogHandler.php
+
+		-
+			message: '#^Only booleans are allowed in &&, null given on the left side\.$#'
+			identifier: booleanAnd.leftNotBoolean
+			count: 1
+			path: class/LogHandler.php
+
+		-
+			message: '#^Only booleans are allowed in a negated boolean, int\<0, max\>\|false given\.$#'
+			identifier: booleanNot.exprNotBoolean
+			count: 1
+			path: class/LogHandler.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(bool\)\: Unexpected token "\\r\\n     \*", expected variable at offset 148 on line 7$#'
+			identifier: phpDoc.parseError
+			count: 2
+			path: class/LogHandler.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(bool\)\: Unexpected token "\\r\\n     \*", expected variable at offset 265 on line 8$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: class/LogHandler.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(bool\)\: Unexpected token "\\r\\n     \*", expected variable at offset 267 on line 7$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: class/LogHandler.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(bool\)\: Unexpected token "\\r\\n     \*", expected variable at offset 276 on line 8$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: class/LogHandler.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(bool\)\: Unexpected token "\\r\\n     \*", expected variable at offset 335 on line 9$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: class/LogHandler.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(bool\)\: Unexpected token "\\r\\n     \*", expected variable at offset 352 on line 9$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: class/LogHandler.php
+
+		-
+			message: '#^PHPDoc tag @var with type XoopsModules\\Userlog\\Helper is not subtype of native type \$this\(XoopsModules\\Userlog\\LogHandler\)\.$#'
+			identifier: varTag.nativeType
+			count: 1
+			path: class/LogHandler.php
+
+		-
+			message: '#^Property XoopsModules\\Userlog\\LogHandler\:\:\$helper has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: class/LogHandler.php
+
+		-
+			message: '#^Undefined variable\: \$sql$#'
+			identifier: variable.undefined
+			count: 1
+			path: class/LogHandler.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, int\|false given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: class/LogRetention.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 1
+			path: class/LogRetention.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 1
+			path: class/PageView.php
+
+		-
+			message: '#^Call to method getByMove\(\) on an unknown class XoopsModules\\Newbb\\TopicHandler\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/Plugin/NewbbPlugin.php
+
+		-
+			message: '#^Call to method getByPost\(\) on an unknown class XoopsModules\\Newbb\\TopicHandler\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/Plugin/NewbbPlugin.php
+
+		-
+			message: '#^Call to static method getInstance\(\) on an unknown class XoopsModules\\Newbb\\Helper\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/Plugin/NewbbPlugin.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 3
+			path: class/Plugin/NewbbPlugin.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Plugin\\NewbbPlugin\:\:item\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Plugin/NewbbPlugin.php
+
+		-
+			message: '#^PHPDoc tag @var for variable \$topicHandler contains unknown class XoopsModules\\Newbb\\TopicHandler\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/Plugin/NewbbPlugin.php
+
+		-
+			message: '#^Return type \(array\|false\) of method XoopsModules\\Userlog\\Plugin\\NewbbPlugin\:\:item\(\) should be covariant with return type \(array\) of method XoopsModules\\Userlog\\Plugin\\PluginInterface\:\:item\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: class/Plugin/NewbbPlugin.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 2
+			path: class/Plugin/NewbbPlugin.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Plugin\\Plugin\:\:getPlugin\(\) should return XoopsModules\\Userlog\\Plugin\\PluginInterface\|null but returns object\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: class/Plugin/Plugin.php
+
+		-
+			message: '#^Only booleans are allowed in a negated boolean, int\|false given\.$#'
+			identifier: booleanNot.exprNotBoolean
+			count: 1
+			path: class/Plugin/Plugin.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Plugin\\PluginInterface\:\:item\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Plugin/PluginInterface.php
+
+		-
+			message: '#^Access to property \$message on an unknown class Protector\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/ProtectorBridge.php
+
+		-
+			message: '#^Call to method get_bad_ips\(\) on an unknown class Protector\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/ProtectorBridge.php
+
+		-
+			message: '#^Call to method output_log\(\) on an unknown class Protector\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/ProtectorBridge.php
+
+		-
+			message: '#^Call to method register_bad_ips\(\) on an unknown class Protector\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/ProtectorBridge.php
+
+		-
+			message: '#^Call to method reliableIpMatches\(\) on an unknown class Protector\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/ProtectorBridge.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 1
+			path: class/ProtectorBridge.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\ProtectorBridge\:\:__construct\(\) has parameter \$conf with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/ProtectorBridge.php
+
+		-
+			message: '#^Parameter \$protector of method XoopsModules\\Userlog\\ProtectorBridge\:\:__construct\(\) has invalid type Protector\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/ProtectorBridge.php
+
+		-
+			message: '#^Property XoopsModules\\Userlog\\ProtectorBridge\:\:\$protector has unknown class Protector as its type\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/ProtectorBridge.php
+
+		-
+			message: '#^Access to an undefined property XoopsModules\\Userlog\\Helper\:\:\$helper\.$#'
+			identifier: property.notFound
+			count: 20
+			path: class/Query.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:loginRows\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: class/Query.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:moduleAdminRows\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: class/Query.php
+
+		-
+			message: '#^Constant USERLOG_DIRNAME not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: class/Query.php
+
+		-
+			message: '#^Constant _MA_USER_LEVEL_ACTIVE not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: class/Query.php
+
+		-
+			message: '#^Constant _MA_USER_LEVEL_INACTIVE not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: class/Query.php
+
+		-
+			message: '#^Constant _US_CONFMAIL not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Query.php
+
+		-
+			message: '#^Constant _US_HASJUSTREG not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Query.php
+
+		-
+			message: '#^Constant _US_INCORRECTLOGIN not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Query.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 9
+			path: class/Query.php
+
+		-
+			message: '#^Implicit array creation is not allowed \- variable \$opt does not exist\.$#'
+			identifier: variable.implicitArray
+			count: 1
+			path: class/Query.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Query\:\:loginRows\(\) has parameter \$logins with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Query.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Query\:\:loginRows\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: class/Query.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Query\:\:loginRows\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Query.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Query\:\:loginregHistoryForm\(\) has parameter \$args with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: class/Query.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Query\:\:loginregHistoryShow\(\) has parameter \$args with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Query.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Query\:\:loginregHistoryShow\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Query.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Query\:\:moduleAdminRows\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: class/Query.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Query\:\:moduleAdminRows\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Query.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Query\:\:modulesadminShow\(\) has parameter \$args with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: class/Query.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Query\:\:modulesadminShow\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Query.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Query\:\:stats_typeForm\(\) has parameter \$args with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: class/Query.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Query\:\:stats_typeShow\(\) has parameter \$args with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: class/Query.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Query\:\:stats_typeShow\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Query.php
+
+		-
+			message: '#^Only booleans are allowed in a ternary operator condition, int given\.$#'
+			identifier: ternary.condNotBoolean
+			count: 1
+			path: class/Query.php
+
+		-
+			message: '#^PHPDoc tag @var with type XoopsModules\\Userlog\\Helper is not subtype of native type \$this\(XoopsModules\\Userlog\\Query\)\.$#'
+			identifier: varTag.nativeType
+			count: 1
+			path: class/Query.php
+
+		-
+			message: '#^Parameter \#1 \$value of method XoopsFormRadio\:\:addOption\(\) expects string, int given\.$#'
+			identifier: argument.type
+			count: 12
+			path: class/Query.php
+
+		-
+			message: '#^Parameter \#3 \$operator of class Criteria constructor expects string, int\|string given\.$#'
+			identifier: argument.type
+			count: 4
+			path: class/Query.php
+
+		-
+			message: '#^Parameter \#5 \$value of class XoopsFormText constructor expects string, int given\.$#'
+			identifier: argument.type
+			count: 2
+			path: class/Query.php
+
+		-
+			message: '#^Property XoopsModules\\Userlog\\Query\:\:\$helper has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: class/Query.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 2
+			path: class/Query.php
+
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 1
+			path: class/Query.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Redactor\:\:redactKeys\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Redactor.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Redactor\:\:redactKeys\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Redactor.php
+
+		-
+			message: '#^Only booleans are allowed in a ternary operator condition, int\|false given\.$#'
+			identifier: ternary.condNotBoolean
+			count: 1
+			path: class/Redactor.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, int\|false given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: class/Redactor.php
+
+		-
+			message: '#^Call to method getErrors\(\) on an unknown class XoopsMailerLocal\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/SecurityAlerts.php
+
+		-
+			message: '#^Call to method send\(\) on an unknown class XoopsMailerLocal\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/SecurityAlerts.php
+
+		-
+			message: '#^Call to method setBody\(\) on an unknown class XoopsMailerLocal\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/SecurityAlerts.php
+
+		-
+			message: '#^Call to method setFromEmail\(\) on an unknown class XoopsMailerLocal\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/SecurityAlerts.php
+
+		-
+			message: '#^Call to method setFromName\(\) on an unknown class XoopsMailerLocal\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/SecurityAlerts.php
+
+		-
+			message: '#^Call to method setSubject\(\) on an unknown class XoopsMailerLocal\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/SecurityAlerts.php
+
+		-
+			message: '#^Call to method setToEmails\(\) on an unknown class XoopsMailerLocal\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/SecurityAlerts.php
+
+		-
+			message: '#^Call to method useMail\(\) on an unknown class XoopsMailerLocal\.$#'
+			identifier: class.notFound
+			count: 1
+			path: class/SecurityAlerts.php
+
+		-
+			message: '#^Constant USERLOG_DIRNAME not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/SecurityAlerts.php
+
+		-
+			message: '#^Access to an undefined property XoopsModules\\Userlog\\Helper\:\:\$helper\.$#'
+			identifier: property.notFound
+			count: 14
+			path: class/Setting.php
+
+		-
+			message: '#^Argument of an invalid type list\<string\>\|false supplied for foreach, only iterables are supported\.$#'
+			identifier: foreach.nonIterable
+			count: 1
+			path: class/Setting.php
+
+		-
+			message: '#^Call to an undefined method Xmf\\Module\\Helper\:\:loadLanguage\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: class/Setting.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:_createCacheFile\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: class/Setting.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:_loadCacheFile\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: class/Setting.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:cleanCache\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: class/Setting.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:getOptions\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: class/Setting.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:getVar\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: class/Setting.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:initVar\(\)\.$#'
+			identifier: method.notFound
+			count: 6
+			path: class/Setting.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:loadSettings\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: class/Setting.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:rebuildCache\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: class/Setting.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:setDb\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: class/Setting.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:unsetNew\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: class/Setting.php
+
+		-
+			message: '#^Constant USERLOG_DIRNAME not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: class/Setting.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 7
+			path: class/Setting.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Setting\:\:__call\(\) has parameter \$args with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Setting.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Setting\:\:_createCacheFile\(\) has parameter \$data with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: class/Setting.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Setting\:\:_createCacheFile\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: class/Setting.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Setting\:\:_loadCacheFile\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: class/Setting.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Setting\:\:getDb\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: class/Setting.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Setting\:\:getOptions\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Setting.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Setting\:\:loadSettings\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: class/Setting.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Setting\:\:logForm\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Setting.php
+
+		-
+			message: '#^Offset string does not exist on null\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: class/Setting.php
+
+		-
+			message: '#^PHPDoc tag @var with type XoopsModules\\Userlog\\Helper is not subtype of native type \$this\(XoopsModules\\Userlog\\Setting\)\.$#'
+			identifier: varTag.nativeType
+			count: 1
+			path: class/Setting.php
+
+		-
+			message: '#^Parameter \#1 \$value of function count expects array\|Countable, list\<string\>\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/Setting.php
+
+		-
+			message: '#^Parameter \#1 \$value of method XoopsFormRadio\:\:addOption\(\) expects string, int given\.$#'
+			identifier: argument.type
+			count: 2
+			path: class/Setting.php
+
+		-
+			message: '#^Parameter \#5 \$value of class XoopsFormText constructor expects string, null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/Setting.php
+
+		-
+			message: '#^Property XoopsModules\\Userlog\\Setting\:\:\$all_logby \(string\) does not accept default value of type array\<string, string\>\.$#'
+			identifier: property.defaultValue
+			count: 1
+			path: class/Setting.php
+
+		-
+			message: '#^Property XoopsModules\\Userlog\\Setting\:\:\$helper has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: class/Setting.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 2
+			path: class/Setting.php
+
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 1
+			path: class/Setting.php
+
+		-
+			message: '#^XoopsModules\\Userlog\\Setting\:\:__construct\(\) does not call parent constructor from XoopsObject\.$#'
+			identifier: constructor.missingParentCall
+			count: 1
+			path: class/Setting.php
+
+		-
+			message: '#^Access to an undefined property XoopsModules\\Userlog\\Helper\:\:\$helper\.$#'
+			identifier: property.notFound
+			count: 1
+			path: class/SettingHandler.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:getAll\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: class/SettingHandler.php
+
+		-
+			message: '#^Constant USERLOG_DIRNAME not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: class/SettingHandler.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 1
+			path: class/SettingHandler.php
+
+		-
+			message: '#^PHPDoc tag @var with type XoopsModules\\Userlog\\Helper is not subtype of native type \$this\(XoopsModules\\Userlog\\SettingHandler\)\.$#'
+			identifier: varTag.nativeType
+			count: 1
+			path: class/SettingHandler.php
+
+		-
+			message: '#^Property XoopsModules\\Userlog\\SettingHandler\:\:\$helper has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: class/SettingHandler.php
+
+		-
+			message: '#^Access to an undefined property XoopsModules\\Userlog\\Helper\:\:\$helper\.$#'
+			identifier: property.notFound
+			count: 23
+			path: class/Stats.php
+
+		-
+			message: '#^Access to an undefined property XoopsModules\\Userlog\\Helper\:\:\$period\.$#'
+			identifier: property.notFound
+			count: 1
+			path: class/Stats.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:delete\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: class/Stats.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:getVar\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: class/Stats.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:initVar\(\)\.$#'
+			identifier: method.notFound
+			count: 6
+			path: class/Stats.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:unsetNew\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: class/Stats.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:update\(\)\.$#'
+			identifier: method.notFound
+			count: 6
+			path: class/Stats.php
+
+		-
+			message: '#^Constant USERLOG_DIRNAME not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: class/Stats.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 10
+			path: class/Stats.php
+
+		-
+			message: '#^Loose comparison via "\!\=" is not allowed\.$#'
+			identifier: notEqual.notAllowed
+			count: 1
+			path: class/Stats.php
+
+		-
+			message: '#^Loose comparison via "\=\=" is not allowed\.$#'
+			identifier: equal.notAllowed
+			count: 1
+			path: class/Stats.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Stats\:\:__call\(\) has parameter \$args with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Stats.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Stats\:\:delete\(\) should return int but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: class/Stats.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Stats\:\:deleteExpiredStats\(\) has parameter \$types with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Stats.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Stats\:\:deleteExpiredStats\(\) should return int but returns false\.$#'
+			identifier: return.type
+			count: 1
+			path: class/Stats.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Stats\:\:getAll\(\) has parameter \$type with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Stats.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Stats\:\:getAll\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Stats.php
+
+		-
+			message: '#^PHPDoc tag @var with type XoopsModules\\Userlog\\Helper is not subtype of native type \$this\(XoopsModules\\Userlog\\Stats\)\.$#'
+			identifier: varTag.nativeType
+			count: 1
+			path: class/Stats.php
+
+		-
+			message: '#^Property XoopsModules\\Userlog\\Stats\:\:\$period has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: class/Stats.php
+
+		-
+			message: '#^Property XoopsModules\\Userlog\\Stats\:\:\$type has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: class/Stats.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: class/Stats.php
+
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 1
+			path: class/Stats.php
+
+		-
+			message: '#^XoopsModules\\Userlog\\Stats\:\:__construct\(\) does not call parent constructor from XoopsObject\.$#'
+			identifier: constructor.missingParentCall
+			count: 1
+			path: class/Stats.php
+
+		-
+			message: '#^Access to an undefined property XoopsModules\\Userlog\\Helper\:\:\$db\.$#'
+			identifier: property.notFound
+			count: 11
+			path: class/StatsHandler.php
+
+		-
+			message: '#^Access to an undefined property XoopsModules\\Userlog\\Helper\:\:\$helper\.$#'
+			identifier: property.notFound
+			count: 1
+			path: class/StatsHandler.php
+
+		-
+			message: '#^Access to an undefined property XoopsModules\\Userlog\\Helper\:\:\$keyName\.$#'
+			identifier: property.notFound
+			count: 8
+			path: class/StatsHandler.php
+
+		-
+			message: '#^Access to an undefined property XoopsModules\\Userlog\\Helper\:\:\$table\.$#'
+			identifier: property.notFound
+			count: 5
+			path: class/StatsHandler.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:addIndex\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: class/StatsHandler.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:dropIndex\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: class/StatsHandler.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:loadHandler\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: class/StatsHandler.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:showIndex\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: class/StatsHandler.php
+
+		-
+			message: '#^Call to an undefined method object\:\:assignVar\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: class/StatsHandler.php
+
+		-
+			message: '#^Call to an undefined method object\:\:getVar\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: class/StatsHandler.php
+
+		-
+			message: '#^Call to function in_array\(\) requires parameter \#3 to be set\.$#'
+			identifier: function.strict
+			count: 1
+			path: class/StatsHandler.php
+
+		-
+			message: '#^Constant USERLOG_DIRNAME not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: class/StatsHandler.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 7
+			path: class/StatsHandler.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\StatsHandler\:\:addIndex\(\) has parameter \$fields with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/StatsHandler.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\StatsHandler\:\:changeIndex\(\) has parameter \$fields with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/StatsHandler.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\StatsHandler\:\:insertUpdate\(\) has parameter \$duplicate with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/StatsHandler.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\StatsHandler\:\:insertUpdate\(\) has parameter \$object with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: class/StatsHandler.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\StatsHandler\:\:showIndex\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/StatsHandler.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(bool\)\: Unexpected token "\\r\\n     \*", expected variable at offset 148 on line 7$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: class/StatsHandler.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(bool\)\: Unexpected token "\\r\\n     \*", expected variable at offset 335 on line 9$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: class/StatsHandler.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(bool\)\: Unexpected token "\\r\\n     \*", expected variable at offset 352 on line 9$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: class/StatsHandler.php
+
+		-
+			message: '#^PHPDoc tag @var with type XoopsModules\\Userlog\\Helper is not subtype of native type \$this\(XoopsModules\\Userlog\\StatsHandler\)\.$#'
+			identifier: varTag.nativeType
+			count: 1
+			path: class/StatsHandler.php
+
+		-
+			message: '#^Property XoopsModules\\Userlog\\StatsHandler\:\:\$helper has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: class/StatsHandler.php
+
+		-
+			message: '#^Variable method call on mixed\.$#'
+			identifier: method.dynamicName
+			count: 2
+			path: class/StatsHandler.php
+
+		-
+			message: '#^Only booleans are allowed in a ternary operator condition, list\<array\<string, int\|string\>\> given\.$#'
+			identifier: ternary.condNotBoolean
+			count: 1
+			path: class/StatsOverview.php
+
+		-
+			message: '#^Parameter \#2 \$timestamp of function date expects int\|null, int\|false given\.$#'
+			identifier: argument.type
+			count: 2
+			path: class/StatsOverview.php
+
+		-
+			message: '#^Only booleans are allowed in a negated boolean, int\<0, max\>\|false given\.$#'
+			identifier: booleanNot.exprNotBoolean
+			count: 1
+			path: class/StorageDefaults.php
+
+		-
+			message: '#^Only booleans are allowed in a ternary operator condition, int\<0, max\> given\.$#'
+			identifier: ternary.condNotBoolean
+			count: 1
+			path: class/StorageDefaults.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, int\|false given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: class/UserAgent.php
+
+		-
+			message: '#^Call to an undefined method Xmf\\Module\\Helper\:\:getModule\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: class/Utility.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Utility\:\:checkVerModule\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class/Utility.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Utility\:\:copyFile\(\) has parameter \$file with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: class/Utility.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Utility\:\:copyFile\(\) has parameter \$folder with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: class/Utility.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Utility\:\:createFolder\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: class/Utility.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Utility\:\:recurseCopy\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: class/Utility.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Utility\:\:recurseCopy\(\) has parameter \$dst with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: class/Utility.php
+
+		-
+			message: '#^Method XoopsModules\\Userlog\\Utility\:\:recurseCopy\(\) has parameter \$src with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: class/Utility.php
+
+		-
+			message: '#^Only booleans are allowed in a ternary operator condition, mixed given\.$#'
+			identifier: ternary.condNotBoolean
+			count: 1
+			path: class/Utility.php
+
+		-
+			message: '#^Only booleans are allowed in a ternary operator condition, string\|false given\.$#'
+			identifier: ternary.condNotBoolean
+			count: 1
+			path: class/Utility.php
+
+		-
+			message: '#^Parameter \#1 \$dir_handle of function closedir expects resource\|null, resource\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/Utility.php
+
+		-
+			message: '#^Parameter \#1 \$dir_handle of function readdir expects resource\|null, resource\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/Utility.php
+
+		-
+			message: '#^Parameter \#1 \$haystack of function strpos expects string, string\|true given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/Utility.php
+
+		-
+			message: '#^Parameter \#1 \$json of function json_decode expects string, string\|true given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class/Utility.php
+
+		-
+			message: '#^Call to an undefined method Xmf\\Module\\Helper\:\:getModule\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: include/common.php
+
+		-
+			message: '#^Call to an undefined method Xmf\\Module\\Helper\:\:loadLanguage\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: include/common.php
+
+		-
+			message: '#^Parameter \#2 \$size of static method Xmf\\Module\\Admin\:\:iconUrl\(\) expects string, int given\.$#'
+			identifier: argument.type
+			count: 2
+			path: include/common.php
+
+		-
+			message: '#^Function getConfig\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: include/config.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:getConfig\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: include/failedlogin.php
+
+		-
+			message: '#^Constant USERLOG_DIRNAME not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: include/failedlogin.php
+
+		-
+			message: '#^Access to an undefined property XoopsObject\:\:\$store\.$#'
+			identifier: property.notFound
+			count: 1
+			path: include/log.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:getConfig\(\)\.$#'
+			identifier: method.notFound
+			count: 5
+			path: include/log.php
+
+		-
+			message: '#^Call to an undefined method XoopsObject\:\:item_id\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: include/log.php
+
+		-
+			message: '#^Call to an undefined method XoopsObject\:\:item_name\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: include/log.php
+
+		-
+			message: '#^Call to an undefined method XoopsObject\:\:setItem\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: include/log.php
+
+		-
+			message: '#^Call to an undefined method XoopsObject\:\:store\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: include/log.php
+
+		-
+			message: '#^Cannot call method create\(\) on bool\|XoopsObjectHandler\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: include/log.php
+
+		-
+			message: '#^Cannot call method dirname\(\) on XoopsModule\|null\.$#'
+			identifier: method.nonObject
+			count: 3
+			path: include/log.php
+
+		-
+			message: '#^Cannot call method setVar\(\) on XoopsModule\|null\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: include/log.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 10
+			path: include/log.php
+
+		-
+			message: '#^Only booleans are allowed in &&, XoopsModules\\Userlog\\PageView\|null given on the left side\.$#'
+			identifier: booleanAnd.leftNotBoolean
+			count: 1
+			path: include/log.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, list\<string\> given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: include/log.php
+
+		-
+			message: '#^Parameter \#1 \$option of method XoopsModules\\Userlog\\Setting\:\:getOptions\(\) expects null, array\<int, string\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: include/log.php
+
+		-
+			message: '#^Parameter \#1 \$option of method XoopsModules\\Userlog\\Setting\:\:getOptions\(\) expects null, list\<string\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: include/log.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 2
+			path: include/log.php
+
+		-
+			message: '#^Constant USERLOG_DIRNAME not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: include/oninstall.php
+
+		-
+			message: '#^Cannot call method addIndex\(\) on bool\|XoopsObjectHandler\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: include/onupdate.php
+
+		-
+			message: '#^Cannot call method changeField\(\) on bool\|XoopsObjectHandler\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: include/onupdate.php
+
+		-
+			message: '#^Cannot call method changeIndex\(\) on bool\|XoopsObjectHandler\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: include/onupdate.php
+
+		-
+			message: '#^Cannot call method dropIndex\(\) on bool\|XoopsObjectHandler\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: include/onupdate.php
+
+		-
+			message: '#^Cannot call method getAll\(\) on bool\|XoopsObjectHandler\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: include/onupdate.php
+
+		-
+			message: '#^Cannot call method showFields\(\) on bool\|XoopsObjectHandler\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: include/onupdate.php
+
+		-
+			message: '#^Loose comparison via "\=\=" is not allowed\.$#'
+			identifier: equal.notAllowed
+			count: 2
+			path: include/onupdate.php
+
+		-
+			message: '#^Only booleans are allowed in &&, mixed given on the right side\.$#'
+			identifier: booleanAnd.rightNotBoolean
+			count: 1
+			path: include/onupdate.php
+
+		-
+			message: '#^Only booleans are allowed in a ternary operator condition, list\<string\> given\.$#'
+			identifier: ternary.condNotBoolean
+			count: 1
+			path: include/onupdate.php
+
+		-
+			message: '#^Call to an undefined method XoopsModules\\Userlog\\Helper\:\:getConfig\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: include/postlog.php
+
+		-
+			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
+			identifier: empty.notAllowed
+			count: 1
+			path: include/postlog.php
+
+		-
+			message: '#^Method UserlogCorePreload\:\:eventCoreFooterStart\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: preloads/core.php
+
+		-
+			message: '#^Method UserlogCorePreload\:\:eventCoreFooterStart\(\) has parameter \$args with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: preloads/core.php
+
+		-
+			message: '#^Method UserlogCorePreload\:\:eventCoreIncludeCommonEnd\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: preloads/core.php
+
+		-
+			message: '#^Method UserlogCorePreload\:\:eventCoreIncludeCommonEnd\(\) has parameter \$args with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: preloads/core.php
+
+		-
+			message: '#^Method UserlogCorePreload\:\:eventCoreIncludeFunctionsRedirectheader\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: preloads/core.php
+
+		-
+			message: '#^Method UserlogCorePreload\:\:eventCoreIncludeFunctionsRedirectheader\(\) has parameter \$args with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: preloads/core.php
+
+		-
+			message: '#^Method UserlogCorePreload\:\:eventCoreIncludeFunctionsRedirectheaderStart\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: preloads/core.php
+
+		-
+			message: '#^Method UserlogCorePreload\:\:eventCoreIncludeFunctionsRedirectheaderStart\(\) has parameter \$args with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: preloads/core.php
+
+		-
+			message: '#^Method UserlogCorePreload\:\:eventSystemClassGuiHeader\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: preloads/core.php
+
+		-
+			message: '#^Method UserlogCorePreload\:\:eventSystemClassGuiHeader\(\) has parameter \$args with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: preloads/core.php
+
+		-
+			message: '#^Class XoopsUser constructor invoked with 2 parameters, 0\-1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: tests/access_test.php
+
+		-
+			message: '#^Method XoopsUser\:\:__construct\(\) has parameter \$groups with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: tests/access_test.php
+
+		-
+			message: '#^Method XoopsUser\:\:getGroups\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: tests/access_test.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, list\<int, string\> given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: tests/export_test.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, list\<int, string\> given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: tests/filereport_test.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 1
+			path: tests/filereport_test.php
+
+		-
+			message: '#^Only booleans are allowed in a ternary operator condition, list\<int, string\> given\.$#'
+			identifier: ternary.condNotBoolean
+			count: 1
+			path: tests/json_test.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, int\|false given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: tests/json_test.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, list\<int, string\> given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: tests/logfile_test.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 1
+			path: tests/logfile_test.php
+
+		-
+			message: '#^Parameter \#1 \$code of function token_get_all expects string, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: tests/manifest_test.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, list\<int, string\> given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: tests/redactor_test.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, list\<int, string\> given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: tests/retention_test.php
+
+		-
+			message: '#^Short ternary operator is not allowed\. Use null coalesce operator if applicable or consider using long ternary\.$#'
+			identifier: ternary.shortNotAllowed
+			count: 2
+			path: tests/retention_test.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, list\<int, string\> given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: tests/security_test.php
+
+		-
+			message: '#^Cannot access property \$visitor on XoopsModules\\Userlog\\PageView\|null\.$#'
+			identifier: property.nonObject
+			count: 4
+			path: tests/statistics_test.php
+
+		-
+			message: '#^Cannot call method referrer\(\) on XoopsModules\\Userlog\\PageView\|null\.$#'
+			identifier: method.nonObject
+			count: 3
+			path: tests/statistics_test.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, list\<int, string\> given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: tests/statistics_test.php
+
+		-
+			message: '#^Parameter \#2 \$timestamp of function date expects int\|null, int\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: tests/statistics_test.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, list\<int, string\> given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: tests/stats_rules_test.php
+
+		-
+			message: '#^Parameter \#1 \$prob of method XoopsModules\\Userlog\\Helper\:\:probCheck\(\) expects int, int\|string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: tests/stats_rules_test.php
+
+		-
+			message: '#^Call to function in_array\(\) with arguments ''store_db'', array\{''log_id'', ''log_time'', ''uid'', ''uname'', ''admin'', ''groups'', ''user_ip'', ''user_agent'', \.\.\.\} and true will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: tests/storage_test.php
+
+		-
+			message: '#^Call to function in_array\(\) with arguments ''store_file'', array\{''log_id'', ''log_time'', ''uid'', ''uname'', ''admin'', ''groups'', ''user_ip'', ''user_agent'', \.\.\.\} and true will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: tests/storage_test.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, list\<int, string\> given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: tests/storage_test.php

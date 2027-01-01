@@ -7,7 +7,7 @@
     <p>It does not replace a full web statistics service. It gives you the most useful figures without sending data to anybody else.</p>
 
     <h2 id="installation">Installation</h2>
-    <p>UserLog needs XOOPS 2.8.0, PHP 8.2 and ModuleTools 1.12.0, which comes with XOOPS. Blocking attackers also needs the Protector module.</p>
+    <p>UserLog needs XOOPS 2.8.0, PHP 8.4 and ModuleTools 1.12.0, which comes with XOOPS. Blocking attackers also needs the Protector module.</p>
     <ol>
         <li>Copy the folder <code>userlog</code> into <code>modules</code>.</li>
         <li>Install the module in System &gt; Modules. A first setting that records everybody is created for you, and logs are stored in files.</li>

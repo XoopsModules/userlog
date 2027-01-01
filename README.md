@@ -1,11 +1,10 @@
 ![alt XOOPS CMS](https://xoops.org/images/logoXoops4GithubRepository.png)
-## UserLog module for  [XOOPS CMS 2.5.9+](https://xoops.org)
+## UserLog module for  [XOOPS CMS 2.8.0+](https://xoops.org)
 [![XOOPS CMS Module](https://img.shields.io/badge/XOOPS%20CMS-Module-blue.svg)](https://xoops.org)
 [![Software License](https://img.shields.io/badge/license-GPL-brightgreen.svg?style=flat)](http://www.gnu.org/licenses/gpl-2.0.html)
 
 [![Scrutinizer Code Quality](https://img.shields.io/scrutinizer/g/XoopsModules25x/userlog.svg?style=flat)](https://scrutinizer-ci.com/g/XoopsModules25x/userlog/?branch=master)
 [![Codacy Badge](https://api.codacy.com/project/badge/Grade/e325f88b845b44768a268fb36099ff19)](https://www.codacy.com/app/mambax7/userlog_2)
-[![Code Climate](https://img.shields.io/codeclimate/github/XoopsModules25x/userlog.svg?style=flat)](https://codeclimate.com/github/XoopsModules25x/userlog)
 [![SensioLabsInsight](https://insight.sensiolabs.com/projects/676a37bb-ff83-4824-ba0f-00aa09eec533/mini.png)](https://insight.sensiolabs.com/projects/676a37bb-ff83-4824-ba0f-00aa09eec533)
 [![Latest Pre-Release](https://img.shields.io/github/tag/XoopsModules25x/userlog.svg?style=flat)](https://github.com/XoopsModules25x/userlog/tags/)
 [![Latest Version](https://img.shields.io/github/release/XoopsModules25x/userlog.svg?style=flat)](https://github.com/XoopsModules25x/userlog/releases/)

@@ -1,21 +1,24 @@
-# language: php
+# Settings for https://scrutinizer-ci.com, made by module-devops for the branch 28x.
+# XOOPS is only read, so that its classes are known. The findings are about this module.
 build:
+  image: default-jammy
+  environment:
+    php: "8.4"
   nodes:
-    tests: true
     analysis:
-      dependencies:
-        after:
-        # The following installs the most recent XOOPS CMS version, you might want
-        # to install a specific release tag or branch instead.
-        - git clone --depth=1 https://github.com/XOOPS/XoopsCore25
-        - git clone --depth=1 https://github.com/mambax7/tag
       project_setup:
         override: true
+      dependencies:
+        override:
+          - git clone --depth=1 --branch 2.8.x https://github.com/XOOPS/xoops xoops-core
+          - composer update --no-interaction --no-progress --no-scripts --no-plugins
       tests:
         override:
-        - php-scrutinizer-run --enable-security-analysis
+          - php-scrutinizer-run --enable-security-analysis
 filter:
+  excluded_paths:
+    - tests/*
+    - stubs/*
   dependency_paths:
-  - XoopsCore25/*
-  - tag/*
-
+    - xoops-core/*
+    - vendor/*

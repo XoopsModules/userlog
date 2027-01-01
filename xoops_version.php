@@ -28,7 +28,7 @@ $moduleDirName = basename(__DIR__);
 
 // ------------------- Informations ------------------- //
 $modversion = [
-    'version'             => 1.21,
+    'version'             => '1.21.0',
     'module_status'       => 'Beta 1',
     'release_date'        => '2026/12/26', //yyyy/mm/dd
     'name'                => _MI_USERLOG_NAME,
@@ -67,8 +67,8 @@ $modversion = [
     'module_website_name' => 'XOOPS Project',
     'module_github_repository' => 'XoopsModules25x/userlog',
     // ------------------- Min Requirements -------------------
-    'min_php'             => '8.2.0',
-    'min_xoops'           => '2.8.0-Alpha1',
+    'min_php'             => '8.4',
+    'min_xoops'           => '2.8.0',
     'min_admin'           => '1.2',
     'min_db'              => ['mysql' => '5.7'],
     // ------------------- Admin Menu -------------------
