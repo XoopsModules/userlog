@@ -175,7 +175,6 @@ class LogHandler extends \XoopsPersistableObjectHandler
      *
      * @param string $field     - name of the field eg: "my_field"
      * @param string $structure - structure of the field eg: "VARCHAR(50) NOT NULL default ''"
-     * @param        bool
      *
      * @return bool
      */
@@ -228,7 +227,6 @@ class LogHandler extends \XoopsPersistableObjectHandler
      *
      * @param string $field     - name of the field eg: "my_field"
      * @param string $structure - structure of the field eg: "VARCHAR(50) NOT NULL default '' AFTER item_id"
-     * @param        bool
      *
      * @return bool
      */
@@ -256,7 +254,6 @@ class LogHandler extends \XoopsPersistableObjectHandler
      * @access public
      *
      * @param string $field - name of the field
-     * @param        bool
      *
      * @return bool
      */
@@ -315,7 +312,6 @@ class LogHandler extends \XoopsPersistableObjectHandler
      * @param string $index      - name of the index
      * @param array  $fields     - array of table fields should be in the index
      * @param string $index_type - type of the index array("INDEX", "UNIQUE", "SPATIAL", "FULLTEXT")
-     * @param        bool
      *
      * @return bool
      */
@@ -348,7 +344,6 @@ class LogHandler extends \XoopsPersistableObjectHandler
      * @access public
      *
      * @param string $index - name of the index
-     * @param        bool
      *
      * @return bool
      */
@@ -378,7 +373,6 @@ class LogHandler extends \XoopsPersistableObjectHandler
      * @param string $index      - name of the index
      * @param array  $fields     - array of table fields should be in the index
      * @param string $index_type - type of the index array("INDEX", "UNIQUE", "SPATIAL", "FULLTEXT")
-     * @param        bool
      *
      * @return bool
      */
@@ -422,7 +416,6 @@ class LogHandler extends \XoopsPersistableObjectHandler
      * @access public
      *
      * @param string $oldTable or $db->prefix("{$oldTable}") eg: $db->prefix("bb_forums") or "bb_forums" will return same result
-     * @param        bool
      *
      * @return bool
      */

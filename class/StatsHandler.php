@@ -148,7 +148,6 @@ class StatsHandler extends \XoopsPersistableObjectHandler
      * @param string $index      - name of the index
      * @param array  $fields     - array of table fields should be in the index
      * @param string $index_type - type of the index array("INDEX", "UNIQUE", "SPATIAL", "FULLTEXT")
-     * @param        bool
      *
      * @return bool
      */
@@ -181,7 +180,6 @@ class StatsHandler extends \XoopsPersistableObjectHandler
      * @access public
      *
      * @param string $index - name of the index
-     * @param        bool
      *
      * @return bool
      */
@@ -211,7 +209,6 @@ class StatsHandler extends \XoopsPersistableObjectHandler
      * @param string $index      - name of the index
      * @param array  $fields     - array of table fields should be in the index
      * @param string $index_type - type of the index array("INDEX", "UNIQUE", "SPATIAL", "FULLTEXT")
-     * @param        bool
      *
      * @return bool
      */
