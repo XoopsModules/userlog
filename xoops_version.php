@@ -28,9 +28,9 @@ $moduleDirName = basename(__DIR__);
 
 // ------------------- Informations ------------------- //
 $modversion = [
-    'version'             => '1.21.0',
+    'version'             => '2.0.0',
     'module_status'       => 'Beta 1',
-    'release_date'        => '2026/12/26', //yyyy/mm/dd
+    'release_date'        => '2027/01/01', //yyyy/mm/dd
     'name'                => _MI_USERLOG_NAME,
     'description'         => _MI_USERLOG_DSC,
     'official'            => 0, //1 indicates supported by XOOPS Dev Team, 0 means 3rd party supported

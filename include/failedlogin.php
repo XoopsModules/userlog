@@ -15,7 +15,7 @@
  * @copyright       XOOPS Project (https://xoops.org)
  * @license         GNU GPL 2 (http://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
  * @package         userlog include
- * @since           1.21
+ * @since           2.0.0
  */
 
 use XoopsModules\Userlog;
